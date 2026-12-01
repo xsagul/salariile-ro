@@ -38,7 +38,7 @@ jobs:
           node-version: 24
 
       - name: Starea de la rularea trecută
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: indexnow-stare.json
           key: indexnow-stare-${{ github.run_id }}
@@ -54,7 +54,7 @@ jobs:
 
       - name: Salvează starea
         if: always() && hashFiles('indexnow-stare.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: indexnow-stare.json
           key: indexnow-stare-${{ github.run_id }}
