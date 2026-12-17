@@ -119,7 +119,6 @@ export type Instrument =
   | "concediu_odihna"
   | "vechime_munca"
   | "dividende"
-  | "credit"
   | "pensie"
   | "impozit_auto";
 

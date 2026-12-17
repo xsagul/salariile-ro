@@ -272,8 +272,6 @@ export default function Page() {
                       ["Calculator salariu part-time", "/calculator-salariu-part-time"],
                       ["Calculator salariu construcții", "/calculator-salariu-constructii"],
                       ["Calculator taxe PFA și SRL", "/calculator-pfa"],
-                      ["Calculator dividende și taxe SRL", "/calculator-dividende"],
-                      ["Calculator credit ipotecar și nevoi personale", "/calculator-credit"],
                       ["Calculator pensie (net, puncte și vârstă)", "/calculator-pensie"],
                       ["Calculator impozit auto", "/calculator-impozit-auto"],
                       ["Calculator concediu medical", "/calculator-concediu-medical"],

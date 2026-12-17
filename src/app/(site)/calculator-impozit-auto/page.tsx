@@ -192,7 +192,7 @@ export default function Page() {
 
       <PaginiConexe
         linkuri={[
-          { href: "/calculator-credit", label: "Calculator credit", descriere: "Rate lunare, dobândă și eligibilitate BNR." },
+          { href: "/calculator-pensie", label: "Calculator pensie", descriere: "Pensie netă, puncte de stabilitate și vârsta de pensionare." },
           { href: "/calculator-dividende", label: "Calculator dividende și SRL", descriere: "Impozit 16% și plafoane CASS." },
           { href: "/calculator-inflatie", label: "Calculator inflație", descriere: "Cât mai valorează banii tăi după scumpiri." },
           { href: "/calculator-tva", label: "Calculator TVA", descriere: "Adaugă sau scoate TVA 21% și 11%." },

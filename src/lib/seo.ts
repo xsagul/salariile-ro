@@ -81,7 +81,6 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/calculator-inflatie": new Date("2026-11-19T00:00:00.000Z"),
   "/calculator-impozit-auto": new Date("2026-12-17T00:00:00.000Z"),
   "/calculator-dividende": new Date("2026-12-17T00:00:00.000Z"),
-  "/calculator-credit": new Date("2026-12-17T00:00:00.000Z"),
   "/calculator-pensie": new Date("2026-12-17T00:00:00.000Z"),
   "/rata-inflatiei": new Date("2026-11-18T00:00:00.000Z"),
   "/en/salary-calculator": new Date("2026-11-19T00:00:00.000Z"),
