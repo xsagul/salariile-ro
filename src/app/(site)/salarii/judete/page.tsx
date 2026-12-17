@@ -13,6 +13,7 @@ import { calculStandard } from "@/lib/fiscal";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 
 const AN = AN_JUDETE.replace("Anul ", "");
 const PRIMUL = JUDETE[0];
@@ -164,6 +165,8 @@ export default function JudetePage() {
             />
           </div>
 
+          <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
+
           <div className="my-8 overflow-x-auto">
             <table className={`${TABEL_STANDARD} min-w-[34rem]`}>
               <caption className="sr-only">
@@ -264,7 +267,9 @@ export default function JudetePage() {
         </div>
       </div>
 
+      <ReclamaIntreSectiuni />
       <Faq items={FAQ} />
+      <ReclamaMultiplex />
     </>
   );
 }

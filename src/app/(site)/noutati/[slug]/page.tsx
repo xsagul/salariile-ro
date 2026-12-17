@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "@/app/components/Link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import Reclama from "@/app/components/Reclama";
+import Reclama, { ReclamaInArticol } from "@/app/components/Reclama";
 import { getArticle, getAllSlugs, getAllArticles, formatDateRo } from "@/lib/noutati";
 import { personSchema } from "@/lib/person";
 import { NUME_SITE, OG_IMAGE } from "@/lib/seo";
@@ -173,11 +173,11 @@ export default async function ArticolPage({ params }: { params: Promise<{ slug: 
           {/* Corp articol */}
           <Prose className="mt-8">
             <div dangerouslySetInnerHTML={{ __html: inceputArticol }} />
-            {restArticol && <Reclama plasare="continut" className="my-8" />}
+            {restArticol && <ReclamaInArticol className="my-8" />}
             {restArticol && <div dangerouslySetInnerHTML={{ __html: restArticol }} />}
           </Prose>
 
-          <Reclama plasare="continut" className="mt-10" />
+          <Reclama plasare="continut_jos" format="dreptunghi" className="mt-10" />
 
           {/* Articole conexe — funnel intern, ține cititorul în cluster */}
           {related.length > 0 && (
@@ -205,6 +205,8 @@ export default async function ArticolPage({ params }: { params: Promise<{ slug: 
               </ul>
             </aside>
           )}
+
+          <Reclama plasare="multiplex" format="multiplex" className="mt-10" />
 
           {/* Subsol */}
           <div className="mt-10 border-t border-stone-200 pt-6">

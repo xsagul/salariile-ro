@@ -10,7 +10,7 @@
 
 import type { Metadata } from "next";
 import TabelArticol from "@/app/components/TabelArticol";
-import Reclama, { ReclamaIntreSectiuni } from "@/app/components/Reclama";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { Breadcrumb, CardCompanion, Faq, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
@@ -126,7 +126,9 @@ export default function Page() {
         </Lead>
       </Hero>
 
-      <Reclama plasare="continut" className="pt-6 sm:pt-8" />
+      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <Reclama plasare="continut_sus" format="orizontal" />
+      </div>
 
       <Section
         noTopBorder
@@ -220,6 +222,7 @@ export default function Page() {
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu." },
         ]}
       />
+      <ReclamaMultiplex />
     </>
   );
 }

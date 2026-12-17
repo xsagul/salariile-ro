@@ -13,6 +13,7 @@ import { personSchema } from "@/lib/person";
 import { ogPage, SITE_URL, twPage } from "@/lib/seo";
 import BuletinSalarii from '@/app/components/BuletinSalarii';
 import TabelArticol from "@/app/components/TabelArticol";
+import { ReclamaIntreSectiuni } from "@/app/components/Reclama";
 
 const PAGE_PATH = "/date-salarii";
 const CSV_PATH = "/date-salarii-romania-2026.csv";
@@ -334,6 +335,8 @@ export default function DateSalariiPage() {
             </tbody>
         </TabelArticol>
       </Section>
+
+      <ReclamaIntreSectiuni />
 
       <CtaCard title="Ai nevoie de formulele din spatele valorilor?" href="/metodologie" label="Vezi metodologia completă">
         Documentația explică separat CAS, CASS, impozitul, deducerea personală, facilitatea salariului minim și

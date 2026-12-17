@@ -4,6 +4,7 @@ import Link from "@/app/components/Link";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { Section, Breadcrumb, CardCompanion, Repere, PaginiConexe, Faq, TITLU_PAGINA, SPATIU_JOS, SPATIU_SUS } from "@/app/components/ui";
+import { ReclamaSusContinut, ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 
 const PATH = "/smartbill";
 const ACTUALIZAT = PAGE_LAST_MODIFIED[PATH].toLocaleDateString("ro-RO", {
@@ -171,6 +172,8 @@ export default function SmartBillPage() {
         </p>
       </Section>
 
+      <ReclamaSusContinut />
+
       <Section
         companion={
           <CardCompanion titlu="Salarizare în SmartBill Conta">
@@ -212,6 +215,7 @@ export default function SmartBillPage() {
         </p>
       </Section>
 
+      <ReclamaIntreSectiuni />
       <Faq items={FAQ} />
 
       <PaginiConexe
@@ -222,6 +226,7 @@ export default function SmartBillPage() {
           { href: "/calculator-pfa", label: "Calculator PFA", descriere: "Calculează taxele pentru activitate independentă." },
         ]}
       />
+      <ReclamaMultiplex />
     </>
   );
 }

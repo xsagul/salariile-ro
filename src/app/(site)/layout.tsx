@@ -21,7 +21,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import Masurare from "@/app/components/Masurare";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
-import { ADSENSE_CLIENT } from "@/lib/reclame";
+import { ADSENSE_CLIENT, ADSENSE_PUBLISHER } from "@/lib/reclame";
 
 // Meta tag-ul rămâne ca metodă suplimentară de verificare a contului.
 export const metadata: Metadata = {
@@ -37,21 +37,33 @@ export default function SiteLayout({
 }) {
   return (
     <>
+      {/* Preconnect doar pe rutele publice (widgeturile din `(embed)` nu încarcă Google). */}
+      <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+      <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+      <link rel="dns-prefetch" href="https://fundingchoicesmessages.google.com" />
+
       <div className="relative flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
       </div>
-      {/* Scriptul AdSense publică CMP-ul Google și servește reclamele: sloturile
-          din cod (src/lib/reclame.ts, componenta Reclama) și ce formate Auto ads
-          sunt pornite în cont. Layout-ul embed nu-l încarcă: widgeturile rămân
-          fără reclame. */}
-      <Script
-        id="adsense-cmp"
+      {/* Scriptul AdSense (async nativ, pornit de preload scanner în paralel fără să blocheze
+          randarea) publică CMP-ul Google și servește sloturile din src/lib/reclame.ts + Auto ads
+          overlay-only (ancoră jos, vinietă 5 min, laterale desktop). Layout-ul embed nu-l încarcă. */}
+      <script
+        async
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-        strategy="afterInteractive"
         crossOrigin="anonymous"
       />
+      {/* Tagul oficial Google Ad Blocking Recovery (Privacy & messaging): afișează mesajul
+          politicos, cu închidere, pentru vizitatorii cu blocare de reclame. */}
+      <script
+        async
+        src={`https://fundingchoicesmessages.google.com/i/${ADSENSE_PUBLISHER}?ers=1`}
+      />
+      <Script id="googlefc-present" strategy="afterInteractive">
+        {`(function(){function signalGooglefcPresent(){if(!window.frames['googlefcPresent']){if(document.body){var iframe=document.createElement('iframe');iframe.style='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;';iframe.style.display='none';iframe.name='googlefcPresent';document.body.appendChild(iframe);}else{setTimeout(signalGooglefcPresent,0);}}}signalGooglefcPresent();})();`}
+      </Script>
       <Script
         id="ga4-loader"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}

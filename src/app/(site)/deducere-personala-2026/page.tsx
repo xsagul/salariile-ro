@@ -5,7 +5,7 @@ import { calculeazaDeducerePersonala, SALARIU_MINIM } from "@/lib/fiscal";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { Hero, Section, Breadcrumb, H1, Lead, Formula, PaginiConexe, CardCompanion, SUB_TITLU, LISTA_CARD } from "@/app/components/ui";
 import TabelArticol from "@/app/components/TabelArticol";
-import { ReclamaIntreSectiuni } from "@/app/components/Reclama";
+import { ReclamaSusContinut, ReclamaMultiplex } from "@/app/components/Reclama";
 
 // Titlul vechi („tabel și calcul pentru salariu") depășea 60 de caractere cu brandul și
 // nu conținea niciun număr. Descrierea veche era o listă de cuvinte-cheie despre ce
@@ -132,7 +132,7 @@ export default function DeducerePersonalaPage() {
         </p>
       </Section>
 
-      <ReclamaIntreSectiuni />
+      <ReclamaSusContinut />
 
       <Section
         companion={
@@ -181,6 +181,7 @@ export default function DeducerePersonalaPage() {
           { href: "/metodologie", label: "Metodologia de calcul", descriere: "Toate formulele, cu sursele lor." },
         ]}
       />
+      <ReclamaMultiplex />
     </>
   );
 }

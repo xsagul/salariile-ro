@@ -34,7 +34,7 @@ const bloc = (cale: string, linii: string[]) => [cale, ...linii.map((linie) => `
 const SECURITATE = [
   "X-Content-Type-Options: nosniff",
   "Referrer-Policy: strict-origin-when-cross-origin",
-  "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   // HSTS e deținut de setarea zonei (SSL/TLS → Edge Certificates → HSTS, pornită pe
   // 15 septembrie 2026: 12 luni, subdomenii, preload), care îl înlocuiește pe acesta
   // și îl pune și pe redirecturile www. Valoarea de aici e aceeași, ca rezervă.
@@ -60,7 +60,7 @@ const headere = [
   bloc("/*", [
     ...SECURITATE,
     "X-Frame-Options: DENY",
-    "Cross-Origin-Opener-Policy: same-origin",
+    "Cross-Origin-Opener-Policy: same-origin-allow-popups",
     `Content-Security-Policy: ${CSP_PAGINI_PUBLICE}`,
     `Link: ${LINK_HEADER}`,
     ...(previzualizare ? ["X-Robots-Tag: noindex, nofollow, noarchive"] : []),

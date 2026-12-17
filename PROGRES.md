@@ -6609,3 +6609,30 @@ alegerea e pe sezon (căutările încep la sfârșitul lui noiembrie).
   (`prima-de-craciun-2026-v2.webp`). Prima variantă, desenată de mine în SVG, a fost respinsă de
   proprietar: copertele se fac în ChatGPT Image.
 - `npm run test:ci` trece; `test:rendered` dă doar avertismentul de titlu de 61 de caractere cu sufix.
+
+
+## 17 decembrie 2026 — restructurare AdSense pe termen lung (cont + cod)
+
+Audit complet al contului AdSense (`pub-5894290637571256`, ultimele 30 de zile: 18.868 afișări, 23.545 impresii, 7,35 €, Page RPM 0,39 €, Active View Viewable 39,16% — iar pe `/` doar 29,75% și Page RPM 0,29 €).
+
+**Cauzele identificate pentru RPM-ul mic:**
+1. `rootMargin: "600px 0px"` declanșa cererile de reclamă sub fold încă de la `scrollY = 0` (inclusiv 2 casete `336×280` pe desktop și caseta la `493 px` sub fold pe mobil), generând mii de impresii nevăzute care trăgeau Active View Viewability la ~30–39%.
+2. O singură unitate (`5847831779`) partajată pe toate plasările contamina istoricul de viewability al tuturor sloturilor și bloca raportarea pe zone.
+3. Dimensiunea unică `336×280` × 2 pe desktop excludea formatele mari cu CPM ridicat (`970×90`, `970×250`, `728×90`, In-article, Multiplex).
+4. Auto ads era complet OFF (deși în 13–18 oct. vinieta adusese 1,39 € Imp RPM și 94% viewability, iar ancora/lateralele 96% viewability — problema fusese doar Auto In-page).
+5. `Sellers.json` era pe `Confidential`, optimizarea mărimii pe mobil era OFF, Ad Blocking Recovery era OFF, `COOP: same-origin` și `browsing-topics=()` restricționau semnalele/popup-urile de reclamă, iar 13 tipuri de pagini informative nu aveau niciun slot.
+
+**Modificări aplicate în contul AdSense (cu aprobarea proprietarului):**
+- **Sellers.json:** trecut pe `Transparent`, domeniu verificat `salariile.ro`.
+- **Global settings:** `Let Google optimise the size of your mobile ads` = ON.
+- **7 unități dedicate create** (vechea unitate `5847831779` păstrată activă pentru cache): `salariile-calc-sub` (`1626805103`), `salariile-continut-sus` (`2549325331`), `salariile-continut-jos` (`1236243664`), `salariile-in-article` (`9860518342`, culori `#f8f5ef` / `#1c1917`), `salariile-multiplex` (`1044671975`), `salariile-anunturi-lista` (`4061396752`), `salariile-anunturi-detaliu` (`7282777269`).
+- **Auto ads overlay-only ON:** Anchor doar jos (dinamic, inclusiv >1000 px), Side rails stânga/dreapta, Vignette la 5 minute (inclusiv >1000 px); **In-page OFF**, **Auto Multiplex OFF**, **Ad intents OFF**, **Auto optimise OFF**; 10 excluderi (paginile legale, `/contact`, `/despre`, `/metodologie`, `/widget*`, `/adauga-anunt-angajare*`, `/locuri-de-munca/raporteaza`, `/anunt-angajare-*` pentru a proteja bara mobilă de contact).
+- **Ad Blocking Recovery:** mesaj politicos publicat în română (`Recuperare AdBlock - salariile.ro`, modal cu buton `×` de închidere, nu blochează site-ul).
+- **Păstrate neschimbate:** GDPR CMP `Consimtamant UE - salariile.ro` (rată de acord 95%), blocurile Brand safety `Gambling & Betting (18+)` și `Alcohol`.
+
+**Modificări în cod:**
+- `src/lib/reclame.ts` și `src/app/components/Reclama.tsx`: legate toate cele 7 unități dedicate; formate exacte pe praguri (`970×90`/`728×90` sub calculatoare, `970×250`/`728×90` billboard între secțiuni, `336×280`/`300×250` pe mobil/coloane, `in_articol` nativ și `multiplex` cu `min-h-[280px]`); `MARJA_INCARCARE_RECLAMA = "150px 0px"` (inclusiv în `htmlReclama` din Worker).
+- `src/app/(site)/layout.tsx`: `preconnect` Google AdSense, încărcare `async` nativă pentru `adsbygoogle.js` și tagul oficial Ad Blocking Recovery (exclus din `(embed)`).
+- `src/lib/csp.ts`, `scripts/genereaza-cloudflare.mts`, `worker/index.ts`: extins CSP cu `adservice.google.ro`, `*.googleadservices.com`, `*.fundingchoicesmessages.google.com`, `*.google.com`; `Cross-Origin-Opener-Policy: same-origin-allow-popups`; scos `browsing-topics=()`.
+- Acoperire completă: actualizate plasările existente, adăugate sloturi dedicate pe `/salarii/[meserie]` (plasare sus în coloana laterală + jos + Multiplex), `/compara/[pereche]`, `/compara`, `/salarii/judet/[judet]`, `/salarii/judete`, `/salarii/domeniu/[domeniu]`, `/salarii/clasament`, `/salarii/femei-barbati`, `/salarii/locuri-vacante`, `/salariu-minim-constructii-2026`, `/smartbill`, `/saga`, `/noutati`, `/date-salarii`, plus listele de anunțuri chiar și cu 1–5 oferte (`worker/pagini.ts`).
+- Actualizate `/cookies`, `/politica-confidentialitate` și contractele din `scripts/test-ui-contracts.mts`.

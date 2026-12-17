@@ -288,7 +288,7 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
               următoarele 30 de zile sau, dacă aceasta nu poate fi acordată, ziua lucrată plătită cel puțin dublu.
             </p>
             {/* După răspuns (tabelul), înaintea calendarului: src/lib/reclame.ts. */}
-            <Reclama plasare="continut" className="mt-8" />
+            <Reclama plasare="continut_sus" format="dreptunghi" className="mt-8" />
           </div>
 
           {/* CALENDAR — 12 luni */}
@@ -380,7 +380,7 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
             </div>
           ))}
 
-          <Reclama plasare="continut" pereche className={INAINTE_DE_SECTIUNE} />
+          <Reclama plasare="continut_jos" format="lat" className={INAINTE_DE_SECTIUNE} />
 
           {/* FAQ + SURSE */}
           <div className={`${SEPARATOR_SECTIUNE} md:grid md:grid-cols-5 md:gap-8 lg:gap-10`}>
@@ -433,6 +433,8 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
               </Link>
             </div>
           </div>
+
+          <Reclama plasare="multiplex" format="multiplex" className={INAINTE_DE_SECTIUNE} />
 
         </div>
       </div>

@@ -73,7 +73,7 @@ export default function CookiesPage() {
         <Lead>
           Cloudflare Web Analytics măsoară traficul fără cookies. Google Analytics 4 și reclamele Google AdSense respectă alegerea din bannerul Google: înainte de acord, stocarea pentru analiză și publicitate este blocată.
         </Lead>
-        <Eyebrow>CONSENT MODE · RECLAME ADSENSE · ÎN VIGOARE: 15 OCTOMBRIE 2026</Eyebrow>
+        <Eyebrow>CONSENT MODE · RECLAME ADSENSE · ÎN VIGOARE: 17 DECEMBRIE 2026</Eyebrow>
       </Hero>
 
       <div>
@@ -115,7 +115,7 @@ export default function CookiesPage() {
                 <strong>Google Analytics 4</strong>: tagul se încarcă în modul avansat Consent Mode cu stocarea refuzată implicit. Înainte de acord poate trimite pinguri fără cookies, care nu conțin un identificator persistent; după acord poate seta cookies <code>_ga</code> și <code>_ga_2L1J64H5H9</code>. Măsoară paginile accesate, sursa vizitei, tipul dispozitivului, dimensiunea ecranului și a ferestrei, regiunea aproximativă, cât derulezi și ce secțiuni vezi, timpul petrecut pe pagină, clickurile pe linkuri, descărcările, folosirea calculatoarelor (fără sumele introduse), căutările în lista de meserii, viteza paginii și erorile tehnice. Google Signals și personalizarea publicitară sunt dezactivate.
               </li>
               <li>
-                <strong>Google AdSense</strong>: publică platforma de consimțământ Google (CMP) și afișează reclamele de pe unele pagini, niciodată în calculatoare, formulare sau widgeturi. După acord, Google poate seta cookies publicitare (de exemplu <code>__gads</code> și <code>__gpi</code> pe salariile.ro, <code>IDE</code> pe doubleclick.net) pentru personalizare, limitarea repetării și măsurare. Fără acord, Google afișează reclame limitate, fără cookies. Scriptul face și cereri tehnice pentru banner, verificare și protecție antifraudă.
+                <strong>Google AdSense</strong>: publică platforma de consimțământ Google (CMP), mesajul de informare pentru vizitatorii cu blocare de reclame (care poate fi închis și nu limitează accesul la site) și reclamele afișate în pagini (sloturi dedicate cu dimensiuni rezervate și formate discrete de tip ancoră jos, vinietă între pagini și laterale pe ecrane late), niciodată în calculatoare, formulare, widgeturi sau pe paginile legale. După acord, Google poate seta cookies publicitare (de exemplu <code>__gads</code> și <code>__gpi</code> pe salariile.ro, <code>IDE</code> pe doubleclick.net) pentru personalizare, limitarea repetării și măsurare. Fără acord, Google afișează reclame limitate, fără cookies. Scriptul face și cereri tehnice pentru banner, verificare și protecție antifraudă.
               </li>
               <li>
                 <strong>Rețele sociale</strong>: niciunul. Nu sunt integrate widget-uri Facebook, X sau alte rețele.
@@ -197,7 +197,7 @@ export default function CookiesPage() {
             <p>
               Pentru detalii despre toate datele prelucrate (inclusiv logs de server, statistici anonime și temeiul juridic), vezi <Link href="/politica-confidentialitate">politica de confidențialitate</Link>.
             </p>
-            <p className="source-note">Ultima actualizare: 15 octombrie 2026 — reclamele Google AdSense apar pe unele pagini, după alegerea din bannerul Google; GA4 măsoară în continuare folosirea paginilor și a calculatoarelor, fără sumele introduse.</p>
+            <p className="source-note">Ultima actualizare: 17 decembrie 2026 — unități dedicate Google AdSense, formate discrete de tip overlay (excluse de pe paginile legale, formulare și widgeturi) și mesaj opțional pentru recuperarea blocării reclamelor; GA4 și Consent Mode rămân neschimbate.</p>
         </Section>
       </div>
     </>

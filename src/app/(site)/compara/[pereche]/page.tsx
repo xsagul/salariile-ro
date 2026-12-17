@@ -23,6 +23,7 @@ import {
   type DateMeserie,
 } from "@/lib/meserii";
 import ReperSalariu from "@/app/components/ReperSalariu";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { reperMeserie, textReper } from "@/lib/repere-meserii";
 import { concluzieMeserie } from "@/app/components/SalariuConcluzie";
 import { netDeStart } from "@/app/components/SalariuGrila";
@@ -383,6 +384,8 @@ export default async function ComparatiePage({ params }: Props) {
             </div>
           </details>
 
+          <Reclama plasare="continut_sus" format="dreptunghi" className="mt-8" />
+
           <section className="mt-12">
             <h2 className={TITLU_SECTIUNE}>
               {comparatie.a.nume} vs {comparatie.b.nume}: ce diferă în practică
@@ -435,7 +438,9 @@ export default async function ComparatiePage({ params }: Props) {
         </div>
       </div>
 
+      <ReclamaIntreSectiuni />
       <Faq items={faq} />
+      <ReclamaMultiplex />
     </>
   );
 }

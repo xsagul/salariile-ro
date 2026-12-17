@@ -29,11 +29,11 @@ const GOOGLE_ANALYTICS_CONNECT =
 // de domenii, nu gazdele una câte una. Un domeniu lipsă nu dă nicio eroare în contul AdSense:
 // reclama pur și simplu nu apare (lecția din 13 august 2026). Se verifică în consola browserului.
 const ADSENSE_SCRIPT =
-  "https://*.googlesyndication.com https://partner.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com";
+  "https://*.googlesyndication.com https://*.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://adservice.google.ro https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com https://www.google.com";
 const ADSENSE_FRAME =
-  "https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://fundingchoicesmessages.google.com";
+  "https://*.doubleclick.net https://*.googlesyndication.com https://*.googleadservices.com https://*.adtrafficquality.google https://*.google.com https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com";
 const ADSENSE_CONNECT =
-  "https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://csi.gstatic.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com";
+  "https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://adservice.google.com https://adservice.google.ro https://csi.gstatic.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com https://*.google.com";
 const GOOGLE_FONTS_STYLE = "https://fonts.googleapis.com";
 const GOOGLE_FONTS_ASSET = "https://fonts.gstatic.com";
 

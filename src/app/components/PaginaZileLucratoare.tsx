@@ -218,7 +218,7 @@ export default function PaginaZileLucratoare({ an }: { an: AnZileLucratoare }) {
                 Temei: <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646" target="_blank" rel="noopener">Codul Muncii</a>, art. 139 și 142.
               </p>
               {/* După răspuns (tabelul și descărcarea), înaintea calendarului: src/lib/reclame.ts. */}
-              <Reclama plasare="continut" className="mt-8" />
+              <Reclama plasare="continut_sus" format="dreptunghi" className="mt-8" />
             </div>
 
             {/* CALENDAR — 12 luni, același ca la zile libere (proprietar, 27 sept. 2026). */}
@@ -258,7 +258,7 @@ export default function PaginaZileLucratoare({ an }: { an: AnZileLucratoare }) {
           {/* Calculatorul pe interval a ieșit pe 27 sept. 2026: proprietarul nu i-a văzut rostul,
               iar pe 18–26 sept. l-au folosit 10 din 88 de vizitatori măsurați. */}
 
-          <Reclama plasare="continut" pereche className={INAINTE_DE_SECTIUNE} />
+          <Reclama plasare="continut_jos" format="lat" className={INAINTE_DE_SECTIUNE} />
 
           {/* CE FACI CU NUMĂRUL */}
           <div className={`${SEPARATOR_SECTIUNE} md:grid md:grid-cols-5 md:gap-6`}>
@@ -302,6 +302,8 @@ export default function PaginaZileLucratoare({ an }: { an: AnZileLucratoare }) {
               </div>
             </aside>
           </div>
+
+          <Reclama plasare="multiplex" format="multiplex" className={INAINTE_DE_SECTIUNE} />
 
         </div>
       </div>

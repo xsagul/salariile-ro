@@ -17,6 +17,7 @@ import Link from "@/app/components/Link";
 import DataAssetCard from "@/app/components/DataAssetCard";
 import { Breadcrumb, Faq, H1, Lead, TITLU_SECTIUNE, SPATIU_JOS, SPATIU_SUS } from "@/app/components/ui";
 import { CardCifra, NotaSursa, lei, procent } from "@/app/components/Salarii";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import {
   AN_OCUPATII,
   MATRICE_OCUPATII,
@@ -265,6 +266,8 @@ export default function FemeiBarbatiPage() {
             discriminării la post egal; pentru asta ar trebui date pe post individual, pe care INS nu le publică.
           </p>
 
+          <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
+
           <section className="mt-12">
             <h2 className={TITLU_SECTIUNE}>
               Diferența pe grupe de ocupații
@@ -417,7 +420,9 @@ export default function FemeiBarbatiPage() {
         </div>
       </div>
 
+      <ReclamaIntreSectiuni />
       <Faq items={FAQ} />
+      <ReclamaMultiplex />
     </>
   );
 }

@@ -13,6 +13,7 @@ import { MESERII, COMPARATII, dateMeserieSauEroare } from "@/lib/meserii";
 import { reperMeserie } from '@/lib/repere-meserii';
 import { textIndicator } from '@/lib/indicator-meserie';
 import AlegeComparatie from '@/app/components/AlegeComparatie';
+import { ReclamaSusContinut, ReclamaMultiplex } from "@/app/components/Reclama";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
@@ -158,7 +159,9 @@ export default function ComparaPage() {
         </div>
       </div>
 
+      <ReclamaSusContinut />
       <Faq items={FAQ} />
+      <ReclamaMultiplex />
     </>
   );
 }

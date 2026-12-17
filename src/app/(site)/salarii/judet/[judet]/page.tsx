@@ -15,6 +15,7 @@ import Link from "@/app/components/Link";
 import { notFound } from "next/navigation";
 import { Breadcrumb, Faq, H1, Lead, TITLU_SECTIUNE, SPATIU_JOS, SPATIU_SUS } from "@/app/components/ui";
 import { CardCifra, LinkCard, NotaSursa, lei, procent } from "@/app/components/Salarii";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { denumireScurtaCaenRev2 } from "@/lib/caen-denumiri";
 import {
   AN_JUDETE,
@@ -225,6 +226,8 @@ export default async function JudetPage({ params }: Props) {
             />
           </div>
 
+          <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
+
           <section className="mt-12">
             <h2 className={TITLU_SECTIUNE}>
               Câștiguri medii brute lunare pe activități în {judet.nume} ({AN})
@@ -341,7 +344,9 @@ export default async function JudetPage({ params }: Props) {
         </div>
       </div>
 
+      <ReclamaIntreSectiuni />
       <Faq items={intrebari} />
+      <ReclamaMultiplex />
     </>
   );
 }

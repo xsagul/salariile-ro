@@ -27,7 +27,8 @@ const SECURITATE: Record<string, string> = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   // Ca în _headers, cu o excepție: „Sortează după apropiere” cere locația, numai pentru pagina
   // noastră (self), niciodată pentru iframe-uri. Cu geolocation=() butonul n-ar funcționa deloc.
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), browsing-topics=()",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(self), payment=(), usb=()",
+  "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
 };
 

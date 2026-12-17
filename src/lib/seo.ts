@@ -111,8 +111,8 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/noutati": new Date("2026-11-19T00:00:00.000Z"),
   "/despre": new Date("2026-11-19T00:00:00.000Z"),
   "/contact": new Date("2026-04-01T00:00:00.000Z"),
-  "/politica-confidentialitate": new Date("2026-10-15T00:00:00.000Z"),
-  "/cookies": new Date("2026-10-15T00:00:00.000Z"),
+  "/politica-confidentialitate": new Date("2026-12-17T00:00:00.000Z"),
+  "/cookies": new Date("2026-12-17T00:00:00.000Z"),
   "/termeni": new Date("2026-10-15T00:00:00.000Z"),
 };
 

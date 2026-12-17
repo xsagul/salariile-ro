@@ -14,6 +14,7 @@ import Link from "@/app/components/Link";
 import DataAssetCard from "@/app/components/DataAssetCard";
 import { Breadcrumb, Faq, H1, Lead, TITLU_SECTIUNE, SPATIU_JOS, SPATIU_SUS } from "@/app/components/ui";
 import { CardCifra, NotaSursa, lei, procent, trimestruScurt } from "@/app/components/Salarii";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import {
   AN_OCUPATII,
   MATRICE_OCUPATII,
@@ -288,6 +289,8 @@ export default function LocuriVacantePage() {
             <SerieTrimestre valori={TOTAL.serie} etichete={PERIOADE_VACANTE} />
           </section>
 
+          <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
+
           <section className="mt-12">
             <h2 className={TITLU_SECTIUNE}>
               Cerere și plată, pe aceleași grupe
@@ -386,7 +389,9 @@ export default function LocuriVacantePage() {
         </div>
       </div>
 
+      <ReclamaIntreSectiuni />
       <Faq items={FAQ} />
+      <ReclamaMultiplex />
     </>
   );
 }

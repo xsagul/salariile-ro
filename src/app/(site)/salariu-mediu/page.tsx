@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import { Formula, PaginiConexe, TITLU_CARD, TITLU_PAGINA, TITLU_SECTIUNE, SPATIU_JOS, SPATIU_SUS, SUB_TITLU, LISTA_FAQ } from "@/app/components/ui";
 import Image from "next/image";
 import Link from "@/app/components/Link";
-import { ReclamaIntreSectiuni } from "@/app/components/Reclama";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { LATEST_INS_EARNINGS, verificaInsFataDeTempo } from "@/lib/date-salarii";
 import { LUNA_REFERINTA, TOTAL_ECONOMIE } from "@/lib/ins-date";
 import { personSchema } from "@/lib/person";
@@ -322,6 +322,9 @@ export default function SalariuMediuPage() {
             </aside>
           </div>
 
+          {/* După media față de minim, înaintea medianei: src/lib/reclame.ts. */}
+          <Reclama plasare="continut_sus" format="lat" className="mt-[38px] sm:mt-[42px]" />
+
           {/* RÂND 4 — mediana (aha-ul onest) */}
           <div className={row}>
             <div className="md:col-span-3">
@@ -528,6 +531,7 @@ export default function SalariuMediuPage() {
           { href: "/salariu-minim", label: "Salariul minim 2026", descriere: "Cât e minimul și cum se calculează netul." },
         ]}
       />
+      <ReclamaMultiplex />
     </>
   );
 }

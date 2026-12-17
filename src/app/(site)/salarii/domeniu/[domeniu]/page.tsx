@@ -23,6 +23,7 @@ import { concluzieMeserie } from "@/app/components/SalariuConcluzie";
 import { netDeStart } from "@/app/components/SalariuGrila";
 import { netOficialDeStart } from "@/app/components/SalariuOficial";
 import { netDeclarat } from "@/app/components/SalariuDeclarat";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 import { TABEL_STANDARD } from "@/app/components/TabelArticol";
@@ -241,6 +242,8 @@ export default async function DomeniuPage({ params }: Props) {
             />
           </div>
 
+          <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
+
           <section className="mt-12">
             <h2 className={TITLU_SECTIUNE}>
               Toate meseriile din {numeMic}
@@ -376,7 +379,9 @@ export default async function DomeniuPage({ params }: Props) {
         </div>
       </div>
 
+      <ReclamaIntreSectiuni />
       <Faq items={intrebari} />
+      <ReclamaMultiplex />
     </>
   );
 }

@@ -234,13 +234,17 @@ const SCRIPT_ORDINE = `<script>
   </script>`;
 
 /**
- * O reclamă în listă, după al cincilea anunț (src/lib/reclame.ts): după ce omul a văzut primele
- * oferte, nu înaintea lor. O listă de cel mult cinci anunțuri n-o primește. „Sortează după
- * apropiere” rescrie lista numai cu anunțuri, deci reclama dispare atunci, fără să încurce ordinea.
+ * Reclame în lista de anunțuri (src/lib/reclame.ts): după al treilea anunț când lista are cel
+ * puțin 4 oferte (plus una după al zecelea pe listele lungi), sau la final când sunt 1–3 oferte.
+ * „Sortează după apropiere” rescrie lista numai cu anunțuri, deci reclama dispare atunci.
  */
 function cuReclamaInLista(carduri: string[]): string {
-  if (carduri.length <= 5) return carduri.join("");
-  return [...carduri.slice(0, 5), htmlReclama("anunturi", "py-1", "li"), ...carduri.slice(5)].join("");
+  if (carduri.length === 0) return "";
+  if (carduri.length <= 3) return [...carduri, htmlReclama("anunturi_lista", "py-1", "li")].join("");
+  const out = [...carduri.slice(0, 3), htmlReclama("anunturi_lista", "py-1", "li"), ...carduri.slice(3, 10)];
+  if (carduri.length >= 12) out.push(htmlReclama("anunturi_lista", "py-1", "li"), ...carduri.slice(10));
+  else if (carduri.length > 10) out.push(...carduri.slice(10));
+  return out.join("");
 }
 
 /** `p`: numele principal al grupului; câmpul gol arată numai principalele, ca „Chelner” să nu dubleze „Ospătar”. */
@@ -723,7 +727,7 @@ export async function paginaAnunt(req: Request, env: Env, id: number, slug: stri
         <div class="mt-5 text-base text-stone-800">${descriereHtml(a.descriere)}</div>
         <p class="mt-4 text-xs text-stone-600">Publicat pe ${data(a.confirmat_la!)} · valabil până pe ${data(a.expira_la!)}</p>
       </div>
-      ${htmlReclama("anunturi", "py-2")}
+      ${htmlReclama("anunturi_detaliu", "py-2")}
       </div>
       <div class="flex flex-col gap-4">
         <div class="${CARD}" data-card-contact>

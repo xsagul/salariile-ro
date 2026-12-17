@@ -9,6 +9,7 @@ import { getAllArticles, formatDateRo } from "@/lib/noutati";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 import { TITLU_PAGINA, SPATIU_JOS, SPATIU_SECTIUNE, SPATIU_SUS, SUB_TITLU } from "@/app/components/ui";
+import Reclama from "@/app/components/Reclama";
 
 const NOUTATI_TITLU = "Noutăți despre salarii și taxe în România";
 const NOUTATI_DESC =
@@ -101,6 +102,7 @@ export default function NoutatiPage() {
                 ))}
               </ul>
             )}
+            <Reclama plasare="continut_jos" format="lat" className="mt-10" />
           </div>
         </section>
       </div>

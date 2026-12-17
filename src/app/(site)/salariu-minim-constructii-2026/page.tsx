@@ -4,6 +4,7 @@ import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, 
 import { calculStandardCuRegim, SALARIU_MINIM, SALARIU_MINIM_CONSTRUCTII } from "@/lib/fiscal";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
+import { ReclamaSusContinut, ReclamaMultiplex } from "@/app/components/Reclama";
 
 // Titlul fără cifre de net în SERP (19 noiembrie 2026): vechiul titlu cu
 // „4.582 lei brut, 2.754 net” închidea întrebarea în rezultate (0,57% CTR).
@@ -166,6 +167,8 @@ export default function SalariuMinimConstructii2026Page() {
         </p>
       </Section>
 
+      <ReclamaSusContinut />
+
       <Section
         companion={
           <CardCompanion titlu="Temeiul legal">
@@ -231,6 +234,7 @@ export default function SalariuMinimConstructii2026Page() {
           { href: "/noutati/salariul-minim-1-iulie-2026", label: "Ce s-a schimbat la 1 iulie", descriere: "Noul minim general și efectul lui asupra netului." },
         ]}
       />
+      <ReclamaMultiplex />
     </>
   );
 }

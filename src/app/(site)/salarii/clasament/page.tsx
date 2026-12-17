@@ -8,6 +8,7 @@ import { netOficialDeStart } from "@/app/components/SalariuOficial";
 import { netDeclarat } from "@/app/components/SalariuDeclarat";
 import { ogPage, twPage } from "@/lib/seo";
 import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import Reclama, { ReclamaMultiplex } from "@/app/components/Reclama";
 
 type IntrareClasament = {
   slug: string;
@@ -94,6 +95,8 @@ export default function Clasament() {
           {entries.length} de meserii ordonate după reperul net lunar publicat pe pagina fiecăreia. Coloana din dreapta arată tipul sursei (salarii plătite la stat, anunțuri verificate, grila legii, tabele oficiale sau repere declarate), ca să știi exact ce compari.
         </Lead>
 
+        <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
+
         <div className="my-8 overflow-x-auto">
           <table className={TABEL_STANDARD}>
             <caption className="sr-only">Clasament salarii nete pe meserii și sursa reperului</caption>
@@ -142,6 +145,7 @@ export default function Clasament() {
           </p>
         </div>
       </div>
+      <ReclamaMultiplex />
     </div>
   );
 }

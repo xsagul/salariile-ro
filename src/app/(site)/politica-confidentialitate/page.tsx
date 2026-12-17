@@ -70,7 +70,7 @@ export default function PoliticaConfidentialitatePage() {
         <Lead>
           Salariile.ro respectă Regulamentul UE 2016/679 privind protecția datelor cu caracter personal (GDPR) și Legea 190/2018. Această politică explică ce date prelucrăm, în ce scop și ce drepturi ai ca vizitator.
         </Lead>
-        <Eyebrow>ÎN VIGOARE: 15 OCTOMBRIE 2026 · CONSENT MODE · RECLAME GOOGLE ADSENSE</Eyebrow>
+        <Eyebrow>ÎN VIGOARE: 17 DECEMBRIE 2026 · CONSENT MODE · RECLAME GOOGLE ADSENSE</Eyebrow>
       </Hero>
 
       <div>
@@ -117,7 +117,7 @@ export default function PoliticaConfidentialitatePage() {
             </ul>
             <h3 id="reclame">Reclamele Google AdSense</h3>
             <p>
-              Din 15 octombrie 2026, pe unele pagini se afișează reclame prin Google AdSense, marcate cu „Publicitate”. Nu apar în calculatoare, în formulare, în widgeturile pentru alte site-uri și pe paginile legale. Ce scrii în calculatoare nu ajunge la Google și nu influențează reclamele: sumele rămân în browser-ul tău.
+              Din 15 octombrie 2026, pe paginile de conținut și sub calculatoare se afișează reclame prin Google AdSense, marcate cu „Publicitate” (inclusiv formate discrete de tip ancoră jos, vinietă între pagini și laterale pe ecrane late), iar vizitatorii cu blocare de reclame pot vedea un mesaj opțional Google care poate fi închis. Reclamele nu apar în calculatoare, în formulare, în widgeturile pentru alte site-uri și pe paginile legale. Ce scrii în calculatoare nu ajunge la Google și nu influențează reclamele: sumele rămân în browser-ul tău.
             </p>
             <p>
               Ca să afișeze și să măsoare reclamele, Google primește de la browserul tău adresa IP, tipul browserului și al dispozitivului, adresa paginii și alte date tehnice. Ce face Google cu ele depinde de alegerea din mesajul de consimțământ:
@@ -254,7 +254,7 @@ Cookies de analiză GA4 și cookies publicitare Google apar numai după acord, i
             <p>
               Această politică poate fi actualizată periodic, în special dacă se modifică stack-ul tehnic al site-ului sau apar cerințe legale noi. Versiunea curentă este menționată în antetul paginii cu data intrării în vigoare. Modificările semnificative vor fi anunțate vizibil pe homepage înainte de a intra în vigoare.
             </p>
-            <p className="source-note">Ultima actualizare: {EMAIL_ACTIV ? "22 octombrie 2026 — confirmarea anunțurilor de angajare pe email, trimis prin Resend, CV-ul pe email și numerele afișate la apăsare; " : ""}29 septembrie 2026 — datele din anunțurile de angajare (emailul și telefonul celui care publică, amprenta pentru limita pe zi, raportările); GA4, CMP-ul Google și Consent Mode rămân neschimbate.</p>
+            <p className="source-note">Ultima actualizare: 17 decembrie 2026 — unități dedicate Google AdSense, formate discrete de tip overlay și mesaj opțional pentru blocarea reclamelor (excluse de pe paginile legale, formulare și widgeturi); {EMAIL_ACTIV ? "22 octombrie 2026 — confirmarea anunțurilor de angajare pe email, trimis prin Resend, CV-ul pe email și numerele afișate la apăsare; " : ""}GA4, CMP-ul Google și Consent Mode rămân neschimbate.</p>
         </Section>
       </div>
     </>

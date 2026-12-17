@@ -31,7 +31,7 @@ import { calculStandard } from '@/lib/fiscal';
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, MESERII_LAST_MODIFIED } from "@/lib/seo";
 import { TABEL_IN_CARD } from "@/app/components/TabelArticol";
-import { ReclamaIntreSectiuni } from "@/app/components/Reclama";
+import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 
 interface Props {
   params: Promise<{ meserie: string }>;
@@ -375,6 +375,7 @@ export default async function MeseriePage({ params }: Props) {
                   Calculează netul
                 </Link>
               </div>
+              <Reclama plasare="continut_sus" format="dreptunghi" className="mt-6" />
             </aside>
           </div>
 
@@ -389,6 +390,7 @@ export default async function MeseriePage({ params }: Props) {
 
       <ReclamaIntreSectiuni />
       <Faq items={faq} />
+      <ReclamaMultiplex />
     </>
   );
 }

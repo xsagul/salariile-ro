@@ -4,6 +4,7 @@ import Link from "@/app/components/Link";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { Section, Breadcrumb, CardCompanion, Repere, PaginiConexe, Faq, TITLU_PAGINA, SPATIU_JOS, SPATIU_SUS } from "@/app/components/ui";
+import { ReclamaSusContinut, ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 
 const PATH = "/saga";
 const ACTUALIZAT = PAGE_LAST_MODIFIED[PATH].toLocaleDateString("ro-RO", {
@@ -156,6 +157,8 @@ export default function SagaPage() {
         </p>
       </Section>
 
+      <ReclamaSusContinut />
+
       <Section>
         <h2>Licența Freeware vs licența plătită</h2>
         <p>
@@ -216,6 +219,7 @@ export default function SagaPage() {
         </p>
       </Section>
 
+      <ReclamaIntreSectiuni />
       <Faq items={FAQ} />
 
       <PaginiConexe
@@ -226,6 +230,7 @@ export default function SagaPage() {
           { href: "/calculator-pfa", label: "Calculator PFA", descriere: "Calculează taxele pentru activitate independentă." },
         ]}
       />
+      <ReclamaMultiplex />
     </>
   );
 }

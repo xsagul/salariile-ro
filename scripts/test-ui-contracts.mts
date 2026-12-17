@@ -55,9 +55,10 @@ assert.match(header, /<header ref=\{headerRef\} className="hairline-b relative w
 assert.doesNotMatch(header, /data-navbar|VariantaNavbar|sticky/, "Codul testului A/B/C nu mai are ce căuta în bară");
 assert.doesNotMatch(header, /localStorage|sessionStorage|document\.cookie/, "Bara nu citește și nu scrie nimic pe dispozitiv");
 assert.doesNotMatch(embedLayout, /stats\.js|umami/i, "Layout-ul embed nu trebuie să activeze analytics");
-assert.doesNotMatch(embedLayout, /adsbygoogle|googlesyndication|googletagmanager|google-analytics/i, "Layout-ul embed nu trebuie să activeze AdSense sau GA4");
-assert.match(siteLayout, /import \{ ADSENSE_CLIENT \} from "@\/lib\/reclame"[\s\S]*"google-adsense-account": ADSENSE_CLIENT/, "Verificarea AdSense trebuie să rămână în meta tag, cu contul din src/lib/reclame.ts");
+assert.doesNotMatch(embedLayout, /adsbygoogle|googlesyndication|googletagmanager|google-analytics|fundingchoices/i, "Layout-ul embed nu trebuie să activeze AdSense, Ad Blocking Recovery sau GA4");
+assert.match(siteLayout, /import \{ ADSENSE_CLIENT, ADSENSE_PUBLISHER \} from "@\/lib\/reclame"[\s\S]*"google-adsense-account": ADSENSE_CLIENT/, "Verificarea AdSense trebuie să rămână în meta tag, cu contul din src/lib/reclame.ts");
 assert.match(siteLayout, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, "Scriptul AdSense trebuie să publice CMP-ul Google");
+assert.match(siteLayout, /fundingchoicesmessages\.google\.com\/i\/\$\{ADSENSE_PUBLISHER\}\?ers=1/, "Tagul Google Ad Blocking Recovery trebuie încărcat pe layout-ul public");
 assert.doesNotMatch(siteLayout + rootLayout, /<ins[^>]+adsbygoogle|adsbygoogle\.push/, "Layout-urile nu conțin unități de reclamă: sloturile stau în pagini, prin componenta Reclama");
 assert.match(rootLayout, /google-consent-default[\s\S]*strategy="beforeInteractive"[\s\S]*analytics_storage':'denied'/, "Consent Mode trebuie inițializat pe denied înaintea tagurilor");
 assert.match(rootLayout, /googlefc\.callbackQueue=window\.googlefc\.callbackQueue\|\|\[\]/, "Coada API a CMP-ului trebuie inițializată înaintea scriptului AdSense");
@@ -135,17 +136,27 @@ assert.match(googlePreferences, /CONSENT_API_READY[\s\S]*showRevocationMessage/,
 assert.match(csp, /ADSENSE_SCRIPT[\s\S]*ADSENSE_FRAME[\s\S]*ADSENSE_CONNECT/, "CSP-ul public trebuie să permită CMP-ul AdSense");
 assert.equal((await read("public/ads.txt")).trim(), "google.com, pub-5894290637571256, DIRECT, f08c47fec0942fa0", "ads.txt trebuie să autorizeze numai contul AdSense al site-ului");
 
-// Reclamele (mandatul de venituri, 15 octombrie 2026). Regulile de plasare din
-// src/lib/reclame.ts, verificate aici ca să nu se piardă la următoarea pagină nouă.
+// Reclamele (mandatul de venituri, 15 octombrie 2026; arhitectură optimizată pe termen lung 17 decembrie 2026).
+// Regulile de plasare din src/lib/reclame.ts, verificate aici ca să nu se piardă la următoarea pagină nouă.
 const reclame = await read("src/lib/reclame.ts");
-assert.match(reclame, /export const ADSENSE_CLIENT = "ca-pub-5894290637571256";/, "Contul AdSense are un singur proprietar: src/lib/reclame.ts");
+assert.match(reclame, /export const ADSENSE_PUBLISHER = "pub-5894290637571256";/, "Publisher ID are un singur proprietar: src/lib/reclame.ts");
+assert.match(reclame, /export const ADSENSE_CLIENT = `ca-\$\{ADSENSE_PUBLISHER\}`;/, "Contul AdSense derivă din ADSENSE_PUBLISHER");
 const unitati = reclame.match(/export const UNITATI = \{([\s\S]*?)\} as const;/);
 assert.ok(unitati, "UNITATI trebuie să rămână un obiect literal în src/lib/reclame.ts");
+const slotIds = new Map<string, string>();
 for (const [, plasare, id] of unitati[1].matchAll(/^\s*(\w+): "([^"]*)",/gm)) {
   assert.match(id, /^(\d{6,})?$/, `Unitatea „${plasare}” trebuie să fie data-ad-slot din AdSense (numai cifre) sau goală`);
+  if (id) {
+    assert.ok(!slotIds.has(id), `Unitatea „${plasare}” reutilizează slotul ${id} al lui „${slotIds.get(id)}”; fiecare plasare are propria unitate pentru Active View și raportare`);
+    slotIds.set(id, plasare);
+  }
 }
-// Pagina nu sare când vine reclama: dimensiune fixă pe lățime, rezervată din HTML.
-assert.match(reclame, /CLASA_INS_RECLAMA = "adsbygoogle inline-block h-\[250px\] w-\[300px\] min-\[368px\]:h-\[280px\] min-\[368px\]:w-\[336px\]"/, "Slotul de reclamă trebuie să aibă dimensiunea rezervată pe fiecare lățime");
+assert.ok(slotIds.size >= 7, "Toate cele 7 plasări trebuie să aibă unități dedicate distincte");
+// Pagina nu sare când vine reclama: dimensiuni fixe pe praguri de lățime, rezervate din HTML.
+assert.match(reclame, /dreptunghi:\s*"adsbygoogle inline-block h-\[250px\] w-\[300px\] min-\[368px\]:h-\[280px\] min-\[368px\]:w-\[336px\]"/, "Formatul dreptunghi trebuie să rezerve dimensiunile fixe");
+assert.match(reclame, /min-\[784px\]:h-\[90px\] min-\[784px\]:w-\[728px\] min-\[1040px\]:h-\[90px\] min-\[1040px\]:w-\[970px\]/, "Formatul orizontal trebuie să rezerve 728×90 și 970×90 fără overflow");
+assert.match(reclame, /min-\[784px\]:h-\[90px\] min-\[784px\]:w-\[728px\] min-\[1040px\]:h-\[250px\] min-\[1040px\]:w-\[970px\]/, "Formatul lat trebuie să rezerve 728×90 și 970×250 fără overflow");
+assert.match(reclame, /MARJA_INCARCARE_RECLAMA = "150px 0px"/, "Lazy-loading-ul rămâne la 150 px pentru a proteja Active View Viewability");
 // Niciun slot în calculatoare, formulare, widgeturi sau pe paginile legale și de contact.
 const faraReclame = [
   "src/app/(embed)/layout.tsx",
@@ -157,11 +168,13 @@ for (const f of faraReclame) {
   assert.doesNotMatch(await read(f), /components\/Reclama"|htmlReclama|adsbygoogle/, `${f}: aici nu intră reclame (src/lib/reclame.ts)`);
 }
 const componentaReclama = await read("src/app/components/Reclama.tsx");
-assert.doesNotMatch(componentaReclama, /data-ad-format/, "Reclama folosește dimensiunea fixă, nu formatul automat care schimbă înălțimea");
-// AdSense umple casetele în ordinea din pagină: una ascunsă, fără lățime, ar opri cererile pentru
-// toate casetele de după ea. A doua casetă din pereche apare numai pe PC, după verificarea lățimii.
+assert.doesNotMatch(componentaReclama, /data-ad-format="auto"/, "Unitățile Display folosesc dimensiuni fixe, nu data-ad-format=\"auto\" care schimbă înălțimea");
 assert.doesNotMatch(componentaReclama, /<ins[^>]*hidden/, "Nicio casetă de reclamă ascunsă în HTML");
-assert.match(componentaReclama, /matchMedia\(PE_PC\)\.matches[\s\S]*createElement\("ins"\)/, "A doua casetă din pereche se pune în pagină numai pe PC");
+// Headerele Cloudflare și Worker trebuie să permită popup-urile din clicurile pe reclame și Topics API.
+const cfHeaders = await read("scripts/genereaza-cloudflare.mts");
+const workerIndex = await read("worker/index.ts");
+assert.match(cfHeaders, /Cross-Origin-Opener-Policy: same-origin-allow-popups/, "COOP trebuie să permită popup-urile pentru clicurile pe reclame AdSense");
+assert.doesNotMatch(cfHeaders + workerIndex, /browsing-topics=\(\)/, "Permissions-Policy nu trebuie să blocheze Topics API");
 // Paginile legale descriu reclamele care rulează, nu starea dinainte de 15 octombrie 2026.
 assert.match(await read("src/app/(site)/politica-confidentialitate/page.tsx"), /id="reclame"[\s\S]*reclame limitate/, "Politica de confidențialitate trebuie să descrie reclamele și alegerea din CMP");
 assert.doesNotMatch(await read("src/app/(site)/cookies/page.tsx"), /nu afișează reclame|reclamele sunt oprite/, "Pagina de cookies nu mai poate spune că reclamele sunt oprite");
