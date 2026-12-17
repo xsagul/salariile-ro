@@ -29,11 +29,11 @@ const GOOGLE_ANALYTICS_CONNECT =
 // de domenii, nu gazdele una câte una. Un domeniu lipsă nu dă nicio eroare în contul AdSense:
 // reclama pur și simplu nu apare (lecția din 13 august 2026). Se verifică în consola browserului.
 const ADSENSE_SCRIPT =
-  "https://*.googlesyndication.com https://*.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://adservice.google.ro https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com https://www.google.com";
+  "https://*.googlesyndication.com https://*.googleadservices.com https://www.googletagservices.com https://adservice.google.com https://adservice.google.ro https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com https://www.google.com https://*.gstatic.com https://*.2mdn.net";
 const ADSENSE_FRAME =
-  "https://*.doubleclick.net https://*.googlesyndication.com https://*.googleadservices.com https://*.adtrafficquality.google https://*.google.com https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com";
+  "blob: https: https://*.doubleclick.net https://*.googlesyndication.com https://*.googleadservices.com https://*.adtrafficquality.google https://*.google.com https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com";
 const ADSENSE_CONNECT =
-  "https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://adservice.google.com https://adservice.google.ro https://csi.gstatic.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com https://*.google.com";
+  "https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://adservice.google.com https://adservice.google.ro https://csi.gstatic.com https://*.gstatic.com https://*.2mdn.net https://*.googlevideo.com https://*.gvt1.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.fundingchoicesmessages.google.com https://*.google.com";
 const GOOGLE_FONTS_STYLE = "https://fonts.googleapis.com";
 const GOOGLE_FONTS_ASSET = "https://fonts.gstatic.com";
 
@@ -48,6 +48,8 @@ export function construiesteCsp({
   frameAncestors,
   development = false,
   imgSrc = "'self' blob: data:",
+  mediaSrc,
+  workerSrc,
   connectSrc,
   frameSrc,
   styleSrc = "'self' 'unsafe-inline'",
@@ -57,6 +59,8 @@ export function construiesteCsp({
   frameAncestors: string;
   development?: boolean;
   imgSrc?: string;
+  mediaSrc?: string;
+  workerSrc?: string;
   connectSrc?: string;
   frameSrc?: string;
   styleSrc?: string;
@@ -67,6 +71,8 @@ export function construiesteCsp({
     script-src ${scriptSrc}${development ? " 'unsafe-eval'" : ""};
     style-src ${styleSrc};
     img-src ${imgSrc};
+    ${mediaSrc ? `media-src ${mediaSrc};` : ""}
+    ${workerSrc ? `worker-src ${workerSrc};` : ""}
     ${connectSrc ? `connect-src ${connectSrc};` : ""}
     ${frameSrc ? `frame-src ${frameSrc};` : ""}
     font-src ${fontSrc};
@@ -98,6 +104,8 @@ export const CSP_PAGINI_PUBLICE = construiesteCsp({
   frameAncestors: "'none'",
   styleSrc: `'self' 'unsafe-inline' ${GOOGLE_FONTS_STYLE}`,
   imgSrc: `'self' blob: data: https:`,
+  mediaSrc: `'self' blob: data: https:`,
+  workerSrc: `'self' blob:`,
   connectSrc: `'self' ${GOOGLE_ANALYTICS_CONNECT} ${ADSENSE_CONNECT}`,
   frameSrc: `'self' ${ADSENSE_FRAME}`,
   fontSrc: `'self' data: ${GOOGLE_FONTS_ASSET}`,
@@ -114,6 +122,8 @@ export const CSP_ANUNTURI = construiesteCsp({
   frameAncestors: "'none'",
   styleSrc: `'self' 'unsafe-inline' ${GOOGLE_FONTS_STYLE}`,
   imgSrc: `'self' blob: data: https:`,
+  mediaSrc: `'self' blob: data: https:`,
+  workerSrc: `'self' blob:`,
   connectSrc: `'self' ${GOOGLE_ANALYTICS_CONNECT} ${ADSENSE_CONNECT}`,
   // Harta de pe pagina anunțului: OpenStreetMap, nu Google Maps încorporat (fără cookies Google).
   frameSrc: `'self' ${ADSENSE_FRAME} https://www.openstreetmap.org`,

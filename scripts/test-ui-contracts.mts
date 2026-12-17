@@ -137,6 +137,7 @@ for (const nume of [...calculatoare, "FiltruMeserii", "EmbedCode", "Masurare", "
 
 assert.match(googlePreferences, /CONSENT_API_READY[\s\S]*showRevocationMessage/, "Setările cookies trebuie să redeschidă mesajul Google");
 assert.match(csp, /ADSENSE_SCRIPT[\s\S]*ADSENSE_FRAME[\s\S]*ADSENSE_CONNECT/, "CSP-ul public trebuie să permită CMP-ul AdSense");
+assert.match(csp, /mediaSrc:\s*`'self' blob: data: https:`/, "CSP-ul public trebuie să permită media-src pentru viniete și reclame video");
 assert.equal((await read("public/ads.txt")).trim(), "google.com, pub-5894290637571256, DIRECT, f08c47fec0942fa0", "ads.txt trebuie să autorizeze numai contul AdSense al site-ului");
 
 // Reclamele (mandatul de venituri, 15 octombrie 2026; arhitectură optimizată pe termen lung 17 decembrie 2026).
