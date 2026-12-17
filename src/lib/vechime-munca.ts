@@ -48,6 +48,38 @@ function parseDataUtc(iso: string): number | null {
   return t;
 }
 
+/** Formatează tastarea numerică în format românesc ZZ.LL.AAAA (acceptă și lipirea unei date ISO YYYY-MM-DD). */
+export function formateazaDataRo(raw: string): string {
+  const curat = raw.trim();
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(curat);
+  if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
+  const cifre = curat.replace(/\D/g, "").slice(0, 8);
+  if (cifre.length <= 2) return cifre;
+  if (cifre.length <= 4) return `${cifre.slice(0, 2)}.${cifre.slice(2)}`;
+  return `${cifre.slice(0, 2)}.${cifre.slice(2, 4)}.${cifre.slice(4)}`;
+}
+
+/** Convertește o dată validă din format românesc (ZZ.LL.AAAA, ZZ/LL/AAAA, ZZ-LL-AAAA) sau ISO în YYYY-MM-DD. */
+export function parseazaDataRoLaIso(text: string): string | null {
+  const curat = text.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(curat)) {
+    return parseDataUtc(curat) !== null ? curat : null;
+  }
+  const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(curat);
+  if (!m) return null;
+  const an = Number(m[3]);
+  if (an < 1940 || an > 2050) return null;
+  const iso = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return parseDataUtc(iso) !== null ? iso : null;
+}
+
+/** Convertește o dată ISO YYYY-MM-DD în format românesc ZZ.LL.AAAA (sau "" dacă e invalidă). */
+export function isoLaDataRo(iso: string): string {
+  if (parseDataUtc(iso) === null) return "";
+  const [an, luna, zi] = iso.trim().split("-");
+  return `${zi}.${luna}.${an}`;
+}
+
 /** Gradația de vechime din Legea-cadru nr. 153/2017, art. 10. */
 export function gradatiePentruAni(ani: number): GradatieVechime {
   if (ani < 3) return { gradatie: 0, interval: "Sub 3 ani", sporCumulat: "0%", aniUrmator: 3 };
