@@ -186,6 +186,30 @@ export default function Header() {
     };
   }, [open]);
 
+  // Plasă de siguranță pentru vinieta Google AdSense (#google_vignette) pe mobil:
+  // dacă un script terț a memorat `overflow: hidden` cât sertarul era deschis și îl
+  // restaurează la închiderea vinietei, deblocăm imediat scroll-ul paginii pe iOS/Android.
+  useEffect(() => {
+    if (open) return;
+    const deblocheazaScroll = () => {
+      if (window.location.hash.includes("google_vignette")) return;
+      if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+      if (document.documentElement.style.overflow === "hidden") document.documentElement.style.overflow = "";
+    };
+    deblocheazaScroll();
+    window.addEventListener("hashchange", deblocheazaScroll);
+    window.addEventListener("popstate", deblocheazaScroll);
+    window.addEventListener("pageshow", deblocheazaScroll);
+    const observator = new MutationObserver(deblocheazaScroll);
+    observator.observe(document.body, { attributes: true, attributeFilter: ["style"] });
+    return () => {
+      window.removeEventListener("hashchange", deblocheazaScroll);
+      window.removeEventListener("popstate", deblocheazaScroll);
+      window.removeEventListener("pageshow", deblocheazaScroll);
+      observator.disconnect();
+    };
+  }, [open, pathname]);
+
   const desktopLink = (active: boolean) =>
     `flex items-center text-sm font-medium transition-colors duration-100 ${
       active ? "text-stone-900" : "text-stone-600 hover:text-stone-900"
@@ -325,7 +349,19 @@ export default function Header() {
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <nav aria-label="Meniu principal" className="flex-1 overflow-y-auto overscroll-contain pb-6">
+        <nav
+          aria-label="Meniu principal"
+          className="flex-1 overflow-y-auto overscroll-contain pb-6"
+          onClickCapture={(event) => {
+            // Eliberăm scroll-ul SINCRON în faza de capture, înainte ca un listener de pe
+            // document/window (ex. Google AdSense Vignette) să captureze `body.style.overflow`.
+            if ((event.target as Element | null)?.closest("a[href]")) {
+              document.body.style.overflow = "";
+              document.body.style.paddingRight = "";
+              setOpen(false);
+            }
+          }}
+        >
           {NAV.map((item) =>
             isGroup(item) ? (
               <div key={item.label} className="border-b border-stone-200">

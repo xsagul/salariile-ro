@@ -112,13 +112,21 @@ export default function Reclama({
 
   if (formatEfectiv === "multiplex") {
     return (
-      <aside ref={slot} aria-label={eticheta} className={`${CLASA_SLOT_RECLAMA} ${className}`} data-reclama={plasare}>
+      <aside
+        ref={slot}
+        aria-label={eticheta}
+        className={`${CLASA_SLOT_RECLAMA} has-[ins[data-ad-status=unfilled]]:hidden ${className}`}
+        data-reclama={plasare}
+      >
         <span className={CLASA_ETICHETA_RECLAMA}>{eticheta}</span>
         <div className="min-h-[280px] w-full">
           <ins
             className="adsbygoogle block w-full"
             style={{ display: "block" }}
             data-ad-format="autorelaxed"
+            data-matched-content-ui-type="image_stacked,image_stacked"
+            data-matched-content-rows-num="2,1"
+            data-matched-content-columns-num="2,4"
             data-ad-client={ADSENSE_CLIENT}
             data-ad-slot={id}
           />
@@ -195,7 +203,7 @@ export function ReclamaInArticol({ className = "my-8" }: { className?: string })
 export function ReclamaMultiplex({ className = "" }: { className?: string }) {
   if (!unitate("multiplex")) return null;
   return (
-    <div className={`border-t border-stone-200 bg-canvas py-[38px] sm:py-[42px] ${className}`}>
+    <div className={`border-t border-stone-200 bg-canvas py-[38px] sm:py-[42px] has-[ins[data-ad-status=unfilled]]:hidden ${className}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reclama plasare="multiplex" format="multiplex" />
       </div>

@@ -44,7 +44,9 @@ assert.doesNotMatch(header, /id="desktop-[a-z-]+-menu"/, "Meniurile nu pot avea 
 // deschis odată (o singură stare, nu una pe grup).
 assert.match(header, /id="meniu-mobil"[\s\S]*inert=\{!open\}[\s\S]*style=\{\{ top: susSertar \}\}/, "Sertarul mobil e inert când e închis și pornește de sub bara de sus");
 assert.match(header, /aria-label=\{open \? "Închide meniul" : "Deschide meniul"\}/, "Butonul de meniu devine X pe loc");
-assert.match(header, /<nav aria-label="Meniu principal" className="[^"]*overflow-y-auto[^"]*overscroll-contain/, "Lista din sertar trebuie să aibă scroll propriu");
+assert.match(header, /<nav[\s\S]*?aria-label="Meniu principal"[\s\S]*?className="[^"]*overflow-y-auto[^"]*overscroll-contain/, "Lista din sertar trebuie să aibă scroll propriu");
+assert.match(header, /onClickCapture=[\s\S]*?document\.body\.style\.overflow = ""/, "Link-urile din sertarul mobil trebuie să elibereze sincron scroll-ul înainte ca vinieta AdSense să îl captureze");
+assert.match(header, /google_vignette[\s\S]*?MutationObserver/, "Header trebuie să elibereze scroll-ul dacă un overlay terț îl lasă blocat după închidere");
 assert.match(header, /useState<string \| null>\(\s*\(\) => NAV\.filter\(isGroup\)/, "Acordeonul mobil ține un singur grup deschis");
 assert.doesNotMatch(header, /groupsOpen/, "Nu reveni la o stare pe grup: se deschideau mai multe odată");
 assert.match(header, /aria-controls="meniu-mobil"/, "Butonul de meniu trebuie legat de sertar");
