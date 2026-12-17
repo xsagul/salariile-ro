@@ -50,10 +50,14 @@ function numeMinivacanta(s: number, e: number) {
 export function metadataZileLibere(an: AnZileLibere): Metadata {
   const titlu = `Zile libere ${an}: calendar și sărbători legale`;
   const descriere = `Calendar ${an} cu datele sărbătorilor legale și zilele de concediu propuse pentru minivacanțe.`;
+  const description =
+    an === 2027
+      ? "Zile libere 2027 în România: 17 sărbători legale, calendarul pe luni, minivacanțele și zilele-punte propuse bugetarilor (8 ianuarie, 31 mai, 29 noiembrie)."
+      : `Zile libere ${an} în România: sărbătorile legale pe date și zile ale săptămânii, calendarul pe luni și minivacanțele, cu zilele de concediu propuse.`;
   return {
     title: { absolute: `Zile libere ${an}: calendarul sărbătorilor legale` },
     // Construită ca descrierea de la zile lucrătoare (proprietar, 27 sept. 2026, varianta B).
-    description: `Zile libere ${an} în România: sărbătorile legale pe date și zile ale săptămânii, calendarul pe luni și minivacanțele, cu zilele de concediu propuse.`,
+    description,
     alternates: { canonical: `https://salariile.ro${cale(an)}` },
     openGraph: ogPage({ title: titlu, description: descriere, path: cale(an) }),
     twitter: twPage({ title: titlu, description: descriere }),
@@ -136,7 +140,10 @@ function dateAn(an: AnZileLibere) {
     },
     {
       q: "Sunt incluse zilele libere date de Guvern bugetarilor?",
-      a: "Nu. Calendarul arată doar sărbătorile din Codul Muncii. Zilele libere în plus pe care Guvernul le dă uneori în sectorul public le adăugăm abia după ce hotărârea e publicată. Dacă aparții altui cult creștin, Vinerea Mare, Paștele și Rusaliile ți se acordă după calendarul cultului tău.",
+      a:
+        an === 2027
+          ? "Nu în tabelul sărbătorilor legale din Codul Muncii. Pentru 2027, Ministerul Muncii a pus în dezbatere proiectul de hotărâre cu trei zile-punte pentru bugetari — 8 ianuarie, 31 mai și 29 noiembrie — recuperabile prin prelungirea programului. Ele nu sunt obligatorii în mediul privat. Dacă aparții altui cult creștin, Vinerea Mare, Paștele și Rusaliile ți se acordă după calendarul cultului tău."
+          : "Nu. Calendarul arată doar sărbătorile din Codul Muncii. Zilele libere în plus pe care Guvernul le dă uneori în sectorul public le adăugăm abia după ce hotărârea e publicată. Dacă aparții altui cult creștin, Vinerea Mare, Paștele și Rusaliile ți se acordă după calendarul cultului tău.",
     },
     {
       q: "Numărul zilelor lucrătoare din lună îmi schimbă salariul?",
@@ -354,6 +361,37 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
               ))}
             </div>
           </div>
+
+          {/* PUNȚI BUGETARI 2027 — proiect HG Ministerul Muncii, decembrie 2026 */}
+          {an === 2027 ? (
+            <div className={`${SEPARATOR_SECTIUNE} max-w-3xl`}>
+              <h2 className={TITLU_SECTIUNE}>Zile-punte propuse pentru bugetari în 2027</h2>
+              <p className="mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
+                Ministerul Muncii a pus în dezbatere în decembrie 2026 proiectul de hotărâre de Guvern prin care personalul
+                din sectorul public ar urma să primească trei zile libere suplimentare (recuperabile prin prelungirea
+                programului de lucru):
+              </p>
+              <ul className="mt-5 divide-y divide-stone-200 rounded-md border border-stone-200 bg-surface">
+                <li className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="font-semibold text-stone-900">Vineri, 8 ianuarie 2027</span>
+                  <span className="text-stone-700 sm:text-right">Minivacanță 6–10 ianuarie (5 zile, după Bobotează și Sf. Ioan)</span>
+                </li>
+                <li className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="font-semibold text-stone-900">Luni, 31 mai 2027</span>
+                  <span className="text-stone-700 sm:text-right">Minivacanță 29 mai – 1 iunie (4 zile, legat de Ziua Copilului)</span>
+                </li>
+                <li className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="font-semibold text-stone-900">Luni, 29 noiembrie 2027</span>
+                  <span className="text-stone-700 sm:text-right">Minivacanță 27 noiembrie – 1 decembrie (5 zile, Sf. Andrei și 1 Decembrie)</span>
+                </li>
+              </ul>
+              <p className="mt-3 text-sm text-stone-600 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2">
+                Măsura intră în vigoare abia după adoptarea de către Guvern și publicarea în Monitorul Oficial. În mediul
+                privat, aceste punți nu sunt obligatorii și rămân la decizia angajatorului. Sursa:{" "}
+                <a href="https://mmuncii.gov.ro" target="_blank" rel="noopener">Ministerul Muncii</a>.
+              </p>
+            </div>
+          ) : null}
 
           {/* VACANȚE ȘCOLARE — din ordinul publicat în Monitorul Oficial (src/lib/vacante-scolare.ts) */}
           {aniScolariPentru(an).map((s) => (

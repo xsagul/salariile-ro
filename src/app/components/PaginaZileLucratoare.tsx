@@ -168,6 +168,13 @@ export default function PaginaZileLucratoare({ an }: { an: AnZileLucratoare }) {
             <strong className="font-semibold text-stone-900">{ore.toLocaleString("ro-RO")} de ore</strong> la program de 8 ore pe zi.
           </p>
           <AniZileLucratoare an={an} />
+          {an === 2026 ? (
+            <p className="mt-4 text-sm text-stone-600">
+              Planifici programul și bugetele pentru anul următor? Vezi direct{" "}
+              <Link href="/zile-lucratoare-2027" className={linkCard}>zilele lucrătoare 2027</Link> și{" "}
+              <Link href="/zile-libere-2027" className={linkCard}>calendarul de zile libere 2027</Link>.
+            </p>
+          ) : null}
 
           {/* Grila începe la tabel, iar cardul din dreapta pornește de la nivelul lui, ca la zile libere. */}
           <div className="md:grid md:grid-cols-5 md:gap-6">

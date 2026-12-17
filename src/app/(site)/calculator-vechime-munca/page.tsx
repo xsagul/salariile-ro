@@ -141,6 +141,7 @@ export default function Page() {
 
       <PaginiConexe
         linkuri={[
+          { href: "/calculator-pensie", label: "Calculator pensie", descriere: "Pensia netă, punctele de stabilitate și vârsta de pensionare." },
           { href: "/calculator-indemnizatie-somaj", label: "Calculator indemnizație șomaj", descriere: "Vezi cât primești la șomaj pentru vechimea ta." },
           { href: "/calculator-salariu-invatamant", label: "Calculator salarii învățământ", descriere: "Grila din educație cu gradația ta de vechime." },
           { href: "/calculator-salariu-sanatate", label: "Calculator salarii sănătate", descriere: "Grila din spitale cu gradații și sporuri." },

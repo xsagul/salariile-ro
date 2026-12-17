@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   // în SERP exact peste cifre.
   title: { absolute: "Salariul minim pe economie 2026 - Brut, net și taxe" },
   description:
-    "Salariul minim 2026 (din 1 iulie): calculul netului cu scutirea de 200 lei, când o pierzi, part-time, costul firmei, drepturi ITM și ce urmează în 2027.",
+    "Salariul minim 2026: 4.325 lei brut și 2.699 lei net (cu scutirea de 200 lei), calcul part-time, costul firmei, drepturi ITM și discuțiile pentru 2027.",
   alternates: { canonical: "https://salariile.ro/salariu-minim" },
   openGraph: ogPage({
     title: "Salariul minim pe economie 2026: cât rămâne net la tine",
@@ -370,8 +370,10 @@ function CardUrmatoareaCrestere() {
     <div className={`${card} ${strong} ${links}`}>
       <h3 className={titluCard}>Ce se știe despre 2027</h3>
       <p className={textCard}>
-        Nicio hotărâre nouă nu a schimbat brutul de la 1 ianuarie 2027, iar scutirea de 200 de lei expiră pe
-        31 decembrie 2026 dacă nu e prelungită. Actualizăm pagina în ziua publicării în Monitorul Oficial.
+        În Consiliul Național Tripartit din decembrie 2026, Guvernul a propus un compromis de{" "}
+        <strong>4.600 lei brut</strong> și reducerea sumei netaxate la <strong>100 lei</strong>, dar nicio hotărâre
+        nu a fost încă publicată în Monitorul Oficial. Până atunci rămân în vigoare 4.325 lei brut, iar actuala
+        scutire de 200 lei expiră pe 31 decembrie 2026 dacă nu este prelungită.
       </p>
       <p className="mt-auto pt-4 text-xs text-stone-600">
         <Link href="/noutati/salariul-minim-2027">Salariul minim 2027: ce e sigur și ce se discută</Link>

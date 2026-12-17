@@ -109,6 +109,7 @@ const calculatoare = [
   "CalculatorSalariu", "CalculatorPFA", "CalculatorInvatamant", "CalculatorSanatate", "CalculatorSomaj",
   "CalculatorOreSuplimentare", "CalculatorPartTime", "CalculatorTva", "CalculatorInflatie",
   "CalculatorConcediuMedical", "CalculatorCrestereCopil", "CalculatorConcediuOdihna", "CalculatorVechimeMunca",
+  "CalculatorImpozitAuto", "CalculatorDividende", "CalculatorCredit", "CalculatorPensie",
 ];
 for (const nume of calculatoare) {
   const sursa = await read(`src/app/components/${nume}.tsx`);

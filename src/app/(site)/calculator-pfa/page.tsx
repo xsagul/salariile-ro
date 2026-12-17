@@ -508,6 +508,7 @@ export default function CalculatorPfaPage() {
       </div>
       <PaginiConexe
         linkuri={[
+          { href: "/calculator-dividende", label: "Calculator dividende și SRL", descriere: "Impozit 16% pe dividende, praguri CASS și micro 1% vs profit." },
           { href: "/noutati/pfa-sau-srl-2026", label: "PFA sau SRL în 2026?", descriere: "Comparație detaliată la 60.000, 100.000 și 200.000 lei încasări." },
           { href: "/salarii", label: "Salarii pe meserii", descriere: "Cât ai câștiga ca angajat în meseria ta." },
           { href: "/", label: "Calculator salariu net", descriere: "Compară cu un contract de muncă." },

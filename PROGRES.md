@@ -6636,3 +6636,20 @@ Audit complet al contului AdSense (`pub-5894290637571256`, ultimele 30 de zile: 
 - `src/lib/csp.ts`, `scripts/genereaza-cloudflare.mts`, `worker/index.ts`: extins CSP cu `adservice.google.ro`, `*.googleadservices.com`, `*.fundingchoicesmessages.google.com`, `*.google.com`; `Cross-Origin-Opener-Policy: same-origin-allow-popups`; scos `browsing-topics=()`.
 - Acoperire completă: actualizate plasările existente, adăugate sloturi dedicate pe `/salarii/[meserie]` (plasare sus în coloana laterală + jos + Multiplex), `/compara/[pereche]`, `/compara`, `/salarii/judet/[judet]`, `/salarii/judete`, `/salarii/domeniu/[domeniu]`, `/salarii/clasament`, `/salarii/femei-barbati`, `/salarii/locuri-vacante`, `/salariu-minim-constructii-2026`, `/smartbill`, `/saga`, `/noutati`, `/date-salarii`, plus listele de anunțuri chiar și cu 1–5 oferte (`worker/pagini.ts`).
 - Actualizate `/cookies`, `/politica-confidentialitate` și contractele din `scripts/test-ui-contracts.mts`.
+
+
+## 17 decembrie 2026 — Sprint 1 creștere organică & verticale high-CPC (2027)
+
+Audit 360° GSC + GA4 + Cloudflare + SE Ranking (proiect creat pe 40 de cuvinte-cheie Google RO Desktop/Mobile + 4 concurenți; Website Audit Health Score 91) și activare 4 optimizări gratuite în Cloudflare (Early Hints, 0-RTT, Smart Tiered Cache, Crawler Hints; Rocket Loader / Speed Brain / Bot Fight Mode rămân OFF).
+
+**4 calculatoare noi pe verticale finance/auto cu volum mare și CPC ridicat:**
+- `/calculator-impozit-auto` (`src/lib/impozit-auto.ts`, `CalculatorImpozitAuto.tsx`): impozit auto 2026–2027 pe grupe de 200 cm³ și normă Euro (Cod fiscal art. 470, Legea 239/2025 și OUG 78/2025), 100% electric (40 lei/an), hibrid ≤50 g CO₂/km (reducere locală până la 30%), cotă adițională primărie și bonificație 10% (31 martie) + tabel complet din sursa unică.
+- `/calculator-dividende` (`src/lib/dividende.ts`, `CalculatorDividende.tsx`): impozit 16% dividende (Legea 141/2025), CASS pe pragurile 6/12/24 salarii minime (4.050 lei), cumulare cu alte venituri extrasalariale, marja până la pragul următor și simulare SRL micro (1%) vs profit (16%).
+- `/calculator-credit` (`src/lib/credit.ts`, `CalculatorCredit.tsx`): rate egale vs descrescătoare, comision lunar, scadențar anual, rambursare anticipată recurentă cu reducerea perioadei și calcul eligibilitate maximă BNR (40% / 45% prima locuință, −3%/lună din limita cardurilor de credit).
+- `/calculator-pensie` (`src/lib/pensie.ts`, `CalculatorPensie.tsx`): pensie netă din brut (CASS 10% + impozit 10% peste 3.000 lei, Legea 141/2025), pensie din puncte cu puncte de stabilitate (VPR 81 lei + simulare VPR, Legea 360/2023 art. 85) și vârsta standard de pensionare din tabelul oficial al Anexei nr. 5 + reducerea pentru copii (art. 51).
+
+**Capturarea valului Dec 2026 – Ian 2027 & CTR:**
+- `/zile-libere-2027` (`PaginaZileLibere.tsx`): secțiune nouă + FAQ + meta description actualizate cu cele 3 zile-punte propuse bugetarilor de Ministerul Muncii în decembrie 2026 (8 ianuarie, 31 mai, 29 noiembrie), precizând clar stadiul de proiect și recuperarea.
+- `/zile-lucratoare-2026` (`PaginaZileLucratoare.tsx`): trimitere directă sus către `/zile-lucratoare-2027` și `/zile-libere-2027` pentru a direcționa traficul de sfârșit de an spre paginile 2027.
+- `/salariu-minim` și `/noutati/salariul-minim-2027`: actualizate la 17 decembrie 2026 cu compromisul discutat în Consiliul Național Tripartit (4.600 lei brut + 100 lei netaxați → 2.824 lei net) și cifrele în meta description pentru ridicarea CTR-ului.
+- Legate toate cele 4 rute în `analytics.ts`, `seo.ts`, `sitemap.ts`, `Header.tsx` (dropdown Instrumente, top-level neschimbat), `Footer.tsx`, `llms.txt`, cross-link-uri interne și 4 suite noi de teste unitare (`test-impozit-auto`, `test-dividende`, `test-credit`, `test-pensie`).

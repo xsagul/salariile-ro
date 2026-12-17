@@ -433,7 +433,8 @@ async function auditRenderedSite() {
     "/calculator-salariu-invatamant", "/calculator-salariu-sanatate", "/calculator-ore-suplimentare",
     "/calculator-indemnizatie-somaj", "/calculator-concediu-medical", "/calculator-indemnizatie-crestere-copil",
     "/calculator-concediu-odihna", "/calculator-vechime-munca",
-    "/calculator-tva", "/calculator-inflatie", "/fluturas-salariu", "/en/salary-calculator",
+    "/calculator-tva", "/calculator-inflatie", "/calculator-impozit-auto", "/calculator-dividende",
+    "/calculator-credit", "/calculator-pensie", "/fluturas-salariu", "/en/salary-calculator",
   ];
   for (const pathname of PAGINI_INSTRUMENT) {
     const html = rendered.get(pathname) ?? "";

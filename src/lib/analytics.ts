@@ -117,7 +117,11 @@ export type Instrument =
   | "concediu_medical"
   | "crestere_copil"
   | "concediu_odihna"
-  | "vechime_munca";
+  | "vechime_munca"
+  | "dividende"
+  | "credit"
+  | "pensie"
+  | "impozit_auto";
 
 /** Un calcul cerut de vizitator. Fără sumă: doar ce instrument și ce variantă. */
 export function masoaraCalcul(

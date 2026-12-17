@@ -1,13 +1,13 @@
 ---
 title: "Salariul minim 2027: ce e sigur și ce se discută"
-description: "De la 1 ianuarie 2027 salariul minim rămâne 4.325 lei brut, dar netul poate scădea cu 83 lei. Ce e sigur și ce propun ministerul, sindicatele și firmele."
+description: "Salariul minim 2027: propunerea de 4.600 lei brut și 100 lei netaxați, cât ar fi netul (2.824 lei) și ce rămâne în vigoare până la Monitorul Oficial."
 date: "2026-11-06"
-updated: "2026-11-06"
+updated: "2026-12-17"
 hero: "/noutati/salariul-minim-2027.webp"
 heroAlt: "Ilustrație editorială: un calendar de birou deschis la „Ianuarie 2027”, un teanc de monede și, alături, un teanc mai înalt desenat doar cu linie punctată, sub un semn de întrebare terracotta."
 ---
 
-**De la 1 ianuarie 2027, salariul minim rămâne 4.325 de lei brut.** Asta e sigur: nicio hotărâre nouă nu l-a schimbat. Nesigur e cât primești în mână. Scutirea de taxe pentru 200 de lei din salariul minim se termină pe 31 decembrie. Fără ea, netul scade de la 2.699 la 2.616 lei. Între timp, Guvernul, sindicatele și firmele discută o creștere, dar nici suma, nici data nu sunt decise.
+**Până la publicarea unei hotărâri noi în Monitorul Oficial, salariul minim rămâne 4.325 de lei brut.** În decembrie 2026, în Consiliul Național Tripartit, Guvernul a venit cu o propunere de compromis: **4.600 de lei brut** și reducerea sumei netaxate de la 200 la **100 de lei**. Până nu devine lege, singurul lucru cert e că actuala scutire de 200 de lei se termină pe 31 decembrie 2026 — fără prelungire, netul la 4.325 lei scade de la 2.699 la 2.616 lei.
 
 ## Ce e sigur
 
@@ -34,9 +34,26 @@ O primesc doar cei cu salariul de bază egal cu minimul, la normă întreagă, c
 
 ## Ce se discută
 
-Sumele de mai jos sunt propuneri. **Niciuna nu e lege.**
+Sumele de mai jos sunt propuneri. **Niciuna nu e încă lege.**
 
-### Ministerul Muncii: trei variante
+### Decembrie 2026 — compromisul propus în Consiliul Național Tripartit: 4.600 lei brut
+
+În ședința Consiliului Național Tripartit de la jumătatea lunii decembrie 2026, Guvernul a înaintat varianta de **4.600 de lei brut**, însoțită de înjumătățirea sumei netaxate (de la 200 la **100 de lei**). Sindicatele au cerut până la 4.800 de lei, în timp ce patronatele au susținut menținerea nivelului actual.
+
+Dacă propunerea de 4.600 de lei brut ar intra în vigoare în această formă (pentru un salariat fără persoane în întreținere și fără tichete, cu deducerea personală de bază de 20% = 920 lei):
+
+| Indicator | Acum (4.325 lei, 200 netaxați) | Propus: 4.600 lei (100 netaxați) | Propus: 4.600 lei (0 netaxați) |
+| :--- | ---: | ---: | ---: |
+| Salariu brut | 4.325 lei | 4.600 lei | 4.600 lei |
+| Suma netaxată | 200 lei | 100 lei | 0 lei |
+| CAS (25%) + CASS (10%) | 1.444 lei | 1.575 lei | 1.610 lei |
+| Impozit pe venit (10%) | 182 lei | 201 lei | 207 lei |
+| **Salariu net (în mână)** | **2.699 lei** | **2.824 lei** | **2.783 lei** |
+| Cost total pentru firmă | 4.418 lei | 4.701 lei | 4.704 lei |
+
+Cu 100 de lei netaxați, creșterea de 275 de lei la brut ar aduce **+125 de lei net** în mână și un cost suplimentar de **+283 de lei** pentru firmă.
+
+### Variantele inițiale din noiembrie 2026 (Ministerul Muncii)
 
 Potrivit presei, care citează un raport tehnic trimis de minister sindicatelor și patronatelor la începutul lui noiembrie, ministerul a calculat trei variante. Raportul nu e o decizie.
 

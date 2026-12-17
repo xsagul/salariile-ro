@@ -26,6 +26,10 @@ const IMPLEMENTED_PAGES = new Set<string>([
   "/calculator-vechime-munca",
   "/calculator-tva",
   "/calculator-inflatie",
+  "/calculator-impozit-auto",
+  "/calculator-dividende",
+  "/calculator-credit",
+  "/calculator-pensie",
   "/rata-inflatiei",
   "/en/salary-calculator",
   "/fluturas-salariu",
@@ -84,6 +88,10 @@ const FOOTER_GROUPS: Array<{ title: string; links: FooterLink[] }> = [
       // 17 noiembrie 2026: mutat de pe calculatorulinflatiei.ro (~22 de clicuri pe zi din Google acolo).
       // Linkul din subsol duce autoritatea întregului site spre pagina care preia adresele vechi.
       { href: "/calculator-inflatie", label: "Calculator inflație" },
+      { href: "/calculator-impozit-auto", label: "Calculator impozit auto" },
+      { href: "/calculator-dividende", label: "Calculator dividende și SRL" },
+      { href: "/calculator-credit", label: "Calculator credit" },
+      { href: "/calculator-pensie", label: "Calculator pensie" },
     ],
   },
   {
