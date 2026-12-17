@@ -6658,3 +6658,15 @@ Audit 360° GSC + GA4 + Cloudflare + SE Ranking (proiect creat pe 40 de cuvinte-
 - **AdSense Auto ads → Anchor ads:** oprit `Allow dynamic anchors` (elimină ancorele expandabile/collapsible de 30–50% din ecran pe mobil și desktop) și `Allow anchor ads on screens wider than 1000px` (pe desktop nu mai acoperă formulele/tabelele/footer-ul); rămâne doar ancora standard subțire de jos pe mobil.
 - **`Header.tsx` (fix blocare scroll iOS după Meniu mobil → Vinietă → X):** link-urile din sertarul mobil eliberează sincron `document.body.style.overflow = ""` în `onClickCapture` (înainte ca Google Vignette să memoreze stilul) + guard cu `MutationObserver` / `hashchange` / `pageshow` când sertarul e închis și nu e activă vinieta.
 - **`Reclama.tsx` (Multiplex compact):** setat `data-matched-content-rows-num="2,1"` și `data-matched-content-columns-num="2,4"` (previne blocuri de `806 px` pe mobil) și ascundere automată a containerului gol când AdSense marchează `data-ad-status="unfilled"`.
+
+
+## 18 decembrie 2026 — corecție strategie (volum vs. CPC și intenția SERP) + curățare `Header.tsx`
+
+- **Verificare pe date reale AdSense (90 zile, 19 sept. – 18 dec. 2026):** `52.931` afișări, `18,49 €`, Page RPM `0,35 €`, CPC mediu `0,05 €` (`0,04 €` mobil, `0,10 €` desktop). Mitul „nișelor cu CPC mare” din piețele US/UK nu se aplică pe AdSense Display în România; venitul depinde direct de **volumul de trafic × pagini/sesiune × Active View / Viniete**.
+- **Verificare SE Ranking & intenție SERP pe cele 4 calculatoare lansate pe 17 dec.:**
+  - `/calculator-pensie`: `calculator pensie` (`5.4K`), `calcul pensie` (`2.4K`), `varsta de pensionare` (`1.8K`), concurenți accesibili pe #3–4 (`digigov.ro` DT 21, `finradar.ro` DT 27).
+  - `/calculator-impozit-auto`: `calculator impozit auto` (`1.1K`, vârf `~3K` ian., KD `20`, DT 0–33); `impozit auto 2026` (`6.6K`) are intenție mixtă ghid/tabel + calculator.
+  - `/calculator-dividende`: `calculator dividende` are doar `240/lună` (KD `2`), iar `impozit dividende 2026` (`3.6K`) are intenție predominant de **articol/ghid** (`startco.ro`, `musat-partners.ro`, `keez.ro`, `decla.ro`), nu de calculator.
+  - `/calculator-credit`: `KD 85`, Top 10 dominat 100% de bănci (DT 74–81) + 4 reclame Ads — șansă aproape zero de Top 3.
+- **Reguli adăugate permanent în `CLAUDE.md`** (unde trimite pointer-ul `AGENTS.md`): (1) în România pe AdSense contează volumul real, nu pariul pe CPC; (2) verifică obligatoriu intenția reală din Top 3 Google (articol/ghid vs. calculator) înainte de a construi orice pagină.
+- **Scoase din `Header.tsx`** cele 4 calculatoare noi până demonstrează cerere în Google Search Console (respectând regula proprie a barei de sus).

@@ -47,10 +47,6 @@ const NAV: Item[] = [
       // 17 noiembrie 2026, proprietarul: calculatorul mutat de pe calculatorulinflatiei.ro (~22 de
       // clicuri pe zi din Google acolo) intră în „Instrumente”, iar rata inflației în „Ghiduri”.
       { href: "/calculator-inflatie", label: "Calculator inflație" },
-      { href: "/calculator-impozit-auto", label: "Impozit auto" },
-      { href: "/calculator-dividende", label: "Dividende și SRL" },
-      { href: "/calculator-credit", label: "Calculator credit" },
-      { href: "/calculator-pensie", label: "Calculator pensie" },
     ],
   },
   {
