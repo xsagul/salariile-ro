@@ -4,6 +4,8 @@ import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section, LISTA_CARD } from "@/app/components/ui";
 import TabelArticol from "@/app/components/TabelArticol";
 import {
+  DEDUCERE_MINIM,
+  SALARIU_MINIM,
   calculeazaPartTime,
   salariuMinimPartTime,
   type InputState,
@@ -15,6 +17,7 @@ const PATH = "/calculator-salariu-part-time";
 const TITLU = "Calculator salariu part-time 2026 - Vezi net și ore";
 const DESC =
   "Calculează salariul net și costul firmei pentru un contract part-time de 2, 4 sau 6 ore, inclusiv diferența CAS/CASS și excepțiile legale.";
+const BAZA_MINIMA = SALARIU_MINIM - DEDUCERE_MINIM;
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 export const metadata: Metadata = {
@@ -115,24 +118,9 @@ export default function Page() {
       <CalculatorPartTime />
       <ReclamaSubCalculator />
 
-      <Section
-        companion={
-          <CardCompanion
-            titlu="Baza minimă pentru contribuții"
-            nota="Pentru o lună întreagă. La un contract început în cursul lunii, baza scade proporțional cu zilele."
-          >
-            <Repere
-              randuri={[
-                ["Salariul minim", "4.325 lei"],
-                ["Minus suma scăzută", "− 200 lei"],
-                ["Baza minimă", "4.125 lei"],
-              ]}
-            />
-          </CardCompanion>
-        }
-      >
+      <Section wide>
         <h2 id="scenarii-part-time" className="scroll-mt-20">Salariul la 2, 4 și 6 ore</h2>
-        <p>
+        <p className="max-w-prose">
           Brutul minim scade proporțional cu orele. Netul scade ceva mai puțin, pentru că deducerea personală nu se
           micșorează odată cu programul.
         </p>
@@ -166,7 +154,24 @@ export default function Page() {
           Pentru o lună întreagă, la locul de muncă de bază, fără persoane în întreținere. „Cu excepție” înseamnă un
           angajat scutit de regula bazei minime, explicată mai jos.
         </p>
+      </Section>
 
+      <Section
+        companion={
+          <CardCompanion
+            titlu="Baza minimă pentru contribuții"
+            nota="Pentru o lună întreagă. La un contract început în cursul lunii, baza scade proporțional cu zilele."
+          >
+            <Repere
+              randuri={[
+                ["Salariul minim", `${fmt(SALARIU_MINIM)} lei`],
+                ["Minus suma scăzută", `− ${fmt(DEDUCERE_MINIM)} lei`],
+                ["Baza minimă", `${fmt(BAZA_MINIMA)} lei`],
+              ]}
+            />
+          </CardCompanion>
+        }
+      >
         <h2>Cum se calculează</h2>
         <p>
           Tu plătești taxele obișnuite, doar pe salariul tău. Legea cere însă ca pentru orice contract să ajungă la
@@ -183,8 +188,8 @@ export default function Page() {
           ]}
         />
         <p>
-          Cei 200 de lei netaxați de la salariul minim nu se dau la part-time: sunt doar pentru norma întreagă.
-          Pentru regula bazei minime, legea scade însă tot 200 de lei din minim.
+          Cei {fmt(DEDUCERE_MINIM)} de lei netaxați de la salariul minim nu se dau la part-time: sunt doar pentru
+          norma întreagă. Pentru regula bazei minime, legea scade însă tot {fmt(DEDUCERE_MINIM)} de lei din minim.
         </p>
 
         <h2>Excepția se dovedește cu acte</h2>

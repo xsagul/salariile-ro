@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorVechimeMunca from "@/app/components/CalculatorVechimeMunca";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { STAGIU_COMPLET_PENSIE_ANI, STAGIU_MINIM_PENSIE_ANI } from "@/lib/vechime-munca";
@@ -112,29 +112,32 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se adună perioadele de vechime</h2>
-          <p>
-            Fiecare contract se numără de la prima până la ultima zi lucrată. Dacă două contracte se suprapun în timp, calculatorul păstrează o singură dată zilele comune, apoi transformă restul după regula clasică de evidență a muncii (30 de zile fac o lună, 12 luni fac un an).
-          </p>
-          <Formula
-            eticheta="Praguri care depind de vechime"
-            randuri={[
-              "Gradații la stat = 3, 5, 10, 15 și 20 de ani (Legea 153/2017)",
-              `Pensie           = ${STAGIU_MINIM_PENSIE_ANI} ani stagiu minim / ${STAGIU_COMPLET_PENSIE_ANI} ani complet (Legea 360/2023)`,
-              "Ajutor șomaj     = 3% (3 ani) | 5% (5) | 7% (10) | 10% (20 ani)",
-            ]}
-          />
-          <p>
-            La privat, sporul de vechime se plătește doar dacă este trecut în contractul tău sau în contractul colectiv al firmei. La stat, gradațiile cresc automat salariul de bază în trepte. Istoricul contractelor înregistrate îl găsești urmând pașii din ghidul{" "}
-            <Link href="/noutati/reges-online">REGES-ONLINE</Link>.
-          </p>
-          <p className="source-note">
-            Surse:{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646" target="_blank" rel="noopener">Codul Muncii (Legea 53/2003)</a>,
-            Legea 153/2017 (art. 10), Legea 360/2023 privind pensiile și Legea 76/2002.
-          </p>
-        </Prose>
+        <h2>Cum se adună perioadele de vechime</h2>
+        <p>
+          Fiecare contract se numără de la prima până la ultima zi lucrată. Dacă două contracte se suprapun în timp,
+          calculatorul păstrează o singură dată zilele comune, apoi transformă restul după regula clasică de evidență a
+          muncii (30 de zile fac o lună, 12 luni fac un an).
+        </p>
+        <Formula
+          eticheta="Praguri care depind de vechime"
+          randuri={[
+            "Gradații la stat = 3, 5, 10, 15 și 20 de ani",
+            `Pensie           = ${STAGIU_MINIM_PENSIE_ANI} ani stagiu minim / ${STAGIU_COMPLET_PENSIE_ANI} ani complet`,
+            "Ajutor șomaj     = 3% (3 ani) | 5% (5) | 7% (10) | 10% (20 ani)",
+          ]}
+        />
+        <p>
+          Contractele part-time cu normă redusă se iau în calcul ca vechime integrală în muncă, iar pentru pensie se
+          contorizează în funcție de contribuțiile plătite. La privat, sporul de vechime se plătește doar dacă este
+          trecut în contractul tău sau în contractul colectiv; la stat, gradațiile cresc automat salariul de bază în
+          trepte. Istoricul oficial al contractelor îl găsești în{" "}
+          <Link href="/noutati/reges-online">REGES-ONLINE</Link>.
+        </p>
+        <p className="source-note">
+          Surse:{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646" target="_blank" rel="noopener">Codul Muncii (Legea 53/2003)</a>,
+          Legea 153/2017 (art. 10), Legea 360/2023 privind pensiile și Legea 76/2002.
+        </p>
       </Section>
 
       <Faq items={FAQ} />

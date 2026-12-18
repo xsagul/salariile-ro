@@ -36,7 +36,7 @@ const nr = (n: number, z = 2) => n.toLocaleString("ro-RO", { minimumFractionDigi
 const CALE = "/calculator-inflatie";
 const ACTUALIZAT = etichetaLuna(ULTIMA_LUNA);
 const TITLU = "Calculator inflație România - Actualizare cu rata inflației";
-const DESC = `Cât valorează azi o sumă din trecut, între oricare două luni. Coeficientul de actualizare și inflația cumulată, pe indicele INS, la zi până în ${ACTUALIZAT}.`;
+const DESC = `Calculează cât valorează azi o sumă din trecut, între oricare două luni: coeficientul de actualizare și inflația cumulată INS, la zi (${ACTUALIZAT}).`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -192,14 +192,22 @@ export default function Page() {
           {nr(EX_COEF, 4)}, deci suma devine {nr(EX.suma, 0)} × {nr(EX_COEF, 4)} = {nr(EX.echivalent)} lei. În act se trec
           coeficientul, cele două luni și sursa: indicele prețurilor de consum publicat de INS.
         </p>
+      </Section>
 
-        <h2>Sumele dinainte de iulie 2005</h2>
-        <p>
-          La 1 iulie 2005, 10.000 de lei vechi au devenit 1 leu nou. Indicii de preț nu conțin tăierea, fiindcă e o
-          schimbare de unitate, nu de preț. Când intervalul trece peste acea dată, calculatorul împarte la 10.000 și
-          afișează rezultatul în lei noi.
-        </p>
-
+      <Section
+        companion={
+          <CardCompanion titlu="Sumele dinainte de iulie 2005">
+            <p className="text-sm text-stone-600">
+              La 1 iulie 2005, 10.000 de lei vechi au devenit 1 leu nou. Indicii de preț nu conțin tăierea, fiindcă e o
+              schimbare de unitate, nu de preț.
+            </p>
+            <p className="mt-3 text-sm text-stone-600">
+              Când intervalul trece peste acea dată, calculatorul împarte automat la 10.000 și afișează rezultatul în
+              lei noi.
+            </p>
+          </CardCompanion>
+        }
+      >
         <h2>Câteva răspunsuri, calculate</h2>
         <TabelArticol numeric>
           <thead>

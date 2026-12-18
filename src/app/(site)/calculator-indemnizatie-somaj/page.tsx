@@ -18,16 +18,17 @@
 // lună dintr-o indemnizație de 660.
 
 import type { Metadata } from "next";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 import CalculatorSomaj from "@/app/components/CalculatorSomaj";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { ISR, SURSA_ISR, URL_LEGE, calculeazaSomaj } from "@/lib/somaj";
 
+const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
+
 const TITLU = "Calculator Ajutor Șomaj 2026 - Cât primești și cât timp";
-const DESC =
-  "Calculează ajutorul de șomaj în 2026: partea fixă din indicatorul social de referință, cota pe stagiul de cotizare, durata de 6–12 luni și netul după CASS.";
+const DESC = `Calculează ajutorul de șomaj în 2026: partea fixă (${fmt(ISR)} lei), cota pe vechime, durata de 6–12 luni și suma netă după CASS 10%.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -36,8 +37,6 @@ export const metadata: Metadata = {
   openGraph: ogPage({ title: TITLU, description: DESC, path: "/calculator-indemnizatie-somaj" }),
   twitter: twPage({ title: TITLU, description: DESC }),
 };
-
-const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 // Exemple calculate, nu scrise de mână — dacă ISR-ul se schimbă, textul urmează.
 const EX_MIC = calculeazaSomaj({ aniStagiu: 2, mediaBruta: 5000 })!;
@@ -140,45 +139,43 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează ajutorul de șomaj</h2>
-          <p>
-            Are o parte fixă, aceeași pentru toți, și o parte care crește cu anii lucrați și cu salariul. A doua apare
-            abia după trei ani de stagiu.
-          </p>
-          <Formula
-            eticheta="Formula ajutorului de șomaj"
-            randuri={[
-              `Ajutor = ${fmt(ISR)} lei + cotă × salariul brut mediu`,
-              "Cotă   = 3% după 3 ani | 5% după 5 | 7% după 10 | 10% după 20",
-              "Net    = ajutor − 10% sănătate",
-              "Durată = 6 luni | 9 după 5 ani | 12 peste 10 ani",
-            ]}
-          />
-          <p>
-            Cei {fmt(ISR)} lei sunt indicatorul social de referință, o sumă fixată de stat. Salariul brut mediu e media
-            din ultimele 12 luni lucrate. Cu 7 ani de stagiu și {fmt(5000)} de lei brut, ajutorul e de{" "}
-            {fmt(EX_MEDIU.brut)} lei. Cu 25 de ani și {fmt(8000)} de lei, urcă la {fmt(EX_MARE.brut)} lei.
-          </p>
-          <p>
-            Dacă dai peste calcule în care partea fixă e 75% din indicator, sunt după regula veche. Din octombrie 2022,
-            partea fixă e indicatorul întreg.
-          </p>
+        <h2>Cum se calculează ajutorul de șomaj</h2>
+        <p>
+          Are o parte fixă, aceeași pentru toți, și o parte care crește cu anii lucrați și cu salariul. A doua apare
+          abia după trei ani de stagiu.
+        </p>
+        <Formula
+          eticheta="Formula ajutorului de șomaj"
+          randuri={[
+            `Ajutor = ${fmt(ISR)} lei + cotă × salariul brut mediu`,
+            "Cotă   = 3% după 3 ani | 5% după 5 | 7% după 10 | 10% după 20",
+            "Net    = ajutor − 10% sănătate",
+            "Durată = 6 luni | 9 după 5 ani | 12 peste 10 ani",
+          ]}
+        />
+        <p>
+          Cei {fmt(ISR)} lei sunt indicatorul social de referință, o sumă fixată de stat. Salariul brut mediu e media
+          din ultimele 12 luni lucrate. Cu 7 ani de stagiu și {fmt(5000)} de lei brut, ajutorul e de{" "}
+          {fmt(EX_MEDIU.brut)} lei. Cu 25 de ani și {fmt(8000)} de lei, urcă la {fmt(EX_MARE.brut)} lei.
+        </p>
+        <p>
+          Dacă dai peste calcule în care partea fixă e 75% din indicator, sunt după regula veche. Din octombrie 2022,
+          partea fixă e indicatorul întreg.
+        </p>
 
-          <h2>Ce nu verifică un calculator</h2>
-          <p>
-            Dacă ai dreptul la ajutor: contractul trebuie să se fi încheiat fără vina ta, iar tu trebuie să te
-            înscrii la agenția de ocupare și să-ți îndeplinești obligațiile lunare. Plata se oprește când te angajezi.
-            Cifra de aici e suma prevăzută de lege, nu confirmarea că o primești.
-          </p>
-          <p className="source-note">
-            Sursa:{" "}
-            <a href={URL_LEGE} target="_blank" rel="noopener">
-              Legea nr. 76/2002, art. 39, 40 și 43
-            </a>
-            . {SURSA_ISR.nota}
-          </p>
-        </Prose>
+        <h2>Ce nu verifică un calculator</h2>
+        <p>
+          Dacă ai dreptul la ajutor: contractul trebuie să se fi încheiat fără vina ta, iar tu trebuie să te
+          înscrii la agenția de ocupare și să-ți îndeplinești obligațiile lunare. Plata se oprește când te angajezi.
+          Cifra de aici e suma prevăzută de lege, nu confirmarea că o primești.
+        </p>
+        <p className="source-note">
+          Sursa:{" "}
+          <a href={URL_LEGE} target="_blank" rel="noopener">
+            Legea nr. 76/2002, art. 39, 40 și 43
+          </a>
+          . {SURSA_ISR.nota}
+        </p>
       </Section>
 
       <Faq

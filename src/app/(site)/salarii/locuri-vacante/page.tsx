@@ -237,10 +237,9 @@ export default function LocuriVacantePage() {
           />
           <H1>Locuri de muncă vacante în România</H1>
           <Lead>
-            În {PERIOADA} erau <strong>{lei(TOTAL.posturi)} locuri de muncă vacante</strong> în economie, o rată de{" "}
-            <strong>{TOTAL.rata?.toLocaleString("ro-RO", { maximumFractionDigits: 2 })}%</strong>. Restul site-ului
-            măsoară cât se plătește; pagina asta măsoară cât se caută. Tabelul de mai jos le pune alături, pe aceleași
-            grupe de ocupații.
+            În {PERIOADA} erau <strong>{lei(TOTAL.posturi)} locuri de muncă vacante</strong> (rată{" "}
+            <strong>{TOTAL.rata?.toLocaleString("ro-RO", { maximumFractionDigits: 2 })}%</strong>). Tabelul pune
+            cererea alături de salariul estimat pe fiecare grupă de ocupații.
           </Lead>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

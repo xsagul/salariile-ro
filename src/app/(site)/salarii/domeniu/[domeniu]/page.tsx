@@ -211,10 +211,8 @@ export default async function DomeniuPage({ params }: Props) {
           />
           <H1>Salarii în {numeMic}</H1>
           <Lead>
-            {categorie.descriere} Sunt <strong>{date.length} meserii</strong>, împărțite pe {activitati.length}{" "}
-            {activitati.length === 1 ? "activitate economică" : "activități economice"} din clasificarea CAEN, cu
-            datele INS din <strong>{LUNA}</strong>. Cifrele sunt mediile acestor activități, nu salariul unei anumite
-            persoane.
+            {categorie.descriere} Sunt <strong>{date.length} meserii</strong>, cu repere nete verificate și mediile
+            oficiale INS pe sector din <strong>{LUNA}</strong>.
           </Lead>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

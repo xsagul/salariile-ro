@@ -39,7 +39,7 @@ const dinTotal = (procent: number) =>
 
 const CALE = "/calculator-tva";
 const TITLU = `Calculator TVA 2026 - Adaugă sau scoate TVA ${S}% și ${R}%`;
-const DESC = `Calculator de TVA cu cotele în vigoare în 2026, ${S}% și ${R}%: adaugi TVA la un preț sau o scoți din total și vezi prețul fără TVA, taxa și prețul cu TVA.`;
+const DESC = `Adaugă TVA la un preț sau scoate TVA din total, la cotele de ${S}% și ${R}% în vigoare în 2026. Vezi prețul fără TVA, taxa și totalul.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -164,7 +164,22 @@ export default function Page() {
           Greșeala cea mai des întâlnită e să scazi {S}% din prețul cu TVA: scoți prea mult, fiindcă {S}% din total e
           mai mult decât TVA-ul din el.
         </p>
+      </Section>
 
+      <Section
+        companion={
+          <CardCompanion titlu="Cine pune TVA pe factură">
+            <p className="text-sm text-stone-600">
+              Numai firmele și PFA-urile înregistrate în scopuri de TVA.
+            </p>
+            <p className="mt-3 text-sm text-stone-600">
+              Cine are cifra de afaceri anuală de cel mult{" "}
+              <strong className="font-semibold text-stone-900">{lei(PLAFON_SCUTIRE_LEI)} de lei</strong> poate aplica
+              scutirea pentru întreprinderile mici: facturează fără TVA, dar nici nu își scade TVA-ul din ce cumpără.
+            </p>
+          </CardCompanion>
+        }
+      >
         <h2>Ce cotă se aplică</h2>
         <p>
           Cota standard, de {S}%, e regula. Cota redusă, de {R}%, se aplică numai la ce numește legea, între altele:
@@ -177,13 +192,6 @@ export default function Page() {
         <p>
           La {S}% rămân {EXCEPTII_ALIMENTE}. Dacă ai în față o factură mai veche, alege „Altă cotă” și scrie cota de pe
           ea.
-        </p>
-
-        <h2>Cine pune TVA pe factură</h2>
-        <p>
-          Numai firmele și PFA-urile înregistrate în scopuri de TVA. Cine are cifra de afaceri anuală de cel mult{" "}
-          {lei(PLAFON_SCUTIRE_LEI)} de lei poate aplica scutirea pentru întreprinderile mici: facturează fără TVA, dar
-          nici nu își scade TVA-ul din ce cumpără.
         </p>
         <p className="source-note">
           Sursa:{" "}
@@ -205,7 +213,6 @@ export default function Page() {
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu." },
           { href: "/smartbill", label: "SmartBill Conta", descriere: "Prețuri, salarizare, D112 și planurile SmartBill Conta." },
           { href: "/saga", label: "SAGA C și SAGA WEB", descriere: "Contabilitate, salarii, D112 și licențiere." },
-          { href: "/noutati", label: "Noutăți fiscale", descriere: "Ce s-a schimbat la taxe și la salarii." },
         ]}
       />
     </>

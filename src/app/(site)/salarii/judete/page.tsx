@@ -28,7 +28,7 @@ const MEDIA_TARA = NATIONAL_JUDETE;
 const PESTE_MEDIE = MEDIA_TARA === null ? 0 : JUDETE.filter((j) => j.brut > MEDIA_TARA).length;
 
 const TITLU = "Salariu mediu pe județe în România";
-const DESCRIERE = `Salariul mediu brut și net orientativ în toate cele ${JUDETE.length} de județe, pe baza datelor INS (media ${AN}): clasament complet de la ${PRIMUL.nume} la ${ULTIMUL.nume}.`;
+const DESCRIERE = `Salariul mediu brut și net orientativ în toate cele ${JUDETE.length} de județe, din ultima serie anuală INS: clasament complet de la ${PRIMUL.nume} la ${ULTIMUL.nume}.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLU} | Salariile` },
@@ -134,9 +134,8 @@ export default function JudetePage() {
           />
           <H1>Salariu mediu pe județe în România</H1>
           <Lead>
-            Valorile oficiale INS sunt <strong>câștiguri salariale medii brute lunare</strong>, ca media întregului an{" "}
-            <strong>{AN}</strong>, completate în tabel cu netul orientativ la impozitarea standard. Defalcarea este pe
-            județ, nu pe oraș.
+            Câștigurile salariale medii brute lunare pe fiecare județ, din ultima serie anuală publicată de INS, alături
+            de netul orientativ la impozitarea standard.
           </Lead>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

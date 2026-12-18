@@ -36,7 +36,7 @@ const ANUALA = inflatieAnuala(ULTIMA_LUNA.an, ULTIMA_LUNA.luna);
 const DE_LA_INCEPUT = (factorPreturi({ an: ULTIMA_LUNA.an - 1, luna: 12 }, ULTIMA_LUNA) - 1) * 100;
 
 const TITLU = `Rata inflației în România ${ULTIMA_LUNA.an}, pe ani și pe luni`;
-const DESC = `Rata anuală a inflației în ${ACTUALIZAT}: ${ANUALA !== null ? nr(ANUALA) : "—"}%. Inflația în fiecare an din 1992, decembrie față de decembrie și media anuală, plus evoluția lună de lună.`;
+const DESC = `Rata anuală a inflației în ${ACTUALIZAT}: ${ANUALA !== null ? nr(ANUALA) : "—"}%. Evoluția inflației pe fiecare an din 1992 și lună de lună, din datele oficiale INS.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -138,63 +138,71 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <h2>Inflația pe ani</h2>
+        <h2>Cum se citește rata inflației</h2>
         <p>
-          Prima coloană compară decembrie cu decembrie, felul în care se anunță de obicei inflația unui an. A doua compară
-          media prețurilor din an cu media anului dinainte.
+          Prima coloană din tabelul anual compară decembrie cu decembrie, felul în care se anunță de obicei inflația unui
+          an. A doua coloană compară media prețurilor din an cu media anului dinainte. Pentru {ULTIMA_LUNA.an}, rândul
+          arată rata anuală a ultimei luni publicate; anul se închide cu cifra din decembrie.
         </p>
-        <TabelArticol numeric>
-          <thead>
-            <tr>
-              <th>Anul</th>
-              <th>Decembrie față de decembrie</th>
-              <th>Media anuală</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr id={`an-${ULTIMA_LUNA.an}`}>
-              <th scope="row">{ULTIMA_LUNA.an}</th>
-              <td>{ANUALA !== null ? `${nr(ANUALA)}% (${numeLuna(ULTIMA_LUNA.luna)})` : "—"}</td>
-              <td>—</td>
-            </tr>
-            {ANI.map(({ an, decembrie, medie }) => (
-              <tr key={an} id={`an-${an}`}>
-                <th scope="row">{an}</th>
-                <td>{decembrie !== null ? `${nr(decembrie)}%` : "—"}</td>
-                <td>{medie !== null ? `${nr(medie)}%` : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </TabelArticol>
         <p>
-          Pentru {ULTIMA_LUNA.an}, rândul arată rata anuală a ultimei luni publicate; anul se închide cu cifra din decembrie.
+          În tabelul lunar, indicele arată cât la sută din prețul lunii precedente reprezintă prețul lunii curente
+          (peste 100 înseamnă scumpire, sub 100 ieftinire).
         </p>
+      </Section>
 
-        <h2 id="lunar">Lună de lună</h2>
-        <p>
-          Indicele lunar e cel publicat de INS: cât la sută din prețul lunii precedente reprezintă prețul lunii curente. Peste
-          100 înseamnă scumpire, sub 100 ieftinire.
-        </p>
-        <TabelArticol numeric>
-          <thead>
-            <tr>
-              <th>Luna</th>
-              <th>Indice</th>
-              <th>Față de luna precedentă</th>
-              <th>Față de anul trecut</th>
-            </tr>
-          </thead>
-          <tbody>
-            {LUNI.map((l) => (
-              <tr key={`${l.an}-${l.luna}`}>
-                <th scope="row">{etichetaLuna(l)}</th>
-                <td>{nr(l.indice, 2)}</td>
-                <td>{semn(l.indice - 100)}</td>
-                <td>{l.anLaAn !== null ? `${nr(l.anLaAn)}%` : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </TabelArticol>
+      <Section wide>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2>Inflația pe ani (din 1992)</h2>
+            <TabelArticol numeric>
+              <thead>
+                <tr>
+                  <th>Anul</th>
+                  <th>Dec. vs dec.</th>
+                  <th>Media anuală</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id={`an-${ULTIMA_LUNA.an}`}>
+                  <th scope="row">{ULTIMA_LUNA.an}</th>
+                  <td>{ANUALA !== null ? `${nr(ANUALA)}% (${numeLuna(ULTIMA_LUNA.luna)})` : "—"}</td>
+                  <td>—</td>
+                </tr>
+                {ANI.map(({ an, decembrie, medie }) => (
+                  <tr key={an} id={`an-${an}`}>
+                    <th scope="row">{an}</th>
+                    <td>{decembrie !== null ? `${nr(decembrie)}%` : "—"}</td>
+                    <td>{medie !== null ? `${nr(medie)}%` : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </TabelArticol>
+          </div>
+
+          <div>
+            <h2 id="lunar">Lună de lună (ultimele 24 de luni)</h2>
+            <TabelArticol numeric>
+              <thead>
+                <tr>
+                  <th>Luna</th>
+                  <th>Indice</th>
+                  <th>Vs luna ant.</th>
+                  <th>An la an</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LUNI.map((l) => (
+                  <tr key={`${l.an}-${l.luna}`}>
+                    <th scope="row">{etichetaLuna(l)}</th>
+                    <td>{nr(l.indice, 2)}</td>
+                    <td>{semn(l.indice - 100)}</td>
+                    <td>{l.anLaAn !== null ? `${nr(l.anLaAn)}%` : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </TabelArticol>
+          </div>
+        </div>
 
         <h2 id="date">Datele, descărcabile</h2>
         <p>

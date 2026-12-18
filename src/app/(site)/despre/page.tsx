@@ -72,7 +72,7 @@ export default function DesprePage() {
           <CardCompanion titlu="Ai găsit o greșeală?">
             <p className="text-sm text-stone-600">
               O cifră greșită, o lege depășită sau un calculator care îți lipsește: scrie-mi la adresa de pe pagina de{" "}
-              <Link href="/contact" className="LINK">contact</Link>. Răspund la toate mesajele, uneori în câteva zile.
+              <Link href="/contact" className="font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">contact</Link>. Răspund la toate mesajele, uneori în câteva zile.
             </p>
             <p className="mt-3 text-sm text-stone-600">
               O eroare concretă de calcul are prioritate: de regulă o corectez în aceeași zi.

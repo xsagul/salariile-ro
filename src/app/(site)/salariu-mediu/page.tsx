@@ -487,15 +487,6 @@ export default function SalariuMediuPage() {
                   <li><a href={LATEST_INS_EARNINGS.officialUrl} target="_blank" rel="noopener">INS, comunicatul pentru {INS_PERIOD_LABEL}</a>: {INS_BRUT_LABEL} lei brut, {INS_NET_LABEL} lei net, publicat {LATEST_INS_EARNINGS.publicationDateLabel}</li>
                   <li><a href="https://cnp.ro" target="_blank" rel="noopener">CNSP</a>: prognoze 2026–2028</li>
                 </ul>
-                <h3 className="mt-6 mb-2 text-base font-bold tracking-[-0.01em] text-stone-900">Pagini conexe</h3>
-                <ul className={`flex flex-col gap-2 text-sm ${links}`}>
-                  <li><Link href="/salariu-minim">Salariul minim 2026</Link></li>
-                  <li><Link href="/salarii/locuri-vacante">Locuri de muncă vacante în economie</Link></li>
-                  <li><Link href="/date-salarii">Datele salariale descărcabile, în CSV și JSON</Link></li>
-                  <li><Link href="/">Calculator salariu net</Link></li>
-                  <li><Link href="/zile-libere-2026">Zile libere 2026</Link></li>
-                </ul>
-
               </div>
             </aside>
           </div>

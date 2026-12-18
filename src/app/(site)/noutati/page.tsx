@@ -13,7 +13,7 @@ import Reclama from "@/app/components/Reclama";
 
 const NOUTATI_TITLU = "Noutăți despre salarii și taxe în România";
 const NOUTATI_DESC =
-  "Articole scrise pe înțelesul tuturor despre salarii, taxe, costul vieții și curiozități fiscale din România.";
+  "Ghiduri și explicații pe înțelesul tuturor despre salarii, taxe, concedii, pensii și legislația muncii în România, actualizate în 2026.";
 
 export const metadata: Metadata = {
   title: NOUTATI_TITLU,

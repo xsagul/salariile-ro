@@ -1,5 +1,5 @@
 ---
-title: "Prima de Crăciun și tichetele cadou: cât primești"
+title: "Prima de Crăciun și tichetele cadou 2026"
 description: "Prima de Crăciun în bani se taxează ca salariul, cadoul sau tichetele cadou de până la 300 lei nu. Cât primești, ce e cu copiii și ce se întâmplă la stat."
 date: "2026-11-21"
 hero: "/noutati/prima-de-craciun-2026-v2.webp"

@@ -11,7 +11,7 @@ import WidgetDemo from "@/app/components/WidgetDemo";
 
 const TITLU = "Widget Calculator Salariu";
 const DESC =
-  "Trei widgeturi gratuite pentru salarii: calculator minimalist, calculator complet și generator de fluturaș PDF.";
+  "Adaugă gratuit pe site-ul tău calculatorul de salariu net (minimalist sau complet) ori generatorul de fluturaș PDF, mereu actualizat fiscal.";
 
 export const metadata: Metadata = {
   title: TITLU,
@@ -136,9 +136,8 @@ export default function WidgetPage() {
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Widget" }]} />
         <H1>Widget Calculator Salariu</H1>
         <Lead>
-          Adaugă gratuit pe site-ul tău un calculator de salariu net și brut sau generatorul de fluturaș PDF. Alege
-          varianta minimalistă pentru articole, calculatorul complet pentru o secțiune lată ori generatorul pentru
-          o pagină dedicată. Toate folosesc același motor fiscal actualizat central de salariile.ro.
+          Integrează gratuit pe site-ul tău un calculator de salariu net sau generatorul de fluturaș PDF, actualizat
+          automat după regulile fiscale.
         </Lead>
       </Hero>
 

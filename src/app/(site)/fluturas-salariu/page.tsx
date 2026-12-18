@@ -15,7 +15,7 @@ import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Fluturaș de salariu: generator PDF 2026",
   description:
-    "Generează gratuit un fluturaș de salariu PDF, cu rândurile statului de plată: brut, net, CAS, CASS, impozit, deducere personală și cost angajator, 2026.",
+    "Generează gratuit un fluturaș de salariu PDF în 2026: brut, net, CAS, CASS, impozit, deducere personală, sporuri, tichete și cost angajator.",
   alternates: { canonical: "https://salariile.ro/fluturas-salariu" },
   openGraph: ogPage({
     title: "Fluturaș de salariu: generator PDF 2026",
@@ -98,8 +98,8 @@ export default function FluturasSalariuPage() {
           titluCustom={<>Generator fluturaș de salariu</>}
           subtitluCustom={
             <>
-              Scrie salariul de bază, apasă Calculează și descarcă fluturașul în PDF, în formatul programelor de
-              salarizare. Orele suplimentare, sporurile, tichetele și avansul sunt în opțiunile avansate.
+              Scrie salariul de bază, apasă Calculează și descarcă fluturașul în PDF. Orele suplimentare, sporurile și
+              tichetele sunt în opțiunile avansate.
             </>
           }
         />

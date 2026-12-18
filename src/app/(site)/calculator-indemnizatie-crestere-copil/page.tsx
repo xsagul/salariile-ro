@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorCrestereCopil from "@/app/components/CalculatorCrestereCopil";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import {
@@ -14,9 +14,10 @@ import {
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
+const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
+
 const TITLU = "Calculator Indemnizație Creștere Copil 2026 | Salariile";
-const DESC =
-  "Calculează indemnizația de creștere copil în 2026: 85% din netul pe 12 luni, minim 1.651 lei, maxim 8.500 lei, reținerea CASS 10%, gemeni și stimulent.";
+const DESC = `Calculează indemnizația de creștere copil 2026: 85% din media netă pe 12 luni, praguri ${fmt(MINIM_ICC_BRUT)}–${fmt(MAXIM_ICC_BRUT)} lei, CASS 10% și stimulent.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -25,8 +26,6 @@ export const metadata: Metadata = {
   openGraph: ogPage({ title: TITLU, description: DESC, path: "/calculator-indemnizatie-crestere-copil" }),
   twitter: twPage({ title: TITLU, description: DESC }),
 };
-
-const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 const EX_MIN = calculeazaCrestereCopil({ mediaNeta12Luni: 1500 })!;
 const EX_MED = calculeazaCrestereCopil({ mediaNeta12Luni: 6000 })!;
@@ -125,33 +124,31 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează indemnizația de creștere copil</h2>
-          <p>
-            Ca să o primești, ai nevoie de cel puțin 12 luni cu venituri impozabile în ultimii 2 ani dinaintea nașterii. Intră salariile, veniturile din PFA sau profesii liberale, dar și perioade asimilate, cum ar fi concediul medical, șomajul sau facultatea la zi.
-          </p>
-          <Formula
-            eticheta="Formula indemnizației de creștere copil"
-            randuri={[
-              "Brut lunar = 85% × media veniturilor nete pe 12 luni",
-              `Limitele   = minim ${fmt(MINIM_ICC_BRUT)} lei, maxim ${fmt(MAXIM_ICC_BRUT)} lei`,
-              "Sănătate   = 10% reținut din brut",
-              "Pe card    = brut lunar − 10% (fără impozit)",
-            ]}
-          />
-          <p>
-            La o medie netă de 6.000 lei pe lună, 85% înseamnă {fmt(EX_MED.brutBaza)} lei brut. După ce se opresc {fmt(EX_MED.cass)} lei pentru sănătate, rămân {fmt(EX_MED.netLunar)} lei în cont. De la 10.000 lei net în sus se atinge plafonul maxim: {fmt(MAXIM_ICC_BRUT)} lei brut, adică {fmt(EX_MAX.netLunar)} lei pe card.
-          </p>
-          <p>
-            În media netă de pe adeverința de la firmă intră și tichetele de masă sau bonusurile pe care s-a plătit impozit. La gemeni sau tripleți cu venituri peste plafon, suma exactă a majorării de 50% se confirmă în decizia de la AJPIS.
-          </p>
-          <p className="source-note">
-            Surse:{" "}
-            <a href={URL_OUG_111} target="_blank" rel="noopener">OUG 111/2010</a> (art. 2, 5, 7 și 11),
-            Legea 141/2025 (CASS 10%) și{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocument/171282" target="_blank" rel="noopener">Codul Fiscal, art. 62</a>.
-          </p>
-        </Prose>
+        <h2>Cum se calculează indemnizația de creștere copil</h2>
+        <p>
+          Ca să o primești, ai nevoie de cel puțin 12 luni cu venituri impozabile în ultimii 2 ani dinaintea nașterii. Intră salariile, veniturile din PFA sau profesii liberale, dar și perioade asimilate, cum ar fi concediul medical, șomajul sau facultatea la zi.
+        </p>
+        <Formula
+          eticheta="Formula indemnizației de creștere copil"
+          randuri={[
+            "Brut lunar = 85% × media veniturilor nete pe 12 luni",
+            `Limitele   = minim ${fmt(MINIM_ICC_BRUT)} lei, maxim ${fmt(MAXIM_ICC_BRUT)} lei`,
+            "Sănătate   = 10% reținut din brut",
+            "Pe card    = brut lunar − 10% (fără impozit)",
+          ]}
+        />
+        <p>
+          La o medie netă de 6.000 lei pe lună, 85% înseamnă {fmt(EX_MED.brutBaza)} lei brut. După ce se opresc {fmt(EX_MED.cass)} lei pentru sănătate, rămân {fmt(EX_MED.netLunar)} lei în cont. De la 10.000 lei net în sus se atinge plafonul maxim: {fmt(MAXIM_ICC_BRUT)} lei brut, adică {fmt(EX_MAX.netLunar)} lei pe card.
+        </p>
+        <p>
+          În media netă de pe adeverința de la firmă intră și tichetele de masă sau bonusurile pe care s-a plătit impozit. La gemeni sau tripleți cu venituri peste plafon, suma exactă a majorării de 50% se confirmă în decizia de la AJPIS.
+        </p>
+        <p className="source-note">
+          Surse:{" "}
+          <a href={URL_OUG_111} target="_blank" rel="noopener">OUG 111/2010</a> (art. 2, 5, 7 și 11),
+          Legea 141/2025 (CASS 10%) și{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocument/171282" target="_blank" rel="noopener">Codul Fiscal, art. 62</a>.
+        </p>
       </Section>
 
       <Faq items={FAQ} />

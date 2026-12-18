@@ -50,19 +50,19 @@ const celMaiMic = [...PE_GRUPE].sort((a, b) => Math.abs(a.diferenta) - Math.abs(
 const varstaCeaMaiLarga = [...PE_VARSTE].sort((a, b) => a.diferenta - b.diferenta)[0];
 
 const DESCRIERE = TOTAL
-  ? `În ${AN}, femeile au câștigat în medie cu ${marime(TOTAL.diferenta)}% mai puțin decât bărbații, după datele INS. Pe grupe de ocupații, diferența ajunge la ${marime(celMaiMare.diferenta)}%.`
+  ? `Femeile câștigă în medie cu ${marime(TOTAL.diferenta)}% mai puțin decât bărbații în România (ultima anchetă INS, ${AN}). Pe grupe de ocupații, diferența ajunge la ${marime(celMaiMare.diferenta)}%.`
   : `Diferența de câștig între femei și bărbați în România, pe grupe de ocupații și pe vârste, din ancheta INS.`;
 
 export const metadata: Metadata = {
-  title: { absolute: `Diferența de salariu femei-bărbați ${AN} | Salariile` },
+  title: { absolute: "Diferența de salariu femei–bărbați în România | Salariile" },
   description: DESCRIERE,
   alternates: { canonical: "https://salariile.ro/salarii/femei-barbati" },
   openGraph: ogPage({
-    title: `Diferența de salariu între femei și bărbați, ${AN}`,
+    title: "Diferența de salariu între femei și bărbați în România",
     description: DESCRIERE,
     path: "/salarii/femei-barbati",
   }),
-  twitter: twPage({ title: `Diferența de salariu femei-bărbați ${AN}`, description: DESCRIERE }),
+  twitter: twPage({ title: "Diferența de salariu femei–bărbați în România", description: DESCRIERE }),
 };
 
 const FAQ = TOTAL
@@ -212,11 +212,9 @@ export default function FemeiBarbatiPage() {
           />
           <H1>Diferența de salariu între femei și bărbați</H1>
           <Lead>
-            În octombrie {AN}, bărbații au avut un venit brut realizat de <strong>{lei(TOTAL.brutMasculin)} lei</strong>{" "}
-            în medie, iar femeile <strong>{lei(TOTAL.brutFeminin)} lei</strong>, o diferență de{" "}
-            <strong>{marime(TOTAL.diferenta)}%</strong>. Cifra de ansamblu ascunde însă diferențe mult mai mari
-            înăuntrul ocupațiilor: în grupa „{celMaiMare.nume.toLocaleLowerCase("ro-RO")}” ajunge la{" "}
-            <strong>{marime(celMaiMare.diferenta)}%</strong>.
+            Bărbații au un venit brut mediu de <strong>{lei(TOTAL.brutMasculin)} lei</strong> față de{" "}
+            <strong>{lei(TOTAL.brutFeminin)} lei</strong> pentru femei (<strong>−{marime(TOTAL.diferenta)}%</strong>),
+            dar înăuntrul ocupațiilor diferența urcă până la <strong>{marime(celMaiMare.diferenta)}%</strong>.
           </Lead>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

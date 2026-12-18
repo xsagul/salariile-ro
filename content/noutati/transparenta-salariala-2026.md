@@ -1,19 +1,17 @@
 ---
 title: "Transparența salarială 2026: ce e obligatoriu"
-description: "România nu a finalizat încă legea transparenței salariale. Vezi ce prevede proiectul L445/2026, ce drepturi vor avea angajații și ce NU este încă obligatoriu."
+description: "România nu a adoptat încă legea transparenței salariale. Ce drepturi vor avea angajații, ce obligă directiva europeană și ce NU se aplică azi."
 date: "2026-08-05"
-updated: "2026-09-24"
+updated: "2026-12-18"
 hero: "/noutati/transparenta-salariala-2026.webp"
 heroAlt: "Două oferte salariale comparate transparent, ilustrație pentru transparența salarială în România"
 ---
 
-**România nu are încă legea transparenței salariale.** Directiva europeană trebuia transpusă până pe 7 iunie 2026, dar proiectul românesc, L445/2026, e în continuare la comisiile Senatului. Așa că afirmația „de acum toate firmele trebuie să scrie salariul în anunț” nu e adevărată, cel puțin deocamdată.
+**România nu are încă legea transparenței salariale în vigoare.** Directiva europeană avea termen de transpunere 7 iunie 2026, dar proiectul românesc nu a ajuns la forma finală publicată în Monitorul Oficial. Așa că afirmația „de acum toate firmele trebuie să scrie salariul în anunț” nu e adevărată, cel puțin deocamdată.
 
 ## Unde a ajuns legea
 
-La 24 septembrie 2026, proiectul e în lucru la comisiile Senatului, prima cameră care îl dezbate. A primit aviz negativ de la Consiliul Legislativ și avize favorabile de la mai multe comisii. Pe 21 septembrie, Senatul a prelungit termenul în care trebuie să-l voteze, iar dacă nu o face până pe **17 octombrie 2026**, proiectul se consideră adoptat tacit și merge la Camera Deputaților, care decide.
-
-După Cameră urmează promulgarea și publicarea în Monitorul Oficial. Abia de atunci regulile devin obligatorii, iar textul se poate schimba până la votul final.
+Proiectul de lege (L445/2026) a trecut prin dezbaterile Senatului în toamna lui 2026 (cu termen de adoptare tacită 17 octombrie 2026) și urmează votul decizional în Camera Deputaților, promulgarea și publicarea în Monitorul Oficial. Abia din momentul publicării regulile noi devin obligatorii, iar textul se poate modifica până la votul final.
 
 Între timp, România a trimis Comisiei Europene 27 de legi deja existente, printre ele Codul muncii, ca transpunere parțială. Legea specială, cu regulile noi, lipsește.
 

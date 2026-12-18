@@ -7,7 +7,7 @@
 
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section, INAINTE_DE_SECTIUNE, LISTA_CARD } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section, LISTA_CARD } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 import CalculatorInvatamant from "@/app/components/CalculatorInvatamant";
@@ -145,51 +145,67 @@ export default function Page() {
 
       <Section
         companion={
-          <div className="md:sticky md:top-24">
           <CardCompanion
             titlu="Cât ia un profesor în mână"
             nota="Net lunar, studii superioare, cu indemnizația de hrană, fără dirigenție."
           >
             <Repere randuri={TREPTE.map((t) => [t.eticheta, `${fmt(t.net)} lei`] as const)} />
           </CardCompanion>
-          </div>
         }
       >
-        <Prose>
-          <h2>Cum se calculează salariul unui profesor</h2>
-          <p>
-            Salariul nu se citește direct din grilă. Pornește de la suma din grilă, crește cu vechimea,
-            apoi cu sporurile, iar la final se scad taxele obișnuite ale oricărui salariu.
-          </p>
-          <Formula
-            eticheta="Formula salariului în învățământ"
-            randuri={[
-              "Salariu de bază = suma din grilă × (1 + gradația)",
-              "Sporuri        = salariu de bază × procentul sporului",
-              "Brut           = salariu de bază + sporuri + hrană",
-              "Net            = brut − CAS − CASS − impozit",
-            ]}
-          />
-          <p>
-            <strong>Suma din grilă</strong> o dau funcția, gradul didactic, studiile și anii lucrați în
-            învățământ. <strong>Gradația</strong> vine din anii de muncă, toți, nu doar cei de la catedră.
-            <strong> Sporurile</strong>, ca dirigenția sau gradația de merit, se calculează din salariul
-            de după gradație, deci cresc și ele cu vechimea. <strong>Hrana</strong> e o sumă fixă, aceeași
-            pentru toți. Taxele se calculează ca la <Link href="/">orice salariu</Link>.
-          </p>
-          <p>
-            Pe scurt, un profesor ia în mână cam {aprox(DEBUTANT.net)} de lei la debut și cam{" "}
-            {aprox(VARF.net)} după 25 de ani cu gradul I.
-          </p>
+        <h2>Cum se calculează salariul unui profesor</h2>
+        <p>
+          Salariul nu se citește direct din grilă. Pornește de la suma din grilă, crește cu vechimea,
+          apoi cu sporurile, iar la final se scad taxele obișnuite ale oricărui salariu.
+        </p>
+        <Formula
+          eticheta="Formula salariului în învățământ"
+          randuri={[
+            "Salariu de bază = suma din grilă × (1 + gradația)",
+            "Sporuri        = salariu de bază × procentul sporului",
+            "Brut           = salariu de bază + sporuri + hrană",
+            "Net            = brut − CAS − CASS − impozit",
+          ]}
+        />
+        <p>
+          <strong>Suma din grilă</strong> o dau funcția, gradul didactic, studiile și anii lucrați în
+          învățământ. <strong>Gradația</strong> vine din anii de muncă, toți, nu doar cei de la catedră.
+          <strong> Sporurile</strong>, ca dirigenția sau gradația de merit, se calculează din salariul
+          de după gradație, deci cresc și ele cu vechimea. <strong>Hrana</strong> e o sumă fixă, aceeași
+          pentru toți. Taxele se calculează ca la <Link href="/">orice salariu</Link>.
+        </p>
+        <p>
+          Pe scurt, un profesor ia în mână cam {aprox(DEBUTANT.net)} de lei la debut și cam{" "}
+          {aprox(VARF.net)} după 25 de ani cu gradul I.
+        </p>
+      </Section>
 
-          <h2>Gradațiile de vechime</h2>
-          <p>
-            Sunt cinci trepte. Fiecare procent se aplică peste salariul deja crescut de treapta
-            dinainte, așa că la ultima gradație creșterea totală trece puțin de suma procentelor.
-          </p>
-        </Prose>
+      <Section
+        companion={
+          <CardCompanion titlu="Ce nu intră în calcul">
+            <p className="text-sm text-stone-600">
+              Calculatorul acoperă salariul din grilă, gradația, sporurile din listă și indemnizația de
+              hrană. Nu include sporurile pentru condiții de muncă, orele plătite separat, premiile sau
+              orele peste normă.
+            </p>
+            <p className="mt-3 text-sm text-stone-600">
+              Personalul didactic auxiliar, de la secretară la bibliotecar, are o grilă separată.
+              Detaliile sunt pe pagina de{" "}
+              <Link href="/metodologie" className="font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">
+                metodologie
+              </Link>
+              .
+            </p>
+          </CardCompanion>
+        }
+      >
+        <h2>Gradațiile de vechime</h2>
+        <p>
+          Sunt cinci trepte. Fiecare procent se aplică peste salariul deja crescut de treapta
+          dinainte, așa că la ultima gradație creșterea totală trece puțin de suma procentelor.
+        </p>
 
-        <div className="mt-4 overflow-x-auto">
+        <div className="table-wrap mt-4 overflow-x-auto">
           <table className={`${TABEL_STANDARD}`}>
             <thead>
               <tr className="bg-antet">
@@ -218,16 +234,6 @@ export default function Page() {
             </tbody>
           </table>
         </div>
-
-        <Prose className={INAINTE_DE_SECTIUNE}>
-          <h2>Ce nu intră în calcul</h2>
-          <p>
-            Calculatorul acoperă salariul din grilă, gradația, sporurile din listă și indemnizația de
-            hrană. Nu include sporurile pentru condiții de muncă, orele plătite separat, premiile sau
-            orele peste normă. Personalul didactic auxiliar, de la secretară la bibliotecar, are o
-            grilă separată. Detaliile sunt pe pagina de <Link href="/metodologie">metodologie</Link>.
-          </p>
-        </Prose>
       </Section>
 
       <GrilaInvatamant />
@@ -252,9 +258,9 @@ export default function Page() {
           { href: "/salarii/profesor", label: "Salariu profesor", descriere: "Grila și reperele din sectorul de educație." },
           { href: "/salarii/invatator", label: "Salariu învățător", descriere: "Grila pentru cadrele din învățământul primar." },
           { href: "/salarii/educator", label: "Salariu educator", descriere: "Salarii și trepte pentru învățământul preșcolar." },
-          { href: "/calculator-salariu-sanatate", label: "Calculator salariu sănătate", descriere: "Aceeași lege, Anexa II." },
+          { href: "/calculator-salariu-sanatate", label: "Calculator salariu sănătate", descriere: "Grila de salarizare pentru medici, asistenți și infirmieri." },
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu." },
-          { href: "/noutati/legea-salarizarii-2026", label: "Legea salarizării 2026 a picat", descriere: "De ce grila în vigoare rămâne Legea 153/2017." },
+          { href: "/noutati/legea-salarizarii-2026", label: "Legea salarizării 2026 a picat", descriere: "De ce grilele de salarizare din sectorul public rămân înghețate." },
         ]}
       />
     </>

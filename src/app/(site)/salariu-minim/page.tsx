@@ -12,7 +12,7 @@ import Reclama, { ReclamaMultiplex } from "@/app/components/Reclama";
 import { Formula, TITLU_CARD, TITLU_PAGINA, TITLU_SECTIUNE, SPATIU_JOS, SPATIU_SUS, SUB_TITLU, LISTA_FAQ } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
-import { calculStandard, calculStandardCuRegim, PLAFON_FACILITATE, SALARIU_MINIM, SALARIU_MINIM_CONSTRUCTII } from "@/lib/fiscal";
+import { calculStandard, calculStandardCuRegim, DEDUCERE_MINIM, PLAFON_FACILITATE, SALARIU_MINIM, SALARIU_MINIM_CONSTRUCTII } from "@/lib/fiscal";
 import { TABEL_STANDARD } from "@/app/components/TabelArticol";
 
 // Imaginea de share a paginii: crop 1200×630 din hero (nu brandul generic).
@@ -22,30 +22,6 @@ const OG_SALARIU_MINIM = {
   height: 630,
   alt: "Ilustrație: o mână deschisă care susține o căsuță și o siluetă mică, salariul minim ca o podea ce asigură un trai demn",
 } as const;
-
-// ─── Metadata SEO ────────────────────────────────────────────────────────────
-
-export const metadata: Metadata = {
-  // Titlu absolut: cu sufixul de brand ajungea la 70 de caractere și se trunchia
-  // în SERP exact peste cifre.
-  title: { absolute: "Salariul minim pe economie 2026 - Brut, net și taxe" },
-  description:
-    "Salariul minim 2026: 4.325 lei brut și 2.699 lei net (cu scutirea de 200 lei), calcul part-time, costul firmei, drepturi ITM și discuțiile pentru 2027.",
-  alternates: { canonical: "https://salariile.ro/salariu-minim" },
-  openGraph: ogPage({
-    title: "Salariul minim pe economie 2026: cât rămâne net la tine",
-    description:
-      "Din 1 iulie 2026, minimul brut e 4.325 lei. Netul real cu facilitatea de 200 lei, când o pierzi, tichetele și costul firmei.",
-    path: "/salariu-minim",
-    image: OG_SALARIU_MINIM,
-  }),
-  twitter: twPage({
-    title: "Salariul minim pe economie 2026: cât rămâne net la tine",
-    description:
-      "Din 1 iulie 2026, minimul brut e 4.325 lei. Netul real cu facilitatea de 200 lei, când o pierzi, tichetele și costul firmei.",
-    image: OG_SALARIU_MINIM,
-  }),
-};
 
 // ─── Cifre ───────────────────────────────────────────────────────────────────
 
@@ -60,6 +36,30 @@ const LA_ANGAJAT = Math.round((ACUM.netBani / ACUM.costTotal) * 100);
 // Media lunară de ore din HG 146/2026 și media zilelor lucrătoare dintr-o lună.
 const TARIF_ORAR = "25,949";
 const NET_PE_ZI = Math.round(ACUM.netBani / (166.667 / 8));
+
+// ─── Metadata SEO ────────────────────────────────────────────────────────────
+
+const DESC = `Salariul minim 2026: ${fmt(SALARIU_MINIM)} lei brut și ${fmt(ACUM.netBani)} lei net (cu ${fmt(DEDUCERE_MINIM)} lei netaxați), calcul part-time, costul firmei, drepturi ITM și 2027.`;
+const DESC_SOCIAL = `Din 1 iulie 2026, minimul brut e ${fmt(SALARIU_MINIM)} lei (${fmt(ACUM.netBani)} lei net). Scutirea de ${fmt(DEDUCERE_MINIM)} lei, tichetele și costul firmei.`;
+
+export const metadata: Metadata = {
+  // Titlu absolut: cu sufixul de brand ajungea la 70 de caractere și se trunchia
+  // în SERP exact peste cifre.
+  title: { absolute: "Salariul minim pe economie 2026 - Brut, net și taxe" },
+  description: DESC,
+  alternates: { canonical: "https://salariile.ro/salariu-minim" },
+  openGraph: ogPage({
+    title: "Salariul minim pe economie 2026: cât rămâne net la tine",
+    description: DESC_SOCIAL,
+    path: "/salariu-minim",
+    image: OG_SALARIU_MINIM,
+  }),
+  twitter: twPage({
+    title: "Salariul minim pe economie 2026: cât rămâne net la tine",
+    description: DESC_SOCIAL,
+    image: OG_SALARIU_MINIM,
+  }),
+};
 
 const ISTORIC = [
   { perioada: "2019", short: "2019", brut: 2080, net: 1263 },
@@ -441,7 +441,6 @@ function CardConexe() {
         <li><Link href="/noutati/tichete-de-masa-2026">Cum se taxează tichetele de masă</Link></li>
         <li><Link href="/salariu-mediu">Salariul mediu pe economie</Link></li>
         <li><Link href="/calculator-salariu-part-time">Calculator salariu part-time</Link></li>
-        <li><Link href="/zile-libere-2027">Zile libere 2027</Link></li>
       </ul>
     </div>
   );

@@ -15,9 +15,9 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
 const CALE = "/calculator-impozit-auto";
-const TITLU = "Calculator Impozit Auto 2026–2027: cmc, Euro, hibrid, lux";
+const TITLU = "Calculator impozit auto 2026–2027: după cmc și Euro";
 const DESC =
-  "Calculează impozitul auto 2026–2027 (autoturisme, moto, autoutilitare, autobuze) după cmc și Euro, plus bonificația de 31 martie și taxa lux 0,9%.";
+  "Calculează impozitul auto 2026–2027 după cilindree și norma Euro, pentru autoturisme, moto și utilitare, cu reducerea de 31 martie.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -100,8 +100,8 @@ export default function Page() {
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator impozit auto" }]} />
         <H1>Calculator impozit auto 2026–2027</H1>
         <Lead>
-          Alege tipul vehiculului, norma Euro și capacitatea cilindrică din talon ca să vezi impozitul anual, suma cu
-          bonificația de până la 10% (până la 31 martie) și, dacă e cazul, impozitul special ANAF peste 375.000 lei.
+          Alege tipul vehiculului, capacitatea cilindrică și norma Euro din talon ca să vezi impozitul anual și suma cu
+          reducere.
         </Lead>
       </Hero>
 
@@ -121,7 +121,7 @@ export default function Page() {
                 ["Sume ≤ 50 lei", "integral până la 31 mar."],
                 ["Impozit 100% electric", `${IMPOZIT_ELECTRIC_AN} lei / an`],
                 ["Reducere locală hibrid ≤50 g", "până la 30%"],
-                ["Taxă lux (> 375.000 lei)", "0,9% la ANAF (F216)"],
+                ["Impozit special (> 375.000 lei)", "0,9% la ANAF (F216)"],
               ]}
             />
           </CardCompanion>
@@ -129,10 +129,9 @@ export default function Page() {
       >
         <h2>Cum se calculează impozitul auto</h2>
         <p>
-          Din 2026 (Legea nr. 239/2025), impozitul pentru mijloacele de transport se stabilește după{" "}
-          <strong>categoria vehiculului</strong>, <strong>capacitatea cilindrică</strong> și{" "}
-          <strong>norma de poluare Euro</strong>. Motorul se împarte în grupe de câte 200 cm³, iar orice fracțiune
-          rămasă se rotunjește în sus la o grupă întreagă.
+          Impozitul pentru mijloacele de transport se stabilește după <strong>categoria vehiculului</strong>,{" "}
+          <strong>capacitatea cilindrică</strong> și <strong>norma de poluare Euro</strong>. Motorul se împarte în
+          grupe de câte 200 cm³, iar orice fracțiune rămasă se rotunjește în sus la o grupă întreagă.
         </p>
         <Formula
           eticheta="Formula impozitului auto anual"
@@ -142,10 +141,12 @@ export default function Page() {
             "Cu bonificație = impozit anual × (1 − procent bonificație)",
           ]}
         />
+      </Section>
 
+      <Section wide>
         <h2>Tabel oficial impozit auto pe categorii și normă Euro</h2>
         <p>
-          Tarifele minime din Codul fiscal art. 470 alin. (2) (lei pentru fiecare grupă de 200 cm³ sau fracțiune):
+          Tarifele minime în vigoare (lei pentru fiecare grupă de 200 cm³ sau fracțiune):
         </p>
         <TabelArticol numeric>
           <thead>
@@ -184,13 +185,13 @@ export default function Page() {
               </tr>
             ))}
             <tr>
-              <th scope="row">Tractoare înmatriculate (art. 470 alin. 2²)</th>
-              <td colSpan={5} className="text-right">{tarif(TARIF_TRACTOR_200_CMC)} lei / 200 cm³ (unic)</td>
+              <th scope="row">Tractoare înmatriculate</th>
+              <td colSpan={5} className="text-right">{tarif(TARIF_TRACTOR_200_CMC)} lei / 200 cm³ (tarif unic)</td>
             </tr>
           </tbody>
         </TabelArticol>
 
-        <h2>Indexarea pentru 2027, plata și taxa pe lux</h2>
+        <h2>Indexarea pentru 2027, plata și impozitul special</h2>
         <p>
           Impozitul local se achită la direcția de taxe locale sau online prin{" "}
           <a href="https://www.ghiseul.ro" target="_blank" rel="noopener">Ghișeul.ro</a>. Sumele din tabel sunt

@@ -68,57 +68,55 @@ type FooterLink = { href: string; label: string; external?: boolean };
 // /zile-libere-2026 a revenit pe 26 septembrie 2026, la cererea proprietarului.
 const FOOTER_GROUPS: Array<{ title: string; links: FooterLink[] }> = [
   {
-    title: "Instrumente",
+    title: "Calculatoare salariu",
     links: [
       { href: "/", label: "Calculator salariu net" },
-      { href: "/calculator-salariu-part-time", label: "Calculator salariu part-time" },
-      { href: "/calculator-pfa", label: "Calculator PFA" },
+      { href: "/calculator-salariu-part-time", label: "Salariu part-time" },
+      { href: "/calculator-salariu-constructii", label: "Salariu construcții" },
+      { href: "/calculator-salariu-invatamant", label: "Salariu învățământ" },
+      { href: "/calculator-salariu-sanatate", label: "Salariu sănătate" },
       { href: "/fluturas-salariu", label: "Generator fluturaș salariu" },
-      { href: "/calculator-salariu-constructii", label: "Calculator salariu construcții" },
-      { href: "/calculator-salariu-invatamant", label: "Calculator salariu învățământ" },
-      { href: "/calculator-salariu-sanatate", label: "Calculator salariu sănătate" },
-      { href: "/calculator-indemnizatie-somaj", label: "Calculator indemnizație șomaj" },
-      { href: "/calculator-concediu-medical", label: "Calculator concediu medical" },
-      { href: "/calculator-indemnizatie-crestere-copil", label: "Calculator creștere copil" },
-      { href: "/calculator-concediu-odihna", label: "Calculator concediu de odihnă" },
-      { href: "/calculator-vechime-munca", label: "Calculator vechime în muncă" },
-      // 15 noiembrie 2026: pagină nouă. „calculator tva” are 18.100 de căutări pe lună (SE Ranking), mai
-      // mult decât orice alt instrument de aici în afara calculatorului de salariu. În bara de sus intră
-      // abia când are afișări în Search Console.
+      { href: "/calculator-pfa", label: "Calculator PFA" },
       { href: "/calculator-tva", label: "Calculator TVA" },
-      // 17 noiembrie 2026: mutat de pe calculatorulinflatiei.ro (~22 de clicuri pe zi din Google acolo).
-      // Linkul din subsol duce autoritatea întregului site spre pagina care preia adresele vechi.
       { href: "/calculator-inflatie", label: "Calculator inflație" },
-      { href: "/calculator-impozit-auto", label: "Calculator impozit auto" },
-      { href: "/calculator-pensie", label: "Calculator pensie" },
     ],
   },
   {
-    title: "Informații",
+    title: "Concedii, pensii și modele",
+    links: [
+      { href: "/calculator-concediu-medical", label: "Concediu medical" },
+      { href: "/calculator-concediu-odihna", label: "Concediu de odihnă" },
+      { href: "/calculator-indemnizatie-crestere-copil", label: "Creștere copil" },
+      { href: "/calculator-indemnizatie-somaj", label: "Indemnizație șomaj" },
+      { href: "/calculator-vechime-munca", label: "Vechime în muncă" },
+      { href: "/calculator-pensie", label: "Calculator pensie" },
+      { href: "/calculator-impozit-auto", label: "Impozit auto" },
+      { href: "/model-cerere-demisie", label: "Model cerere demisie" },
+      { href: "/model-cerere-concediu", label: "Model cerere concediu" },
+    ],
+  },
+  {
+    title: "Calendar și indicatori",
     links: [
       { href: "/salariu-minim", label: "Salariu minim 2026" },
       { href: "/salariu-minim-constructii-2026", label: "Salariu minim construcții" },
       { href: "/salariu-mediu", label: "Salariu mediu 2026" },
-      { href: "/rata-inflatiei", label: "Rata inflației" },
       { href: "/deducere-personala-2026", label: "Deducere personală 2026" },
+      { href: "/rata-inflatiei", label: "Rata inflației" },
       { href: "/zile-libere-2026", label: "Zile libere 2026" },
-      // 22 octombrie 2026: „zile libere 2027” avea 12.900 de afișări în 28 de zile, pe locul 8,1, cu
-      // doar 7 linkuri interne; valul de căutări pentru anul următor vine în noiembrie–ianuarie.
       { href: "/zile-libere-2027", label: "Zile libere 2027" },
-      { href: "/zile-lucratoare-2027", label: "Zile lucrătoare 2027" },
       { href: "/zile-lucratoare-2026", label: "Zile lucrătoare 2026" },
-      { href: "/vacante-scolare-2026-2027", label: "Vacanțe școlare 2026–2027" },
-      { href: "/model-cerere-demisie", label: "Model cerere demisie" },
-      { href: "/model-cerere-concediu", label: "Model cerere concediu" },
-      { href: "/salarii", label: "Salarii pe meserii" },
-      { href: "/locuri-de-munca", label: "Locuri de muncă" },
-      { href: "/adauga-anunt-angajare", label: "Adaugă anunț de angajare" },
-      { href: "/noutati", label: "Noutăți legislative" },
+      { href: "/zile-lucratoare-2027", label: "Zile lucrătoare 2027" },
     ],
   },
   {
-    title: "Despre",
+    title: "Salarii, joburi și proiect",
     links: [
+      { href: "/vacante-scolare-2026-2027", label: "Vacanțe școlare 2026–2027" },
+      { href: "/salarii", label: "Salarii pe meserii" },
+      { href: "/locuri-de-munca", label: "Locuri de muncă" },
+      { href: "/adauga-anunt-angajare", label: "Adaugă anunț angajare" },
+      { href: "/noutati", label: "Noutăți legislative" },
       { href: "/despre", label: "Despre proiect" },
       { href: "/contact", label: "Contact" },
       { href: "/politica-confidentialitate", label: "Politica de confidențialitate" },
@@ -149,10 +147,10 @@ export default function Footer() {
         </div>
 
         {visibleGroups.length > 0 && (
-          <div className="mb-8 grid grid-cols-2 gap-8 border-b border-stone-200 pb-8 sm:grid-cols-3">
+          <div className="mb-8 grid grid-cols-2 gap-x-6 gap-y-8 border-b border-stone-200 pb-8 lg:grid-cols-4">
             {visibleGroups.map((group) => (
               <div key={group.title}>
-                <div className="mb-3 text-xs font-medium text-stone-600">
+                <div className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-stone-900">
                   {group.title}
                 </div>
                 {group.links.map((link) =>
@@ -162,7 +160,7 @@ export default function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener"
-                      className="-mx-2 flex min-h-11 items-center rounded px-2 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                      className="-mx-2 flex min-h-10 items-center rounded px-2 py-1.5 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900 sm:min-h-8 sm:py-1"
                     >
                       {link.label}
                     </a>
@@ -170,7 +168,7 @@ export default function Footer() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="-mx-2 flex min-h-11 items-center rounded px-2 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+                      className="-mx-2 flex min-h-10 items-center rounded px-2 py-1.5 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900 sm:min-h-8 sm:py-1"
                     >
                       {link.label}
                     </Link>

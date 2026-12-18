@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorConcediuOdihna from "@/app/components/CalculatorConcediuOdihna";
-import ModelCerere from "@/app/components/ModelCerere";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { MINIM_ZILE_CONCEDIU_AN, URL_CODUL_MUNCII, calculeazaIndemnizatieCO } from "@/lib/concediu-odihna";
 import { personSchema } from "@/lib/person";
@@ -10,7 +9,7 @@ import { ogPage, twPage } from "@/lib/seo";
 
 const TITLU = "Calculator Concediu de Odihnă 2026: indemnizație și zile";
 const DESC =
-  "Calculează indemnizația de concediu de odihnă, zilele proporționale și banii la plecare, plus modele scurte de cerere concediu și demisie.";
+  "Calculează indemnizația de concediu de odihnă în 2026, câte zile ți se cuvin proporțional și câți bani primești pe zilele rămase la plecare.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -121,63 +120,35 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează concediul de odihnă</h2>
-          <p>
-            Pentru fiecare zi de concediu iei cel puțin cât ai fi câștigat într-o zi normală pe salariul din contract (cu sporurile permanente). Dacă în ultimele 3 luni ai avut bonusuri sau ore suplimentare și media zilnică iese mai mare, primești acea medie.
-          </p>
-          <Formula
-            eticheta="Formule concediu de odihnă"
-            randuri={[
-              "Tarif pe zi        = max(brut contract ÷ zile lună, media 3 luni ÷ zile lună)",
-              "Brut concediu      = tarif pe zi × zile concediu (taxat ca salariul)",
-              "Zile proporționale = zile pe an × luni lucrate ÷ 12",
-              "Bani la plecare    = (salariu brut ÷ 21) × zile rămase neluate",
-            ]}
-          />
-          <p>
-            Zilele de concediu medical, maternitate sau îngrijire copil bolnav nu îți taie din concediul de odihnă. În schimb, concediul fără plată și concediul de creștere a copilului pun pe pauză acumularea de zile noi.
-          </p>
-
-          <h2>Model cerere concediu de odihnă</h2>
-          <p>
-            Pentru varianta completabilă și descărcare PDF A4 (inclusiv concediu fără plată și evenimente familiale),
-            vezi pagina dedicată <Link href="/model-cerere-concediu">model cerere concediu (PDF și Word)</Link>.
-          </p>
-          <ModelCerere
-            titlu="Cerere concediu de odihnă"
-            text={`Către conducerea [Nume firmă],
-
-Subsemnatul(a) [Nume și Prenume], angajat(ă) pe postul de [Funcție], vă rog să îmi aprobați concediul de odihnă între [zz.ll.aaaa] și [zz.ll.aaaa] ([N] zile lucrătoare), pentru anul [An].
-
-Pe durata absenței, activitățile curente pot fi preluate de [Nume coleg, dacă e cazul].
-
-Data: [zz.ll.aaaa]                    Semnătura: _______________`}
-          />
-
-          <h2>Model cerere de demisie (cu sau fără preaviz)</h2>
-          <p>
-            Pentru toate cele trei variante (cu preaviz, cu acordul părților art. 55 lit. b și fără preaviz) plus
-            descărcare PDF A4, vezi <Link href="/model-cerere-demisie">model cerere demisie (PDF și Word)</Link>.
-          </p>
-          <ModelCerere
-            titlu="Cerere de demisie"
-            text={`Către conducerea [Nume firmă],
-
-Subsemnatul(a) [Nume și Prenume], angajat(ă) pe postul de [Funcție] cu contractul nr. [Nr./Dată], vă anunț încetarea contractului de muncă prin demisie (Codul Muncii, art. 81).
-
-Preavizul este de [20 zile lucrătoare execuție / 45 zile lucrătoare conducere], iar ultima zi lucrată va fi [zz.ll.aaaa] (sau: solicit renunțarea la preaviz cu acordul dumneavoastră).
-
-Vă rog ca la lichidare să fie plătite și zilele de concediu de odihnă neefectuate.
-
-Data: [zz.ll.aaaa]                    Semnătura: _______________`}
-          />
-
-          <p className="source-note">
-            Sursa:{" "}
-            <a href={URL_CODUL_MUNCII} target="_blank" rel="noopener">Codul Muncii (Legea 53/2003)</a>, art. 81 (demisia) și art. 145–150 (concediul de odihnă).
-          </p>
-        </Prose>
+        <h2>Cum se calculează concediul de odihnă</h2>
+        <p>
+          Pentru fiecare zi de concediu iei cel puțin cât ai fi câștigat într-o zi normală pe salariul din contract (cu
+          sporurile permanente). Dacă în ultimele 3 luni ai avut bonusuri sau ore suplimentare și media zilnică iese mai
+          mare, primești acea medie.
+        </p>
+        <Formula
+          eticheta="Formule concediu de odihnă"
+          randuri={[
+            "Tarif pe zi        = max(brut contract ÷ zile lună, media 3 luni ÷ zile lună)",
+            "Brut concediu      = tarif pe zi × zile concediu (taxat ca salariul)",
+            "Zile proporționale = zile pe an × luni lucrate ÷ 12",
+            "Bani la plecare    = (salariu brut ÷ 21) × zile rămase neluate",
+          ]}
+        />
+        <p>
+          Zilele de concediu medical, maternitate sau îngrijire copil bolnav nu îți taie din concediul de odihnă. În
+          schimb, concediul fără plată și concediul de creștere a copilului pun pe pauză acumularea de zile noi.
+        </p>
+        <p>
+          Ai nevoie de cererea gata de tipărit? Descarcă gratuit în Word sau PDF un{" "}
+          <Link href="/model-cerere-concediu">model de cerere de concediu de odihnă</Link> sau, dacă urmează să pleci
+          de la firmă, un <Link href="/model-cerere-demisie">model de cerere de demisie</Link>.
+        </p>
+        <p className="source-note">
+          Sursa:{" "}
+          <a href={URL_CODUL_MUNCII} target="_blank" rel="noopener">Codul Muncii (Legea 53/2003)</a>, art. 145–150
+          (concediul de odihnă).
+        </p>
       </Section>
 
       <Faq items={FAQ} />

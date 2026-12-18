@@ -21,7 +21,7 @@
 
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Section } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 import CalculatorSanatate from "@/app/components/CalculatorSanatate";
@@ -32,7 +32,7 @@ import { INDEMNIZATIE_HRANA, PLAFON_HRANA_NET } from "@/lib/lege153";
 
 const TITLU = "Calculator Salarii Sănătate 2026 - Vezi net și grilă";
 const DESC =
-  "Calculează salariul din sistemul sanitar public în 2026, pe grila din Legea 153/2017: salariu de bază, gradația de vechime, indemnizația de hrană și netul.";
+  "Calculează salariul din sistemul sanitar public în 2026, după grila în vigoare: salariu de bază, gradație de vechime, hrană și net.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -145,38 +145,36 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează salariul în sănătate</h2>
-          <p>
-            Pornește de la suma din grilă pentru meseria și treapta ta, crește cu vechimea, primește peste ea
-            indemnizațiile legii, iar din brutul care iese se scad taxele obișnuite.
-          </p>
-          <Formula
-            eticheta="Formula salariului în sănătate"
-            randuri={[
-              "Salariu de bază = suma din grilă × (1 + gradația)",
-              "Brut            = salariu de bază + hrană + doctorat",
-              "Net             = brut − CAS − CASS − impozit",
-            ]}
-          />
-          <p>
-            <strong>Suma din grilă</strong> o dau meseria și treapta, de la debutant la principal.{" "}
-            <strong>Gradația</strong> vine din anii de muncă, toți, nu doar cei din sănătate.{" "}
-            <strong>Doctoratul</strong> adaugă o sumă fixă, dacă ai titlul și îl folosești în activitate. Taxele se
-            calculează ca la <Link href="/">orice salariu</Link>.
-          </p>
+        <h2>Cum se calculează salariul în sănătate</h2>
+        <p>
+          Pornește de la suma din grilă pentru meseria și treapta ta, crește cu vechimea, primește peste ea
+          indemnizațiile legii, iar din brutul care iese se scad taxele obișnuite.
+        </p>
+        <Formula
+          eticheta="Formula salariului în sănătate"
+          randuri={[
+            "Salariu de bază = suma din grilă × (1 + gradația)",
+            "Brut            = salariu de bază + hrană + doctorat",
+            "Net             = brut − CAS − CASS − impozit",
+          ]}
+        />
+        <p>
+          <strong>Suma din grilă</strong> o dau meseria și treapta, de la debutant la principal.{" "}
+          <strong>Gradația</strong> vine din anii de muncă, toți, nu doar cei din sănătate.{" "}
+          <strong>Doctoratul</strong> adaugă o sumă fixă, dacă ai titlul și îl folosești în activitate. Taxele se
+          calculează ca la <Link href="/">orice salariu</Link>.
+        </p>
 
-          <h2>De ce un medic nu primește bani de hrană</h2>
-          <p>
-            Indemnizația de hrană, {fmt(INDEMNIZATIE_HRANA)} de lei pe lună, se dă doar celor care câștigă cel mult{" "}
-            {fmt(PLAFON_HRANA_NET)} de lei net. Un asistent sau un infirmier o primesc. Un medic specialist sau primar
-            trece de plafon și o pierde.
-          </p>
-          <p>
-            În învățământ, plafonul nu se atinge niciodată, așa că orice profesor o primește. În sănătate, calculatorul
-            îți spune când ai trecut de el, ca să nu cauți degeaba rândul lipsă.
-          </p>
-        </Prose>
+        <h2>De ce un medic nu primește bani de hrană</h2>
+        <p>
+          Indemnizația de hrană, {fmt(INDEMNIZATIE_HRANA)} de lei pe lună, se dă doar celor care câștigă cel mult{" "}
+          {fmt(PLAFON_HRANA_NET)} de lei net. Un asistent sau un infirmier o primesc. Un medic specialist sau primar
+          trece de plafon și o pierde.
+        </p>
+        <p>
+          În învățământ, plafonul nu se atinge niciodată, așa că orice profesor o primește. În sănătate, calculatorul
+          îți spune când ai trecut de el, ca să nu cauți degeaba rândul lipsă.
+        </p>
       </Section>
 
       <Faq
@@ -197,7 +195,7 @@ export default function Page() {
           { href: "/salarii/asistent-medical", label: "Salariu asistent medical", descriere: "Grila și reperele pentru asistenți." },
           { href: "/salarii/medic", label: "Salariu medic", descriere: "De la rezident la medic primar." },
           { href: "/salarii/medic-rezident", label: "Salariu medic rezident", descriere: "Treptele pe ani de rezidențiat." },
-          { href: "/noutati/legea-salarizarii-2026", label: "Legea salarizării 2026 a picat", descriere: "De ce grila în vigoare rămâne Legea 153/2017." },
+          { href: "/noutati/legea-salarizarii-2026", label: "Legea salarizării 2026 a picat", descriere: "De ce grila actuală din sectorul public rămâne în plată." },
           { href: "/salarii/domeniu/medical", label: "Salarii în sănătate", descriere: "Cifrele INS pentru sectorul sanitar." },
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu." },
         ]}

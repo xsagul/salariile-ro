@@ -307,7 +307,7 @@ function filtre(p: {
     ...p.domenii.map((o) => `<option value="d:${o.s}" data-n="${o.c}" data-tip="domeniu" data-p>${esc(o.n)}</option>`),
   ].join("");
   const cautare = `<div class="relative">${SVG("pointer-events-none absolute left-3 top-1/2 z-10 size-5 -translate-y-1/2 text-stone-500", D_LUPA)}
-        <select data-cauta="Caută: barman, ajutor bucătar, București…" data-combinat data-q="${esc(extra.q ?? "")}" aria-label="Caută meseria sau localitatea" class="block w-full rounded-md border border-stone-300 bg-surface py-2.5 pl-10 pr-3 text-base"><option value="">Meseria sau localitatea</option>${combinate}</select>
+        <select data-cauta="Caută: barman, ajutor bucătar, București…" data-combinat data-q="${esc(extra.q ?? "")}" aria-label="Caută meseria sau localitatea" class="block min-h-11 w-full appearance-none rounded-md border border-stone-300 bg-surface py-2.5 pl-10 pr-3 text-base"><option value="">Meseria sau localitatea</option>${combinate}</select>
       </div>`;
   const panou = `<aside id="panou-filtre" class="grid gap-3">
       <form method="get" action="/locuri-de-munca" class="grid gap-3" data-filtre>${ascunse}

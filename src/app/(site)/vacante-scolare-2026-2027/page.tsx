@@ -22,9 +22,9 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 
 const CALE = "/vacante-scolare-2026-2027";
-const TITLU = "Vacanțe școlare 2026–2027: structura pe module și schi";
+const TITLU = "Vacanțe școlare 2026–2027: module și vacanța de schi";
 const DESC =
-  "Structura anului școlar 2026–2027 (Ordin 3.194/2026): cele 5 module, toate vacanțele elevilor, vacanța de schi 2027 pe județe și datele examenelor.";
+  "Calendarul anului școlar 2026–2027: cele 5 module de cursuri, toate vacanțele elevilor, vacanța de schi pe județe și datele examenelor.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -113,7 +113,7 @@ export default function Page() {
           <H1>Vacanțe școlare și structura anului școlar 2026–2027</H1>
           <Lead>
             Cele 5 module de cursuri, toate vacanțele elevilor și repartizarea pe județe a vacanței de schi din
-            februarie–martie 2027, conform Ordinului Ministerului Educației nr. 3.194/2026 (M. Of. nr. 126/16.02.2026).
+            februarie–martie 2027.
           </Lead>
 
           {/* Grila 3+2 începe direct la marginea tabelului, exact ca pe /zile-libere-2027:

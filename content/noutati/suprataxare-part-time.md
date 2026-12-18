@@ -2,12 +2,12 @@
 title: "Suprataxarea part-time 2026: ce se aplică"
 description: "Nu, suprataxarea part-time se aplică și acum: nicio lege nu a eliminat-o. Ce înseamnă, de ce a apărut, cine scapă de ea și ce ar trebui să se schimbe."
 date: "2026-11-06"
-updated: "2026-11-19"
+updated: "2026-12-18"
 hero: "/noutati/suprataxare-part-time-v2.webp"
 heroAlt: "Ilustrație editorială: o servietă mică, cu un ceas pe jumătate colorat, legată cu un lanț de o bilă grea de fier."
 ---
 
-**Nu, suprataxarea contractelor part-time nu s-a eliminat: regula se aplică și în noiembrie 2026.** De câțiva ani apar periodic titluri care anunță că „se elimină”, iar în Parlament stau mai multe proiecte în acest sens. Niciunul nu a fost însă votat definitiv. Până când o lege nouă apare în Monitorul Oficial, firmele plătesc în continuare pentru un angajat part-time contribuții aproape ca pentru unul cu normă întreagă.
+**Nu, suprataxarea contractelor part-time nu s-a eliminat: regula se aplică în continuare și la final de 2026.** De câțiva ani apar periodic titluri care anunță că „se elimină”, iar în Parlament stau mai multe proiecte în acest sens. Niciunul nu a fost însă votat definitiv. Până când o lege nouă apare în Monitorul Oficial, firmele plătesc în continuare pentru un angajat part-time contribuții aproape ca pentru unul cu normă întreagă.
 
 ## Ce înseamnă „suprataxarea”
 
@@ -39,7 +39,7 @@ Pentru ei, part-time-ul costă firma cât e normal. Excepția trebuie dovedită 
 
 Ideea eliminării regulii revine aproape în fiecare an. Proiectele depuse în Parlament merg, în linii mari, în aceeași direcție: contribuțiile pentru part-time să se plătească doar din salariul real, proporțional cu orele lucrate.
 
-Până la jumătatea lui noiembrie 2026, niciun proiect nu a trecut de votul final. În septembrie 2026, un vot programat în Camera Deputaților a fost amânat înainte de plen.
+Până în decembrie 2026, niciun proiect nu a trecut de votul final. În septembrie 2026, un vot programat în Camera Deputaților a fost amânat înainte de plen.
 
 Argumentele se repetă de fiecare dată. Susținătorii spun că regula descurajează munca legală cu program redus și îi împinge pe oameni spre munca la negru. Cei care se opun spun că, fără ea, s-ar întoarce contractele fictive de 2 ore și că bugetul ar pierde bani.
 

@@ -148,8 +148,8 @@ export default function SalariuMinimConstructii2026Page() {
       >
         <h2>Cum se ajunge de la {fmt(MINIM_CONSTRUCTII)} la {fmt(CONSTRUCTII_S2.netBani)} lei</h2>
         <p>
-          Din 2025, un salariu din construcții se taxează exact ca oricare altul. Din brut pleacă 25% pentru pensie,
-          10% pentru sănătate și impozitul de 10%, calculat după deducerea personală:
+          Un salariu din construcții se taxează la fel ca oricare altul. Din brut pleacă 25% pentru pensie, 10% pentru
+          sănătate și impozitul de 10%, calculat după deducerea personală:
         </p>
         <Formula
           eticheta={`Calculul netului la ${fmt(MINIM_CONSTRUCTII)} lei brut`}

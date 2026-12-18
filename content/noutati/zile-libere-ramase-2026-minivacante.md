@@ -1,33 +1,28 @@
 ---
-title: "Zile libere rămase în 2026 și minivacanțe"
-description: "Până la sfârșitul lui 2026 mai sunt patru sărbători legale, dar doar trei cad în zile lucrătoare. Vezi cum le legi de concediu în minivacanțe."
+title: "Zile libere rămase în 2026: Crăciun și punți"
+description: "Ce zile libere legale mai rămân la final de 2026 (Crăciunul), cum legi puntea spre 2027 și câte sărbători lucrătoare aduce anul viitor."
 date: "2026-07-02"
-updated: "2026-09-24"
-hero: "/noutati/zile-libere-minivacante.jpg"
+updated: "2026-12-18"
+hero: "/noutati/zile-libere-minivacante.webp"
 heroAlt: "Ilustrație editorială minimalistă, stil flat: o siluetă relaxată sprijinită de un palmier stilizat pe o plajă, în tonuri mate de salvie-gri și terracotta pe fundal ovăz, sugerând o minivacanță."
 ---
 
-**Până la sfârșitul lui 2026 mai sunt trei zile libere legale care cad în timpul săptămânii: 30 noiembrie, 1 decembrie și 25 decembrie.** Legate de weekend și de câteva zile de concediu, ele pot da două minivacanțe, una de 9 și una de 10 zile.
+**La final de 2026 mai rămâne o singură sărbătoare legală care pică în timpul săptămânii: Crăciunul (vineri, 25 decembrie).** A doua zi de Crăciun cade sâmbătă, iar Sfântul Andrei (30 noiembrie) și Ziua Națională (1 decembrie) au trecut deja. Cu 4 zile de concediu între Crăciun și Revelion poți lega 10 zile libere până pe 3 ianuarie 2027.
 
-## Ce a mai rămas din 2026
+## Ultimele sărbători legale din 2026
 
-| Sărbătoarea | Data | Ziua | Zi liberă în plus? |
+| Sărbătoarea | Data | Ziua | Status |
 | :--- | :--- | :--- | :--- |
-| Sfântul Andrei | 30 noiembrie | luni | **Da** |
-| Ziua Națională | 1 decembrie | marți | **Da** |
-| Crăciunul | 25 decembrie | vineri | **Da** |
-| A doua zi de Crăciun | 26 decembrie | sâmbătă | Nu, pică în weekend |
+| Sfântul Andrei | 30 noiembrie | luni | Trecut |
+| Ziua Națională | 1 decembrie | marți | Trecut |
+| Crăciunul | 25 decembrie | vineri | **Zi liberă lucrătoare** |
+| A doua zi de Crăciun | 26 decembrie | sâmbătă | Pică în weekend |
 
-A doua zi de Crăciun pică sâmbătă și se pierde: sărbătorile care cad în weekend nu se recuperează.
+A doua zi de Crăciun pică sâmbătă și nu se recuperează.
 
-## Minivacanța de 1 Decembrie: 4 zile gratis, 9 cu punte
+## Puntea de 1 Decembrie (trecută)
 
-E cea mai bună combinație rămasă. Sfântul Andrei pică luni și Ziua Națională marți, lipite de weekend:
-
-- **Fără niciun concediu**: sâmbătă 28 noiembrie – marți 1 decembrie, 4 zile libere legate.
-- **Cu 3 zile de concediu** (miercuri 2 – vineri 4 decembrie): sâmbătă 28 noiembrie – duminică 6 decembrie, 9 zile libere.
-
-Trei zile de concediu pentru nouă zile libere e cel mai bun raport al anului. Cere-le din timp: la 1 Decembrie se gândesc mulți colegi la aceeași punte.
+Sfântul Andrei (luni, 30 noiembrie) și Ziua Națională (marți, 1 decembrie) au format o minivacanță de 4 zile fără concediu (28 noiembrie – 1 decembrie) sau 9 zile cu 3 zile de concediu (2–4 decembrie).
 
 ## Vacanța de Crăciun: 3 zile gratis, 10 până în 2027
 

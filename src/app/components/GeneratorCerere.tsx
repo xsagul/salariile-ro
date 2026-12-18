@@ -181,7 +181,7 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
               <button
                 type="button"
                 onClick={goleste}
-                className="text-xs font-medium text-stone-600 underline underline-offset-2 hover:text-stone-900"
+                className="-my-2 inline-flex min-h-11 items-center px-2 text-xs font-medium text-stone-600 underline underline-offset-2 hover:text-stone-900"
               >
                 Golește
               </button>

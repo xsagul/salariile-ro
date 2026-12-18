@@ -275,7 +275,7 @@ export default function MetodologiePage() {
         </p>
         <ul>
           <li><strong>Nu integrează sporuri și beneficii nesalariale</strong> tratate diferențiat (tichete de masă peste plafon, tichete cadou, prime ocazionale, indemnizații de delegare etc.)</li>
-          <li><strong>Nu calculează concediile medicale</strong> (alte reguli de calcul, plată împărțită între angajator și fondul de sănătate; vezi <Link href="/noutati/concediu-medical-2026">ghidul despre concediul medical</Link>)</li>
+          <li><strong>Nu calculează concediile medicale</strong> (au reguli separate și plată împărțită între angajator și stat — folosește <Link href="/calculator-concediu-medical">calculatorul de concediu medical</Link> sau <Link href="/noutati/concediu-medical-2026">ghidul dedicat</Link>)</li>
           <li><strong>Nu acoperă cazurile de cumul de funcții</strong> (mai multe contracte simultane, funcție de bază vs locuri suplimentare de muncă)</li>
           <li><strong>Nu aplică scutirile sectoriale</strong> care erau în vigoare înainte de 2025 (IT, construcții, agroalimentar), eliminate prin OUG 156/2024</li>
           <li><strong>Nu calculează contribuțiile angajatorilor speciali</strong> (entități non-profit, cooperative agricole etc.)</li>

@@ -142,11 +142,9 @@ export default function Page() {
         titluCustom={<>Romanian Salary Calculator 2026</>}
         subtitluCustom={
           <>
-            Enter a gross salary and see what reaches the employee&rsquo;s account, with the pension
-            and health contributions, the flat 10% income tax and the employer&rsquo;s total cost.
-            Amounts are shown in euro by default, and you can switch to lei at any time. It works from net to
-            gross as well. Same engine as the{" "}
-            <Link href="/">Romanian version of this calculator</Link>, same 2026 rules.
+            Enter a gross or net salary in euro or lei to see take-home pay, CAS, CASS, 10% income tax and total
+            employer cost under 2026 Romanian rules. Same engine as the{" "}
+            <Link href="/">Romanian version</Link>.
           </>
         }
       />
@@ -259,12 +257,12 @@ export default function Page() {
       <PaginiConexe
         titlu="Further reading"
         linkuri={[
-          { href: "/", label: "Calculator salariu net", descriere: "The same calculator, in Romanian." },
-          { href: "/salariu-minim", label: "Salariul minim 2026", descriere: "Minimum wage figures and the rules behind them." },
-          { href: "/calculator-pfa", label: "Calculator taxe PFA", descriere: "Taxes for self-employed work in Romania." },
-          { href: "/fluturas-salariu", label: "Generator de fluturaș", descriere: "Generate a payslip PDF from a gross salary." },
-          { href: "/salariu-mediu", label: "Salariul mediu pe economie", descriere: "Average earnings, from the statistics institute." },
-          { href: "/zile-libere-2027", label: "Zile libere 2027", descriere: "Public holidays and working days in Romania." },
+          { href: "/", label: "Romanian Salary Calculator (RO)", descriere: "The same calculator, in Romanian." },
+          { href: "/salariu-minim", label: "Minimum Wage in Romania 2026 (RO)", descriere: "Minimum wage figures and rules." },
+          { href: "/calculator-pfa", label: "Self-Employed / PFA Tax Calculator (RO)", descriere: "Taxes for self-employed work in Romania." },
+          { href: "/fluturas-salariu", label: "Payslip PDF Generator (RO)", descriere: "Generate a payslip PDF from a gross salary." },
+          { href: "/salariu-mediu", label: "Average Salary in Romania (RO)", descriere: "Average earnings from the statistics institute." },
+          { href: "/zile-libere-2027", label: "Public Holidays in Romania 2027 (RO)", descriere: "Official holidays and working days in Romania." },
         ]}
       />
     </div>

@@ -132,13 +132,11 @@ export default function CalculatorSalariuConstructiiPage() {
       <ReclamaSubCalculator />
 
       <Section
-        wide
         companion={
-          <CardCompanion titlu="Ce s-a schimbat din 2025">
+          <CardCompanion titlu="Regula specială din construcții">
             <p className="text-sm text-stone-600">
-              Până în 2024, salariații din construcții nu plăteau impozit și aveau contribuții mai mici. Din ianuarie
-              2025, scutirile au dispărut (OUG 156/2024). A rămas o singură regulă proprie domeniului: un salariu
-              minim mai mare, de <strong className="font-semibold text-stone-900">{fmt(SALARIU_MINIM_CONSTRUCTII)} lei brut</strong>,
+              Scutirile fiscale din construcții nu mai sunt în vigoare, dar domeniul păstrează un salariu minim mai
+              mare: <strong className="font-semibold text-stone-900">{fmt(SALARIU_MINIM_CONSTRUCTII)} lei brut</strong>,
               adică {TARIF_ORAR} lei pe oră.
             </p>
             <p className="mt-3 text-sm text-stone-600 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2">
@@ -167,50 +165,53 @@ export default function CalculatorSalariuConstructiiPage() {
           spor de noapte, află întâi brutul lunii cu{" "}
           <Link href="/calculator-ore-suplimentare">calculatorul de ore suplimentare</Link>, apoi pune suma aici.
         </p>
+      </Section>
 
-        <h2 id="brut-in-net" className="scroll-mt-20">Salarii uzuale în construcții</h2>
-        <TabelArticol numeric>
-          <thead>
-            <tr>
-              <th scope="col">Brut</th>
-              <th scope="col">Net în mână</th>
-              <th scope="col">Cost firmă</th>
-            </tr>
-          </thead>
-          <tbody>
-            {BRUT_IN_NET.map((rand) => (
-              <tr key={rand.brut}>
-                <th scope="row">{fmt(rand.brut)}&nbsp;lei</th>
-                <td><strong>{fmt(rand.netBani)}&nbsp;lei</strong></td>
-                <td>{fmt(rand.costTotal)}&nbsp;lei</td>
-              </tr>
-            ))}
-          </tbody>
-        </TabelArticol>
-
-        <h2 id="net-in-brut" className="scroll-mt-20">Ce brut să ceri pentru netul promis</h2>
-        <p>
-          Oferta se discută des în bani „în mână”, dar în contract se trece brutul. Pentru netul discutat, brutul
-          din contract ar trebui să fie:
-        </p>
-        <TabelArticol numeric>
-          <thead>
-            <tr>
-              <th scope="col">Net dorit</th>
-              <th scope="col">Brut în contract</th>
-              <th scope="col">Cost firmă</th>
-            </tr>
-          </thead>
-          <tbody>
-            {NET_IN_BRUT.map((rand) => (
-              <tr key={rand.netDorit}>
-                <th scope="row">{fmt(rand.netDorit)}&nbsp;lei</th>
-                <td><strong>{fmt(rand.brut)}&nbsp;lei</strong></td>
-                <td>{fmt(rand.costTotal)}&nbsp;lei</td>
-              </tr>
-            ))}
-          </tbody>
-        </TabelArticol>
+      <Section wide>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div>
+            <h2 id="brut-in-net" className="scroll-mt-20">Salarii uzuale în construcții</h2>
+            <TabelArticol numeric>
+              <thead>
+                <tr>
+                  <th scope="col">Brut</th>
+                  <th scope="col">Net în mână</th>
+                  <th scope="col">Cost firmă</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BRUT_IN_NET.map((rand) => (
+                  <tr key={rand.brut}>
+                    <th scope="row">{fmt(rand.brut)}&nbsp;lei</th>
+                    <td><strong>{fmt(rand.netBani)}&nbsp;lei</strong></td>
+                    <td>{fmt(rand.costTotal)}&nbsp;lei</td>
+                  </tr>
+                ))}
+              </tbody>
+            </TabelArticol>
+          </div>
+          <div>
+            <h2 id="net-in-brut" className="scroll-mt-20">Ce brut să ceri pentru netul promis</h2>
+            <TabelArticol numeric>
+              <thead>
+                <tr>
+                  <th scope="col">Net dorit</th>
+                  <th scope="col">Brut în contract</th>
+                  <th scope="col">Cost firmă</th>
+                </tr>
+              </thead>
+              <tbody>
+                {NET_IN_BRUT.map((rand) => (
+                  <tr key={rand.netDorit}>
+                    <th scope="row">{fmt(rand.netDorit)}&nbsp;lei</th>
+                    <td><strong>{fmt(rand.brut)}&nbsp;lei</strong></td>
+                    <td>{fmt(rand.costTotal)}&nbsp;lei</td>
+                  </tr>
+                ))}
+              </tbody>
+            </TabelArticol>
+          </div>
+        </div>
         <p className="source-note">
           Fără persoane în întreținere și fără tichete, la locul de muncă de bază. Surse:{" "}
           <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener noreferrer">OUG 156/2024</a>,{" "}

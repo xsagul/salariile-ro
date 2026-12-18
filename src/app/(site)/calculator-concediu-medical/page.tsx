@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorConcediuMedical from "@/app/components/CalculatorConcediuMedical";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import {
@@ -134,35 +134,33 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează concediul medical</h2>
-          <p>
-            Calculul pornește din media salariului tău brut pe ultimele 6 luni lucrate, plafonată la 12 salarii minime pe lună ({fmt(PLAFON_BAZA_LUNARA)} lei). Se plătesc doar zilele lucrătoare din certificat, nu și weekendurile.
-          </p>
-          <Formula
-            eticheta="Formula concediului medical"
-            randuri={[
-              "Bază pe zi       = brut ultimele 6 luni ÷ zile lucrătoare 6 luni",
-              "Indemnizație brut= bază pe zi × procent cod × zile lucrătoare plătite",
-              `Bază CAS         = 35% × ${fmt(CASTIG_MEDIU_BASS)} lei (BASS) × (zile plătite ÷ zile lună)`,
-              "Net în mână      = brut − CAS 25% − CASS 10% (cod 01) − impozit 10%",
-            ]}
-          />
-          <p>
-            La boala obișnuită (cod 01), procentul de 55%, 65% sau 75% se alege după cât durează tot episodul de boală, chiar dacă medicul îți dă două certificate legate. În plus, prima zi lucrătoare nu se plătește, cu excepția maternității, riscului maternal, îngrijirii unui pacient oncologic, programelor naționale de sănătate și internării în spital.
-          </p>
-          <p>
-            Dacă vrei toate detaliile despre stagiul minim de 6 luni și excepții, le-am pus separat în articolul despre{" "}
-            <Link href="/noutati/concediu-medical-2026">concediul medical în 2026</Link>.
-          </p>
-          <p className="source-note">
-            Surse:{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocument/66611" target="_blank" rel="noopener">OUG 158/2005</a>,
-            Legea 141/2025, OUG 91/2025, Legea 64/2026 și{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocument/171282" target="_blank" rel="noopener">Codul Fiscal (art. 62, 143, 154–155)</a>.
-            Indicatorul bugetului asigurărilor sociale (BASS) pentru 2026 este {fmt(CASTIG_MEDIU_BASS)} lei (Legea 44/2026).
-          </p>
-        </Prose>
+        <h2>Cum se calculează concediul medical</h2>
+        <p>
+          Calculul pornește din media salariului tău brut pe ultimele 6 luni lucrate, plafonată la 12 salarii minime pe lună ({fmt(PLAFON_BAZA_LUNARA)} lei). Se plătesc doar zilele lucrătoare din certificat, nu și weekendurile.
+        </p>
+        <Formula
+          eticheta="Formula concediului medical"
+          randuri={[
+            "Bază pe zi       = brut ultimele 6 luni ÷ zile lucrătoare 6 luni",
+            "Indemnizație brut= bază pe zi × procent cod × zile lucrătoare plătite",
+            `Bază CAS         = 35% × ${fmt(CASTIG_MEDIU_BASS)} lei (BASS) × (zile plătite ÷ zile lună)`,
+            "Net în mână      = brut − CAS 25% − CASS 10% (cod 01) − impozit 10%",
+          ]}
+        />
+        <p>
+          La boala obișnuită (cod 01), procentul de 55%, 65% sau 75% se alege după cât durează tot episodul de boală, chiar dacă medicul îți dă două certificate legate. În plus, prima zi lucrătoare nu se plătește, cu excepția maternității, riscului maternal, îngrijirii unui pacient oncologic, programelor naționale de sănătate și internării în spital.
+        </p>
+        <p>
+          Dacă vrei toate detaliile despre stagiul minim de 6 luni și excepții, le-am pus separat în articolul despre{" "}
+          <Link href="/noutati/concediu-medical-2026">concediul medical în 2026</Link>.
+        </p>
+        <p className="source-note">
+          Surse:{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocument/66611" target="_blank" rel="noopener">OUG 158/2005</a>,
+          Legea 141/2025, OUG 91/2025, Legea 64/2026 și{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocument/171282" target="_blank" rel="noopener">Codul Fiscal (art. 62, 143, 154–155)</a>.
+          Indicatorul bugetului asigurărilor sociale (BASS) pentru 2026 este {fmt(CASTIG_MEDIU_BASS)} lei (Legea 44/2026).
+        </p>
       </Section>
 
       <Faq items={FAQ} />

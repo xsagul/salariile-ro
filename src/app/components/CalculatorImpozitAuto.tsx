@@ -203,7 +203,7 @@ export default function CalculatorImpozitAuto() {
                       setCilindree(String(v));
                       setEroareCmc(false);
                     }}
-                    className="rounded border border-stone-200 bg-canvas px-2 py-1 text-xs tabular-nums text-stone-700 hover:border-stone-400 hover:text-stone-900"
+                    className="inline-flex min-h-10 items-center rounded border border-stone-200 bg-canvas px-2.5 text-xs tabular-nums text-stone-700 hover:border-stone-400 hover:text-stone-900"
                   >
                     {fmt(v)}
                   </button>
@@ -227,7 +227,7 @@ export default function CalculatorImpozitAuto() {
             }}
             className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
           >
-            {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Opțiuni avansate (primărie, bonificație, taxa lux)"}
+            {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Opțiuni avansate (primărie & bonificație)"}
           </button>
 
           {avansat && (

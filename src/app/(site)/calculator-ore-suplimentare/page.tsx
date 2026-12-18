@@ -15,7 +15,7 @@
 // din calculatoarele existente.
 
 import type { Metadata } from "next";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 import CalculatorOreSuplimentare from "@/app/components/CalculatorOreSuplimentare";
@@ -143,55 +143,58 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează</h2>
-          <p>
-            Totul pornește de la cât valorează o oră din salariul tău. Apoi fiecare fel de oră primește sporul ei:
-          </p>
-          <Formula
-            eticheta="Formulele pentru ore suplimentare, noapte și sărbători"
-            randuri={[
-              "Tarif orar       = salariu de bază ÷ ore de program din lună",
-              "Oră suplimentară = tarif orar × 1,75",
-              "Spor de noapte   = tarif orar × 25% × ore de noapte",
-              "Zi de sărbătoare = tarif orar × 100% × ore lucrate",
-            ]}
-          />
-          <p>
-            Diferența care se pierde cel mai des: ora suplimentară e în plus față de program, așa că se plătește
-            întreagă și primește și spor. Ora de noapte face parte din programul tău, e deja plătită prin salariu,
-            deci primești doar sporul.
-          </p>
+        <h2>Cum se calculează</h2>
+        <p>
+          Totul pornește de la cât valorează o oră din salariul tău. Apoi fiecare fel de oră primește sporul ei:
+        </p>
+        <Formula
+          eticheta="Formulele pentru ore suplimentare, noapte și sărbători"
+          randuri={[
+            "Tarif orar       = salariu de bază ÷ ore de program din lună",
+            "Oră suplimentară = tarif orar × 1,75",
+            "Spor de noapte   = tarif orar × 25% × ore de noapte",
+            "Zi de sărbătoare = tarif orar × 100% × ore lucrate",
+          ]}
+        />
+        <p>
+          Diferența care se pierde cel mai des: ora suplimentară e în plus față de program, așa că se plătește
+          întreagă și primește și spor. Ora de noapte face parte din programul tău, e deja plătită prin salariu,
+          deci primești doar sporul.
+        </p>
+      </Section>
 
-          <h2>De ce contează luna</h2>
-          <p>
-            Lunile nu au același număr de ore de program: în 2026, între {ORE_MIN} și {ORE_MAX}. Salariul e același,
-            dar se împarte la mai puține ore, așa că într-o lună scurtă ora ta valorează cu până la{" "}
-            {DIFERENTA_TARIF}% mai mult. Odată cu ea, și ora suplimentară. Calculatorul folosește calendarul lunii
-            alese, nu o medie.
-          </p>
+      <Section
+        companion={
+          <CardCompanion titlu="Ce nu intră în calcul">
+            <p className="text-sm text-stone-600">
+              Sporurile din contractul colectiv, cum ar fi cele pentru condiții grele sau pentru vechime, depind de
+              fiecare angajator. Procentele din calculator pornesc de la minimul legal, dar le poți urca dacă
+              contractul tău dă mai mult.
+            </p>
+          </CardCompanion>
+        }
+      >
+        <h2>De ce contează luna</h2>
+        <p>
+          Lunile nu au același număr de ore de program: în 2026, între {ORE_MIN} și {ORE_MAX}. Salariul e același,
+          dar se împarte la mai puține ore, așa că într-o lună scurtă ora ta valorează cu până la{" "}
+          {DIFERENTA_TARIF}% mai mult. Odată cu ea, și ora suplimentară. Calculatorul folosește calendarul lunii
+          alese, nu o medie.
+        </p>
 
-          <h2>Timp liber sau bani</h2>
-          <p>
-            Pentru orele suplimentare, legea preferă timpul liber: angajatorul îți dă ore libere plătite în
-            următoarele 90 de zile, iar sporul vine doar dacă asta nu se poate. La munca de noapte, angajatorul poate
-            alege între spor și un program mai scurt cu o oră, fără să-ți scadă salariul.
-          </p>
-
-          <h2>Ce nu intră în calcul</h2>
-          <p>
-            Sporurile din contractul colectiv, cum ar fi cele pentru condiții grele sau pentru vechime, depind de
-            fiecare angajator. Procentele din calculator pornesc de la minimul legal, dar le poți urca dacă
-            contractul tău dă mai mult.
-          </p>
-          <p className="source-note">
-            Sursa:{" "}
-            <a href={URL_COD_MUNCII} target="_blank" rel="noopener">
-              Codul Muncii, art. 112, 122–126 și 142
-            </a>
-            .
-          </p>
-        </Prose>
+        <h2>Timp liber sau bani</h2>
+        <p>
+          Pentru orele suplimentare, legea preferă timpul liber: angajatorul îți dă ore libere plătite în
+          următoarele 90 de zile, iar sporul vine doar dacă asta nu se poate. La munca de noapte, angajatorul poate
+          alege între spor și un program mai scurt cu o oră, fără să-ți scadă salariul.
+        </p>
+        <p className="source-note">
+          Sursa:{" "}
+          <a href={URL_COD_MUNCII} target="_blank" rel="noopener">
+            Codul Muncii, art. 112, 122–126 și 142
+          </a>
+          .
+        </p>
       </Section>
 
       <Faq items={FAQ} />
@@ -203,7 +206,7 @@ export default function Page() {
           { href: "/zile-lucratoare-2026", label: "Zile lucrătoare 2026", descriere: "Câte ore are fiecare lună." },
           { href: "/fluturas-salariu", label: "Generator de fluturaș", descriere: "Vezi defalcarea, ca pe hârtie." },
           { href: "/zile-libere-2026", label: "Zile libere 2026", descriere: "Sărbătorile legale ale anului." },
-          { href: "/calculator-salariu-sanatate", label: "Calculator salariu sănătate", descriere: "Grila din Legea 153/2017." },
+          { href: "/calculator-concediu-odihna", label: "Calculator concediu de odihnă", descriere: "Indemnizația de concediu și zilele rămase." },
         ]}
       />
     </>

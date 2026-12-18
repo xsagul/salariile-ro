@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorDividende from "@/app/components/CalculatorDividende";
 import { ReclamaIntreSectiuni, ReclamaMultiplex, ReclamaSubCalculator } from "@/app/components/Reclama";
 import TabelArticol from "@/app/components/TabelArticol";
@@ -20,7 +20,7 @@ import { ogPage, twPage } from "@/lib/seo";
 const CALE = "/calculator-dividende";
 const TITLU = "Calculator Dividende și Taxe SRL 2026: impozit 16% și CASS";
 const DESC =
-  "Calculează impozitul pe dividende (16%), CASS pe praguri (6, 12, 24 salarii minime) și cât rămâne în mână dintr-un SRL micro (1%) sau pe profit (16%).";
+  "Calculează impozitul de 16% pe dividende, pragurile de CASS și câți bani îți rămân în mână dintr-un SRL micro sau pe profit în 2026.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -129,75 +129,74 @@ export default function Page() {
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează impozitul pe dividende și CASS</h2>
-          <p>
-            Din 1 ianuarie 2026, impozitul pe dividende a urcat la <strong>16%</strong> (prin Legea nr. 141/2025). Firma
-            reține acest impozit înainte să îți vireze banii în cont. Separat, dacă dividendele nete încasate într-un an
-            (adunate cu eventuale chirii, dobânzi sau câștiguri la bursă) ating pragul de 6 salarii minime, datorezi{" "}
-            <strong>CASS 10%</strong> pe trepte fixe.
-          </p>
-          <Formula
-            eticheta="Formula taxelor pe dividende în 2026"
-            randuri={[
-              "Impozit dividende = dividend brut × 16% (reținut de SRL)",
-              "Dividend net      = dividend brut − impozit dividende",
-              "CASS anual        = 0 | 2.430 | 4.860 | 9.720 lei (după prag)",
-              "Rămas în mână     = dividend net − CASS",
-            ]}
-          />
-          <p>
-            Dacă pornești de la încasările firmei (tabul <strong>Încasări SRL</strong> din calculator), mai apare întâi
-            impozitul firmei: <strong>1% din venituri</strong> la microîntreprindere (cotă unică din 2026, sub plafonul
-            de 100.000 euro, cu cel puțin un salariat) sau <strong>16% din profit</strong> la SRL plătitor de impozit pe
-            profit. Pentru o comparație directă cu PFA, vezi{" "}
-            <Link href="/calculator-pfa">calculatorul PFA vs SRL</Link> și analiza{" "}
-            <Link href="/noutati/pfa-sau-srl-2026">PFA sau SRL în 2026</Link>.
-          </p>
+        <h2>Cum se calculează impozitul pe dividende și CASS</h2>
+        <p>
+          Din 1 ianuarie 2026, impozitul pe dividende este <strong>16%</strong>. Firma reține acest impozit înainte să
+          îți vireze banii în cont. Separat, dacă dividendele nete încasate într-un an (adunate cu eventuale chirii,
+          dobânzi sau câștiguri la bursă) ating pragul de 6 salarii minime, datorezi <strong>CASS 10%</strong> pe
+          trepte fixe.
+        </p>
+        <Formula
+          eticheta="Formula taxelor pe dividende în 2026"
+          randuri={[
+            "Impozit dividende = dividend brut × 16% (reținut de SRL)",
+            "Dividend net      = dividend brut − impozit dividende",
+            "CASS anual        = 0 | 2.430 | 4.860 | 9.720 lei (după prag)",
+            "Rămas în mână     = dividend net − CASS",
+          ]}
+        />
+        <p>
+          Dacă pornești de la încasările firmei (tabul <strong>Încasări SRL</strong> din calculator), mai apare întâi
+          impozitul firmei: <strong>1% din venituri</strong> la microîntreprindere (cotă unică din 2026, sub plafonul de
+          100.000 euro, cu cel puțin un salariat) sau <strong>16% din profit</strong> la SRL plătitor de impozit pe
+          profit. Pentru o comparație directă cu PFA, vezi <Link href="/calculator-pfa">calculatorul PFA vs SRL</Link>{" "}
+          și analiza <Link href="/noutati/pfa-sau-srl-2026">PFA sau SRL în 2026</Link>.
+        </p>
+      </Section>
 
-          <h2>Tabel taxe dividende pe sume uzuale (2026)</h2>
-          <p>
-            Pentru un asociat fără alte venituri extrasalariale (chirii, dobânzi). Observă cum rata efectivă scade peste
-            pragul maxim CASS de {lei(PLAFON_CASS_24)} lei net:
-          </p>
-          <TabelArticol numeric>
-            <thead>
-              <tr>
-                <th scope="col">Dividend brut</th>
-                <th scope="col">Impozit 16%</th>
-                <th scope="col">CASS</th>
-                <th scope="col">Rămas în mână</th>
-                <th scope="col">Rată efectivă</th>
+      <Section wide>
+        <h2>Tabel taxe dividende pe sume uzuale (2026)</h2>
+        <p>
+          Pentru un asociat fără alte venituri extrasalariale (chirii, dobânzi). Observă cum rata efectivă scade peste
+          pragul maxim CASS de {lei(PLAFON_CASS_24)} lei net:
+        </p>
+        <TabelArticol numeric>
+          <thead>
+            <tr>
+              <th scope="col">Dividend brut</th>
+              <th scope="col">Impozit 16%</th>
+              <th scope="col">CASS</th>
+              <th scope="col">Rămas în mână</th>
+              <th scope="col">Rată efectivă</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANSE.map((r) => (
+              <tr key={r.dividendBrut}>
+                <th scope="row">{lei(r.dividendBrut)} lei</th>
+                <td>{lei(r.impozitDividende)} lei</td>
+                <td>{r.cassSuplimentar ? `${lei(r.cassSuplimentar)} lei` : "0 lei"}</td>
+                <td><strong>{lei(r.ramasInMana)} lei</strong></td>
+                <td>{r.rataEfectivaProcent.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
               </tr>
-            </thead>
-            <tbody>
-              {TRANSE.map((r) => (
-                <tr key={r.dividendBrut}>
-                  <th scope="row">{lei(r.dividendBrut)} lei</th>
-                  <td>{lei(r.impozitDividende)} lei</td>
-                  <td>{r.cassSuplimentar ? `${lei(r.cassSuplimentar)} lei` : "0 lei"}</td>
-                  <td><strong>{lei(r.ramasInMana)} lei</strong></td>
-                  <td>{r.rataEfectivaProcent.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </TabelArticol>
+            ))}
+          </tbody>
+        </TabelArticol>
 
-          <h2>Atenție la pragurile fixe de CASS</h2>
-          <p>
-            Pentru că CASS sare în trepte fixe, un singur leu încasat peste {lei(PLAFON_CASS_6)} lei,{" "}
-            {lei(PLAFON_CASS_12)} lei sau {lei(PLAFON_CASS_24)} lei declanșează integral contribuția pragului următor.
-            Dacă ești aproape de un prag la final de an, calculatorul îți arată în „Detalii de calcul” exact ce marjă mai
-            ai până la treapta următoare.
-          </p>
-          <p className="source-note">
-            Surse:{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocument/257144" target="_blank" rel="noopener">
-              Codul Fiscal (Legea 227/2015, art. 97, 155 și 170)
-            </a>
-            , Legea nr. 141/2025 și OUG nr. 89/2025.
-          </p>
-        </Prose>
+        <h2>Atenție la pragurile fixe de CASS</h2>
+        <p>
+          Pentru că CASS sare în trepte fixe, un singur leu încasat peste {lei(PLAFON_CASS_6)} lei,{" "}
+          {lei(PLAFON_CASS_12)} lei sau {lei(PLAFON_CASS_24)} lei declanșează integral contribuția pragului următor.
+          Dacă ești aproape de un prag la final de an, calculatorul îți arată în „Detalii de calcul” exact ce marjă mai
+          ai până la treapta următoare.
+        </p>
+        <p className="source-note">
+          Surse:{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocument/257144" target="_blank" rel="noopener">
+            Codul Fiscal (Legea 227/2015, art. 97, 155 și 170)
+          </a>
+          , Legea nr. 141/2025 și OUG nr. 89/2025.
+        </p>
       </Section>
 
       <ReclamaIntreSectiuni />
@@ -209,7 +208,8 @@ export default function Page() {
           { href: "/noutati/pfa-sau-srl-2026", label: "PFA sau SRL în 2026?", descriere: "Comparație pe șase praguri de încasări." },
           { href: "/calculator-tva", label: "Calculator TVA", descriere: "Adaugă sau scoate TVA 21% și 11% pe facturi." },
           { href: "/", label: "Calculator salariu net", descriere: "Costul salariului obligatoriu pe SRL micro." },
-          { href: "/calculator-impozit-auto", label: "Calculator impozit auto", descriere: "Impozitul mașinii pe cmc și normă Euro." },
+          { href: "/smartbill", label: "SmartBill", descriere: "Facturare, RO e-Factura și contabilitate pentru SRL." },
+          { href: "/saga", label: "SAGA C și SAGA WEB", descriere: "Contabilitate, salarii și declarații pentru SRL." },
         ]}
       />
       <ReclamaMultiplex />

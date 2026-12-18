@@ -11,15 +11,15 @@ import { ReclamaSusContinut, ReclamaMultiplex } from "@/app/components/Reclama";
 // nu conținea niciun număr. Descrierea veche era o listă de cuvinte-cheie despre ce
 // CONȚINE pagina, nu răspunsul la „cât e deducerea personală" — de aceea Google o
 // ignora și afișa meniul de navigație în locul ei.
-const TITLE = "Deducere personală 2026: 865–1.946 lei";
-const DESCRIPTION =
-  "Deducerea personală 2026 este 865 lei fără persoane în întreținere și până la 1.946 lei cu 4+ persoane, la 4.325 lei brut. Peste 6.325 lei brut devine 0.";
-const PATH = "/deducere-personala-2026";
+const MAX_FARA_PERSOANE = calculeazaDeducerePersonala(SALARIU_MINIM, 0);
+const MAX_CU_PATRU_PERSOANE = calculeazaDeducerePersonala(SALARIU_MINIM, 4);
 const PLAFON = SALARIU_MINIM + 2000;
+const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
+const TITLE = `Deducere personală 2026: ${fmt(MAX_FARA_PERSOANE)}–${fmt(MAX_CU_PATRU_PERSOANE)} lei`;
+const DESCRIPTION = `Deducerea personală 2026 este ${fmt(MAX_FARA_PERSOANE)} lei fără persoane în întreținere și până la ${fmt(MAX_CU_PATRU_PERSOANE)} lei cu 4+ persoane, la ${fmt(SALARIU_MINIM)} lei brut. Peste ${fmt(PLAFON)} lei brut devine 0.`;
+const PATH = "/deducere-personala-2026";
 const PERSOANE = [0, 1, 2, 3, 4] as const;
 const BRUTURI = [4325, 4500, 5000, 5500, 6000, 6325, 6500] as const;
-
-const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -74,10 +74,9 @@ export default function DeducerePersonalaPage() {
           Scris de <Link href="/despre">Știuriuc Sorin-Marian</Link> · Actualizat {PAGE_LAST_MODIFIED[PATH].toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
         </p>
         <Lead>
-          Deducerea personală e partea din salariu pe care nu plătești impozit. La salariul minim, e de{" "}
-          <strong>{fmt(maxFaraPersoane)}&nbsp;lei</strong> fără persoane în întreținere și urcă până la{" "}
-          <strong>{fmt(maxCuPatruPersoane)}&nbsp;lei</strong> cu patru sau mai multe. Scade pe măsură ce salariul crește și
-          dispare peste <strong>{fmt(PLAFON)} lei brut</strong>.
+          Partea din salariu scutită de impozit: între <strong>{fmt(maxFaraPersoane)}&nbsp;lei</strong> și{" "}
+          <strong>{fmt(maxCuPatruPersoane)}&nbsp;lei</strong> la salariul minim, scăzând până la plafonul de{" "}
+          <strong>{fmt(PLAFON)} lei brut</strong>.
         </Lead>
       </Hero>
 
@@ -101,7 +100,7 @@ export default function DeducerePersonalaPage() {
           </CardCompanion>
         }
       >
-        <h2>Tabel deducere personală 2026</h2>
+        <h2>Valorile pe brut și persoane în întreținere</h2>
         <p>
           Caută-ți salariul brut pe rând și numărul de persoane în întreținere pe coloană. Dacă
           primești tichete de masă, adună-le la brut: și ele intră în venitul după care se

@@ -52,7 +52,7 @@ export function metadataZileLibere(an: AnZileLibere): Metadata {
   const descriere = `Calendar ${an} cu datele sărbătorilor legale și zilele de concediu propuse pentru minivacanțe.`;
   const description =
     an === 2027
-      ? "Zile libere 2027 în România: 17 sărbători legale, calendarul pe luni, minivacanțele și zilele-punte propuse bugetarilor (8 ianuarie, 31 mai, 29 noiembrie)."
+      ? "Zile libere 2027 în România: cele 17 sărbători legale pe date și zile, calendarul pe luni și minivacanțele pe care le poți lega cu concediu."
       : `Zile libere ${an} în România: sărbătorile legale pe date și zile ale săptămânii, calendarul pe luni și minivacanțele, cu zilele de concediu propuse.`;
   return {
     title: { absolute: `Zile libere ${an}: calendarul sărbătorilor legale` },
@@ -452,9 +452,9 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
                 <h3 className="mt-6 mb-2 text-base font-bold tracking-[-0.01em] text-stone-900">Pagini conexe</h3>
                 <ul className={`flex flex-col gap-2 text-sm ${links}`}>
                   {ZILE_LUCRATOARE.has(an) ? <li><Link href={`/zile-lucratoare-${an}`}>Zile și ore lucrătoare {an}</Link></li> : null}
-                  {an === 2026 ? <li><Link href="/noutati/zile-libere-ramase-2026-minivacante">Zile libere rămase și minivacanțe în 2026</Link></li> : null}
-                  <li><Link href="/salariu-minim">Salariul minim</Link></li>
-                  <li><Link href="/salariu-mediu">Salariul mediu pe economie</Link></li>
+                  {an === 2026 || an === 2027 ? <li><Link href="/vacante-scolare-2026-2027">Vacanțe școlare 2026–2027</Link></li> : null}
+                  <li><Link href="/calculator-concediu-odihna">Calculator concediu de odihnă</Link></li>
+                  <li><Link href="/model-cerere-concediu">Model cerere concediu (Word/PDF)</Link></li>
                   <li><Link href="/">Calculator salariu net</Link></li>
                 </ul>
               </div>

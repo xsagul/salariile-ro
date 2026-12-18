@@ -231,7 +231,7 @@ export default function CalculatorVechimeMunca() {
                         <button
                           type="button"
                           onClick={() => actualizeaza(i, "panaLa", astaziRo())}
-                          className="text-xs text-stone-600 underline underline-offset-2 hover:text-stone-900"
+                          className="-my-3.5 inline-flex min-h-11 items-center px-1.5 text-xs text-stone-600 underline underline-offset-2 hover:text-stone-900"
                         >
                           azi
                         </button>

@@ -123,7 +123,7 @@ export default function SmartBillPage() {
         </div>
       </section>
 
-      <Section>
+      <Section wide>
         <h2>Produsele SmartBill și ce acoperă fiecare</h2>
         <div className="table-wrap">
           <table>

@@ -46,7 +46,7 @@ const entries: IntrareClasament[] = MESERII
   .filter((x): x is IntrareClasament => x !== null)
   .sort((a, b) => b.net - a.net || a.nume.localeCompare(b.nume, "ro"));
 
-const description = `Clasamentul salariilor nete pentru ${entries.length} de meserii din România în 2026: de la cele mai bine plătite profesii la salariile de pornire, cu sursa fiecărei cifre.`;
+const description = `Clasamentul salariilor nete pentru ${entries.length} de meserii din România în 2026: de la cele mai bine plătite profesii la salariile de pornire.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Clasament salarii pe meserii 2026 | Salariile" },
@@ -92,7 +92,8 @@ export default function Clasament() {
         />
         <H1>Clasament salarii pe meserii în România 2026</H1>
         <Lead>
-          {entries.length} de meserii ordonate după reperul net lunar publicat pe pagina fiecăreia. Coloana din dreapta arată tipul sursei (salarii plătite la stat, anunțuri verificate, grila legii, tabele oficiale sau repere declarate), ca să știi exact ce compari.
+          {entries.length} de meserii ordonate după reperul net lunar publicat pe fiecare pagină, alături de tipul
+          sursei fiecărei cifre.
         </Lead>
 
         <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />

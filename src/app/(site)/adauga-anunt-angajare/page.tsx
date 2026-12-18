@@ -25,9 +25,9 @@ export default function AdaugaAnunt() {
       <div className={`mx-auto max-w-3xl px-4 sm:px-6 ${SPATIU_SUS} ${SPATIU_JOS}`}>
         <Breadcrumb items={[{ href: "/locuri-de-munca", label: "Locuri de muncă" }, { label: "Adaugă anunț" }]} />
         <H1>Adaugă un anunț de angajare</H1>
-        <Lead>Gratuit și fără cont. Scrie salariul lunar: anunțurile cu salariu primesc mai mulți candidați potriviți. {EMAIL_ACTIV
-          ? "Apare pe site imediat ce îl confirmi din linkul primit pe email; din același link îl modifici sau îl ștergi."
-          : "Apare pe site imediat, iar la publicare primești linkul cu care îl modifici sau îl ștergi."}</Lead>
+        <Lead>Gratuit și fără cont. Scrie salariul lunar ca să primești candidați potriviți; {EMAIL_ACTIV
+          ? "după confirmarea pe email îl poți edita sau șterge oricând."
+          : "după publicare primești linkul cu care îl modifici sau îl ștergi."}</Lead>
         <div className="mt-6 rounded-md border border-stone-200 bg-surface p-5 shadow-soft sm:p-6">
           <PublicaAnunt />
         </div>

@@ -7,9 +7,9 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 
 const CALE = "/model-cerere-concediu";
-const TITLU = "Model cerere concediu de odihnă (Word și PDF) gratuit";
+const TITLU = "Model cerere concediu de odihnă (Word și PDF)";
 const DESC =
-  "Descarcă gratuit model cerere de concediu de odihnă în Word (.docx) și PDF — completabil în browser sau gol pentru tipărit, plus fără plată și evenimente.";
+  "Descarcă gratuit model cerere de concediu de odihnă în Word și PDF: gata de tipărit sau completat direct în browser, în câteva secunde.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -87,8 +87,8 @@ export default function Page() {
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Model cerere concediu" }]} />
         <H1>Model cerere concediu de odihnă</H1>
         <Lead>
-          Descarcă modelul standard de cerere de concediu de odihnă în Word (.docx) sau PDF, gata de completat ori
-          tipărit. Găsești mai jos și variantele pentru concediu fără plată și evenimente familiale.
+          Completează în browser și descarcă cererea de concediu de odihnă în Word sau PDF, ori ia varianta goală pentru
+          tipărit.
         </Lead>
       </Hero>
 
@@ -104,10 +104,10 @@ export default function Page() {
             <Repere
               randuri={[
                 ["Minim legal pe an", "20 zile lucrătoare"],
-                ["Zile suplimentare (art. 147)", "+3 zile lucrătoare"],
+                ["Zile suplimentare legale", "+3 zile lucrătoare"],
                 ["Sărbători legale în concediu", "nu se scad din sold"],
                 ["Termen reportare", "18 luni în anul următor"],
-                ["Compensare în bani", "doar la încetarea CIM"],
+                ["Compensare în bani", "doar la încetarea contractului"],
               ]}
             />
           </CardCompanion>
@@ -138,7 +138,7 @@ export default function Page() {
         <p>
           Durata minimă legală este de <strong>20 de zile lucrătoare pe an</strong>. Salariații care lucrează în condiții
           grele, periculoase sau vătămătoare, persoanele cu dizabilități și tinerii până la 18 ani beneficiază de{" "}
-          <strong>cel puțin 3 zile lucrătoare suplimentare</strong> pe an (art. 147).
+          <strong>cel puțin 3 zile lucrătoare suplimentare</strong> pe an.
         </p>
         <p>
           Dacă vrei să verifici câți bani primești în luna cu concediu sau câte zile ți se cuvin proporțional dacă te-ai

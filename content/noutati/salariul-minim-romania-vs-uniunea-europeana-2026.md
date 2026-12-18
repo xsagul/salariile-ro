@@ -3,7 +3,7 @@ title: "Salariul minim în România vs UE în 2026"
 description: "După 1 iulie, salariul minim brut este 4.325 lei, circa 825 euro. Vezi unde se află România în UE și de ce rămâne între cele mai mici niveluri."
 date: "2026-06-24"
 updated: "2026-11-19"
-hero: "/noutati/salariu-minim-ue.jpg"
+hero: "/noutati/salariu-minim-ue.webp"
 heroAlt: "Ilustrație conceptuală flat: un șir de coloane de înălțimi diferite, ca un clasament, în tonuri mate de salvie-gri și nisip pe fundal ovăz. Una dintre cele mai scunde coloane, în față, e colorată în terracotta, sugerând poziția joasă a României în clasamentul salariilor minime din UE. Deasupra, un arc subtil de stele."
 ---
 

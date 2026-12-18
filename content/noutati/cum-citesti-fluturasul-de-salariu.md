@@ -3,7 +3,7 @@ title: "Cum citești fluturașul de salariu"
 description: "Explicăm fiecare rând din fluturașul de salariu: brut, CAS, CASS, impozit, deducere, tichete și cum se ajunge la suma din cont."
 date: "2026-06-15"
 updated: "2026-11-19"
-hero: "/noutati/fluturas-salariu.jpg"
+hero: "/noutati/fluturas-salariu.webp"
 heroAlt: "Un fluturaș de salariu pe o masă cu față de in, lângă câteva monede, un pix și o cană de cafea, în lumină naturală."
 ---
 

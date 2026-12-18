@@ -1,9 +1,9 @@
 ---
 title: "Coșul minim de consum pentru un trai decent"
-description: "Ultimele valori publicate ale coșului pentru un trai decent, din septembrie 2025, și comparația documentată cu salariul minim net din 2026."
+description: "Ultimele valori publicate ale coșului minim pentru un trai decent în România (4.322 lei pentru un adult) față de salariul minim net 2026."
 date: "2026-06-08"
 updated: "2026-09-24"
-hero: "/noutati/cos-minim.jpg"
+hero: "/noutati/cos-minim.webp"
 heroAlt: "Coș de cumpărături cu produse de bază, pe fundal neutru."
 ---
 

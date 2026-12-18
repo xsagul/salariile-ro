@@ -177,20 +177,19 @@ export default async function JudetPage({ params }: Props) {
           />
           <H1>Salariu mediu în {judet.nume}</H1>
           <Lead>
-            Ca medie a întregului an <strong>{AN}</strong>, câștigul salarial mediu brut lunar din {judet.nume} a fost{" "}
-            <strong>{lei(judet.brut)} lei</strong>
+            Salariul mediu brut lunar în {judet.nume} este <strong>{lei(judet.brut)} lei</strong>
             {netOrientativ ? (
               <>
-                {" "}(aproximativ <strong>{lei(netOrientativ)} lei net</strong> la calculul standard)
+                {" "}(≈ <strong>{lei(netOrientativ)} lei net</strong>)
               </>
             ) : null}
+            , locul {loc} din {JUDETE.length} județe
             {abatereJudet !== null && NATIONAL_JUDETE ? (
               <>
-                , {abatereJudet >= 0 ? "peste" : "sub"} media pe țară de {lei(NATIONAL_JUDETE)} lei cu{" "}
-                {procent(Math.abs(abatereJudet), 0)}%
+                , cu {procent(Math.abs(abatereJudet), 0)}% {abatereJudet >= 0 ? "peste" : "sub"} media pe țară
               </>
             ) : null}
-            . Județul este pe locul {loc} din {JUDETE.length}.
+            .
           </Lead>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

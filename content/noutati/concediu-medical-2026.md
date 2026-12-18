@@ -1,6 +1,6 @@
 ---
 title: "Concediu medical 2026: coduri (01–17) și plată"
-description: "Tabel complet cu codurile de concediu medical (01–17), cele mai frecvente coduri de diagnostic (Lista 999 OMS), procente 2026, prima zi neplătită și taxe."
+description: "Tabel complet cu codurile de concediu medical (01–17), cele mai frecvente coduri de diagnostic, procentele 2026, prima zi neplătită și taxe."
 date: "2026-08-05"
 updated: "2026-12-18"
 hero: "/noutati/concediu-medical-2026.webp"

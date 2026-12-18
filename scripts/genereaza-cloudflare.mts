@@ -63,20 +63,23 @@ const headere = [
     "Cross-Origin-Opener-Policy: same-origin-allow-popups",
     `Content-Security-Policy: ${CSP_PAGINI_PUBLICE}`,
     `Link: ${LINK_HEADER}`,
+    // HTML-ul nu stă în cache peste un deploy nou: previne ChunkLoadError 404 pe
+    // chunk-urile JS vechi cu hash, păstrând caching-ul pe asseturile de mai jos.
+    "Cache-Control: public, max-age=0, must-revalidate",
     ...(previzualizare ? ["X-Robots-Tag: noindex, nofollow, noarchive"] : []),
   ]),
   ...ASSETURI.map((cale) => bloc(cale, FARA_DOCUMENT)),
   // Fișierele din public/ nu au hash în nume: TTL finit, ca înlocuirea unei
   // imagini să nu rămână un an în cache-ul browserului. Aceeași regulă ca pe Vercel.
   ...IMAGINI_SI_FONTURI.map((cale) =>
-    bloc(cale, [...FARA_DOCUMENT, "Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"]),
+    bloc(cale, [...FARA_DOCUMENT, "! Cache-Control", "Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"]),
   ),
   // Doar fișierele cu hash în nume sunt imuabile.
-  bloc("/_next/static/*", ["Cache-Control: public, max-age=31536000, immutable"]),
+  bloc("/_next/static/*", ["! Cache-Control", "Cache-Control: public, max-age=31536000, immutable"]),
   // Fișierele de date nu sunt pagini: nu se indexează, se descarcă cu numele lor.
   bloc("/date/*", ["X-Robots-Tag: noindex"]),
   // Localitățile și străzile din formularul anunțurilor: se schimbă la regenerare, rar.
-  bloc("/date/anunturi/*", ["Cache-Control: public, max-age=86400, stale-while-revalidate=604800"]),
+  bloc("/date/anunturi/*", ["! Cache-Control", "Cache-Control: public, max-age=86400, stale-while-revalidate=604800"]),
   ...DESCARCARI.map(([cale, nume]) => bloc(cale, [`Content-Disposition: attachment; filename="${nume}"`])),
   // Iframe-urile: încadrabile pe orice site, fără X-Frame-Options.
   ...["/widget/frame", "/widget/frame/fluturas"].map((cale) =>

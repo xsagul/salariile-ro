@@ -19,7 +19,7 @@ export type ArticleMeta = {
   description: string;
   date: string; // ISO „yyyy-mm-dd"
   updated?: string; // ISO — doar dacă articolul a primit o actualizare reală de conținut
-  hero?: string; // cale în /public, ex: /noutati/cos-minim.jpg
+  hero?: string; // cale în /public, ex: /noutati/cos-minim.webp
   heroAlt?: string;
   readingMin: number;
   /**

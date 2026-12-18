@@ -69,6 +69,15 @@ const ARTICOLE_CONEXE: Record<string, string[]> = {
   "prima-de-craciun-2026": ["tichete-de-masa-2026", "brut-peste-minim-net-mai-mic", "cum-citesti-fluturasul-de-salariu"],
   "reges-online": ["munca-fara-contract", "cum-citesti-fluturasul-de-salariu", "concediu-medical-2026"],
   "munca-fara-contract": ["reges-online", "salariu-part-time-4-ore-2026", "cum-citesti-fluturasul-de-salariu"],
+  "brut-peste-minim-net-mai-mic": ["salariu-peste-minim-1-iulie-2026", "salariul-minim-1-iulie-2026", "cum-citesti-fluturasul-de-salariu"],
+  "impozit-salariu-2026": ["cum-citesti-fluturasul-de-salariu", "taxarea-muncii-ue", "salariul-minim-1-iulie-2026"],
+  "interval-salarial-brut-net": ["transparenta-salariala-2026", "cum-citesti-fluturasul-de-salariu", "salariu-1000-euro-net"],
+  "locuri-de-munca-anofm-18-noiembrie-2026": ["tineri-neet-romania-2026", "salariul-minim-2027", "interval-salarial-brut-net"],
+  "salariu-1000-euro-net": ["impozit-salariu-2026", "interval-salarial-brut-net", "taxarea-muncii-ue"],
+  "salariul-minim-2027": ["salariul-minim-1-iulie-2026", "salariu-peste-minim-1-iulie-2026", "cosul-minim-de-consum"],
+  "salariu-part-time-4-ore-2026": ["suprataxare-part-time", "munca-fara-contract", "salariul-minim-1-iulie-2026"],
+  "suprataxare-part-time": ["salariu-part-time-4-ore-2026", "munca-fara-contract", "impozit-salariu-2026"],
+  "taxarea-muncii-ue": ["salariul-minim-romania-vs-uniunea-europeana-2026", "impozit-salariu-2026", "salariu-1000-euro-net"],
 };
 
 function articoleConexePentru(slug: string) {

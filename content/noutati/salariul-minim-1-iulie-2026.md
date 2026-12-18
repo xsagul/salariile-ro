@@ -1,9 +1,9 @@
 ---
 title: "Salariul minim din 1 iulie 2026: ce s-a schimbat"
-description: "Ce a schimbat HG 146/2026 din 1 iulie 2026: netul la minim, scutirea redusă la 200 lei, eliminarea pragului din agricultură și obligațiile firmelor."
+description: "Ce s-a schimbat de la 1 iulie 2026: salariul minim brut de 4.325 lei, netul de 2.699 lei, scutirea de 200 lei și obligațiile firmelor."
 date: "2026-06-12"
 updated: "2026-11-19"
-hero: "/noutati/salariu-minim-iulie.jpg"
+hero: "/noutati/salariu-minim-iulie.webp"
 heroAlt: "Trei teancuri de monede aranjate crescător, de la mic la înalt, pe o masă de lemn lângă câteva bancnote, în lumină naturală, sugerând creșterea salariului minim."
 ---
 

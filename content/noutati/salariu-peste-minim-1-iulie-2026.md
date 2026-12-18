@@ -3,7 +3,7 @@ title: "Salariu peste minim după 1 iulie 2026"
 description: "Dacă ai salariul puțin peste minim, majorarea de la 1 iulie te poate prinde din urmă. Cine primește mărire și ce înseamnă tasarea salarială."
 date: "2026-06-17"
 updated: "2026-11-19"
-hero: "/noutati/salariu-peste-minim.jpg"
+hero: "/noutati/salariu-peste-minim.webp"
 heroAlt: "Ilustrație editorială minimalistă: două siluete pe trepte, treapta de jos împinsă în sus de o săgeată, ridicând silueta scundă aproape la nivelul celei de lângă ea, sugerând restrângerea diferenței dintre salarii."
 ---
 
