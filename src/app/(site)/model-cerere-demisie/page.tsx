@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import GeneratorCerere from "@/app/components/GeneratorCerere";
 import { ReclamaIntreSectiuni, ReclamaMultiplex, ReclamaSusContinut } from "@/app/components/Reclama";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 
 const CALE = "/model-cerere-demisie";
-const TITLU = "Model Cerere Demisie (PDF & Word): cu și fără preaviz";
+const TITLU = "Cerere demisie (Word și PDF): model cu și fără preaviz";
 const DESC =
-  "Model cerere de demisie gata de completat (PDF și Word): demisie cu preaviz (20/45 zile), încetare prin acordul părților și demisie fără preaviz.";
+  "Descarcă gratuit model cerere de demisie Word (.docx) și PDF: cu preaviz (20/45 zile), cu acordul părților, în perioada de probă și fără preaviz.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -22,23 +22,27 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Trebuie să motivez demisia sau să mi-o aprobe angajatorul?",
-    a: "Nu. Demisia este un act unilateral al salariatului (art. 81 Codul Muncii): nu trebuie să scrii motivul și angajatorul nu o poate refuza. Acordul angajatorului este necesar doar dacă vrei să pleci fără preaviz, prin acordul părților (art. 55 lit. b).",
+    a: "Nu. Demisia este un act unilateral al salariatului (art. 81 Codul Muncii): nu trebuie să scrii motivul și angajatorul nu o poate refuza. Acordul angajatorului este necesar doar dacă vrei încetarea imediată prin acordul părților (art. 55 lit. b) sau renunțarea la preaviz.",
   },
   {
-    q: "Cum se numără cele 20 sau 45 de zile de preaviz?",
-    a: "În zile lucrătoare, începând cu ziua lucrătoare următoare înregistrării demisiei. Nu se numără weekendurile și nici sărbătorile legale. Zilele de concediu medical sau concediu fără plată suspendă preavizul; concediul de odihnă nu îl prelungește, dar rămâne la acordul angajatorului.",
+    q: "Cum se numără exact cele 20 sau 45 de zile de preaviz?",
+    a: "În zile lucrătoare, începând din ziua lucrătoare următoare înregistrării demisiei. De exemplu, dacă o depui luni, prima zi de preaviz este marți. Nu se numără weekendurile și sărbătorile legale. Concediul medical sau concediul fără plată suspendă preavizul — zilele rămase se reiau la întoarcere.",
   },
   {
     q: "Ce fac dacă angajatorul refuză să îmi înregistreze demisia?",
-    a: "Refuzul înregistrării este ilegal (art. 81 alin. 2). Dacă nu primești număr de înregistrare pe exemplarul tău, trimite demisia prin scrisoare recomandată cu confirmare de primire și conținut declarat la sediul firmei sau prin email oficial/executor judecătoresc. Ai dreptul să faci dovada demisiei prin orice mijloc de probă.",
+    a: "Refuzul înregistrării este ilegal (art. 81 alin. 2). Dacă nu primești număr de înregistrare pe exemplarul tău, trimite demisia prin scrisoare recomandată cu confirmare de primire și conținut declarat la sediul firmei, prin email de serviciu cu confirmare sau prin executor judecătoresc.",
+  },
+  {
+    q: "Pot să îmi retrag demisia după ce am depus-o?",
+    a: "Doar cu acordul scris al angajatorului. Odată comunicată și înregistrată, demisia este irevocabilă unilateral; renunțarea la ea depinde exclusiv de acceptul firmei.",
   },
   {
     q: "Ce se întâmplă cu zilele de concediu de odihnă neefectuate la demisie?",
-    a: "Angajatorul este obligat prin lege (art. 146 alin. 3 Codul Muncii) să îți plătească în bani toate zilele de concediu de odihnă rămase neefectuate (inclusiv zilele reportate din anii anteriori), la lichidarea finală.",
+    a: "Angajatorul este obligat prin lege (art. 146 alin. 3 Codul Muncii) să îți plătească în bani toate zilele de concediu de odihnă rămase neluate (inclusiv cele reportate din anii anteriori), la lichidarea finală.",
   },
   {
     q: "Pot demisiona pe loc, fără preaviz?",
-    a: "Da, în trei situații: (1) ești încă în perioada de probă (o simplă notificare scrisă, fără preaviz); (2) angajatorul este de acord cu renunțarea la preaviz sau cu încetarea prin acordul părților; (3) angajatorul nu și-a îndeplinit obligațiile din contract (de ex. neplata salariului la termen — art. 81 alin. 8).",
+    a: "Da, în trei situații: (1) ești încă în perioada de probă (notificare simplă în temeiul art. 31 alin. 3, fără preaviz); (2) angajatorul este de acord cu încetarea prin acordul părților (art. 55 lit. b) sau renunță la preaviz (art. 81 alin. 7); (3) angajatorul nu și-a îndeplinit obligațiile din contract, de ex. neplata salariului (art. 81 alin. 8).",
   },
 ];
 
@@ -85,10 +89,10 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Model cerere demisie" }]} />
-        <H1>Model cerere demisie (PDF și Word)</H1>
+        <H1>Model cerere de demisie (Word și PDF)</H1>
         <Lead>
-          Alege varianta potrivită (cu preaviz, prin acordul părților sau fără preaviz), copiază textul pentru Word sau
-          descarcă PDF-ul gata de printat — gol ori completat direct în browser.
+          Alege varianta potrivită (cu preaviz, acordul părților, perioadă de probă sau fără preaviz) și descarcă direct
+          fișierul Word (.docx) ori PDF — gol sau completat în browser.
         </Lead>
       </Hero>
 
@@ -99,63 +103,70 @@ export default function Page() {
         companion={
           <CardCompanion
             titlu="Termene cheie la demisie"
-            nota="Durata exactă a preavizului este cea scrisă în contractul tău individual de muncă și nu poate depăși limitele maxime din lege."
+            nota="Durata exactă a preavizului este cea din contractul tău individual de muncă și nu poate depăși maximul legal."
           >
             <Repere
               randuri={[
                 ["Preaviz funcții de execuție", "max. 20 zile lucrătoare"],
                 ["Preaviz funcții de conducere", "max. 45 zile lucrătoare"],
                 ["În perioada de probă", "0 zile preaviz"],
+                ["Concediu medical în preaviz", "suspendă preavizul"],
                 ["Concediu neefectuat", "se plătește la lichidare"],
-                ["Exemplare de depus", "2 (unul cu nr. înregistrare)"],
+                ["Exemplare de depus", "2 (cu nr. înregistrare)"],
               ]}
             />
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Ce variantă să alegi</h2>
-          <ul>
-            <li>
-              <strong>Demisie cu preaviz (art. 81 alin. 1):</strong> varianta standard, care nu depinde de acordul
-              firmei. Termenul de preaviz se calculează strict în zile lucrătoare — poți verifica zilele lucrătoare și
-              sărbătorile legale din lună în <Link href="/zile-lucratoare-2027">tabelul zilelor lucrătoare 2027</Link>.
-            </li>
-            <li>
-              <strong>Încetare cu acordul părților (art. 55 lit. b):</strong> cea mai folosită când vrei să pleci mai
-              repede sau imediat. Modelul de mai sus include clauza de siguranță: dacă firma nu aprobă acordul părților,
-              documentul rămâne valabil ca notificare de demisie cu preaviz, ca să nu pierzi zile.
-            </li>
-            <li>
-              <strong>Demisie fără preaviz (art. 81 alin. 8):</strong> doar când angajatorul nu respectă obligațiile din
-              contract (de exemplu, neplata salariului la data scadentă).
-            </li>
-          </ul>
+        <h2>Ce variantă de cerere să alegi</h2>
+        <ul>
+          <li>
+            <strong>Demisie cu preaviz (art. 81 alin. 1):</strong> varianta standard, care nu depinde de acordul firmei.
+            Termenul de preaviz începe în <strong>ziua lucrătoare următoare</strong> înregistrării (de ex., depusă luni →
+            prima zi de preaviz este marți). Poți număra exact zilele lucrătoare și sărbătorile legale în{" "}
+            <Link href="/zile-lucratoare-2027">tabelul zilelor lucrătoare 2027</Link>.
+          </li>
+          <li>
+            <strong>Încetare cu acordul părților (art. 55 lit. b):</strong> când ambele părți convin plecarea mai
+            devreme sau imediat. Dacă firma nu semnează acordul părților, depune imediat varianta cu preaviz ca să nu
+            pierzi zile.
+          </li>
+          <li>
+            <strong>În perioada de probă (art. 31 alin. 3):</strong> în primele cel mult 90 de zile calendaristice
+            (execuție) sau 120 de zile (conducere), contractul încetează printr-o simplă notificare scrisă, fără preaviz.
+          </li>
+          <li>
+            <strong>Demisie fără preaviz (art. 81 alin. 8):</strong> exclusiv când angajatorul nu respectă obligațiile
+            din contract (de exemplu, neplata salariului la data scadentă).
+          </li>
+        </ul>
 
-          <h2>Cum depui corect demisia ca să ai dovadă</h2>
-          <p>
-            Tipărește cererea în <strong>două exemplare</strong> (PDF-ul descărcat include jos rubrica de confirmare de
-            primire). Depune-o la HR sau la secretariat și cere <strong>număr de înregistrare și dată</strong> pe
-            exemplarul tău. Dacă lucrezi remote, trimite cererea semnată de pe adresa oficială de email și cere confirmare
-            scrisă de primire.
-          </p>
+        <h2>Cum depui corect demisia ca să ai dovadă</h2>
+        <p>
+          Tipărește cererea în <strong>două exemplare</strong> (modelele Word și PDF includ rubrica de număr de
+          înregistrare și confirmare de primire). Depune-o la HR sau secretariat și cere <strong>număr de înregistrare
+          și dată</strong> pe exemplarul tău.
+        </p>
+        <p>
+          Dacă lucrezi remote, poți transmite cererea semnată (olograf scanat sau cu semnătură electronică) pe adresa
+          oficială de email a angajatorului și cere confirmare scrisă. Dacă firma refuză înregistrarea, trimite documentul
+          prin <strong>scrisoare recomandată cu confirmare de primire și conținut declarat</strong> la sediul social.
+        </p>
 
-          <h2>Ce bani și documente primești la plecare</h2>
-          <p>
-            La încetarea contractului, firma trebuie să îți plătească zilele lucrate până la ultima zi plus compensarea
-            în bani a zilelor de concediu de odihnă rămase neluate — poți calcula suma exactă în{" "}
-            <Link href="/calculator-concediu-odihna">calculatorul de concediu de odihnă</Link>. Tot la plecare primești
-            decizia de încetare și adeverința de vechime (și poți verifica istoricul oficial în{" "}
-            <Link href="/noutati/reges-online">REGES-ONLINE</Link>).
-          </p>
-          <p className="source-note">
-            Sursa:{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646" target="_blank" rel="noopener">
-              Codul Muncii (Legea nr. 53/2003), art. 55 lit. b), art. 81 și art. 146 alin. (3)
-            </a>
-            .
-          </p>
-        </Prose>
+        <h2>Ce bani și acte primești la plecare</h2>
+        <p>
+          La lichidare, angajatorul îți plătește zilele lucrate până la ultima zi plus compensarea în bani a zilelor de
+          concediu de odihnă rămase neluate — poți verifica suma în{" "}
+          <Link href="/calculator-concediu-odihna">calculatorul de concediu de odihnă</Link>. Tot la plecare primești
+          decizia de încetare a contractului și adeverința de vechime.
+        </p>
+        <p className="source-note">
+          Sursa:{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646" target="_blank" rel="noopener">
+            Codul Muncii (Legea nr. 53/2003), art. 31 alin. (3), art. 55 lit. b), art. 81 și art. 146 alin. (3)
+          </a>
+          .
+        </p>
       </Section>
 
       <ReclamaIntreSectiuni />
@@ -163,11 +174,9 @@ export default function Page() {
 
       <PaginiConexe
         linkuri={[
-          { href: "/model-cerere-concediu", label: "Model cerere concediu", descriere: "Concediu de odihnă, fără plată și evenimente familiale (PDF/Word)." },
-          { href: "/calculator-concediu-odihna", label: "Calculator concediu de odihnă", descriere: "Câți bani primești pe zilele rămase neluate la plecare." },
-          { href: "/calculator-vechime-munca", label: "Calculator vechime în muncă", descriere: "Adună exact perioadele din adeverințele de vechime." },
           { href: "/zile-lucratoare-2027", label: "Zile lucrătoare 2027", descriere: "Numără exact cele 20 sau 45 de zile lucrătoare de preaviz." },
-          { href: "/", label: "Calculator salariu net", descriere: "Compară netul ofertei noi de salariu." },
+          { href: "/zile-libere-2027", label: "Zile libere 2027", descriere: "Sărbătorile legale care nu intră în calculul preavizului." },
+          { href: "/calculator-concediu-odihna", label: "Calculator concediu de odihnă", descriere: "Câți bani primești la lichidare pe zilele rămase neluate." },
         ]}
       />
       <ReclamaMultiplex />

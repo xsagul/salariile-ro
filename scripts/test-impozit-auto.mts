@@ -53,9 +53,30 @@ assert.equal(phev.reducereHibridLei, 74);
 assert.equal(phev.majorareLocalaLei, 34);
 assert.equal(phev.impozitAnual, 206);
 
-// 7. Valori invalide
+// 7. Alte categorii de vehicule (motocicletă >1600, autoutilitară ≤12t, tractor) + regula ≤50 lei + taxa lux 0,9%
+assert.equal(el.plataIntegralaObligatorie, true);
+
+const moto1800 = calculeazaImpozitAuto({ tipVehicul: "motocicleta", cilindreeCmc: 1800, norma: "euro6" });
+assert.ok(moto1800);
+assert.equal(moto1800.grupe200, 9);
+assert.equal(moto1800.impozitAnual, Math.round(9 * 18.7)); // 168 lei
+
+const duba = calculeazaImpozitAuto({ tipVehicul: "autoutilitara", cilindreeCmc: 2200, norma: "euro6" });
+assert.ok(duba);
+assert.equal(duba.grupe200, 11);
+assert.equal(duba.impozitAnual, Math.round(11 * 33.0)); // 363 lei
+
+const tractor = calculeazaImpozitAuto({ tipVehicul: "tractor", cilindreeCmc: 3000, norma: "euro6" });
+assert.ok(tractor);
+assert.equal(tractor.impozitAnual, 15 * 18); // 270 lei
+
+const lux = calculeazaImpozitAuto({ cilindreeCmc: 2993, norma: "euro6", valoareAchizitieLei: 500_000 });
+assert.ok(lux);
+assert.equal(lux.taxaLuxLei, 1125); // (500.000 - 375.000) × 0,9%
+
+// 8. Valori invalide
 assert.equal(calculeazaImpozitAuto({ cilindreeCmc: 0, norma: "euro6" }), null);
 assert.equal(calculeazaImpozitAuto({ cilindreeCmc: -500, norma: "euro5" }), null);
 assert.equal(TRANSE_IMPOZIT_AUTO.length, 5);
 
-console.log("✓ Calculator impozit auto: toate testele au trecut");
+console.log("✓ Calculator impozit auto (toate categoriile + taxa lux 0,9%): toate testele au trecut");

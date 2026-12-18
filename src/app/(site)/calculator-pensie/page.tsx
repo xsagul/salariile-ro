@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
+import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorPensie from "@/app/components/CalculatorPensie";
 import { ReclamaIntreSectiuni, ReclamaMultiplex, ReclamaSubCalculator } from "@/app/components/Reclama";
 import TabelArticol from "@/app/components/TabelArticol";
 import {
+  CASTIG_MEDIU_BASS_2026,
+  PENSIE_MINIMA_2026,
   PLAFON_TAXARE_PENSIE,
+  REDUCERI_PENSIE_ANTICIPATA,
   STAGIU_COMPLET_BARBATI,
   STAGIU_MINIM_PENSIE,
   VARSTA_STANDARD_BARBATI_ANI,
   VPR_2026,
+  calculeazaPensieDinSalariu,
   calculeazaPensieNeta,
 } from "@/lib/pensie";
+import { SALARIU_MINIM } from "@/lib/fiscal";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
 const CALE = "/calculator-pensie";
-const TITLU = "Calculator Pensie 2026: net din brut, puncte și vârstă";
+const TITLU = "Calculator Pensie 2026: estimare din salariu, puncte, vârstă";
 const DESC =
-  "Calculează pensia netă în 2026 (CASS și impozit peste 3.000 lei), pensia din puncte de stabilitate (VPR 81 lei) și vârsta oficială de pensionare.";
+  "Estimează pensia de stat 2026 din salariul brut și vechime (VPR 81 lei, Pilon II, puncte stabilitate), calculează pensia netă și vârsta de pensionare.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -30,28 +35,44 @@ export const metadata: Metadata = {
 
 const lei = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 
-const TRANSE_PENSIE = [3_000, 3_500, 4_000, 5_000, 6_000, 8_000].map((brut) => calculeazaPensieNeta(brut)!);
+const SALARIU_15X = Math.round(CASTIG_MEDIU_BASS_2026 * 1.5);
+const MATRICE_VECHIME = [15, 20, 25, 30, 35, 40].map((ani) => ({
+  ani,
+  minim: calculeazaPensieDinSalariu({ salariuBrut: SALARIU_MINIM, aniContributivi: ani, participaPilon2: false })!,
+  mediu: calculeazaPensieDinSalariu({ salariuBrut: CASTIG_MEDIU_BASS_2026, aniContributivi: ani, participaPilon2: false })!,
+  pesteMediu: calculeazaPensieDinSalariu({ salariuBrut: SALARIU_15X, aniContributivi: ani, participaPilon2: false })!,
+}));
+
+const TRANSE_NET = [3_000, 3_500, 4_000, 5_000, 6_000, 8_000].map((brut) => calculeazaPensieNeta(brut)!);
 
 const FAQ = [
   {
-    q: "De la ce sumă se plătesc CASS și impozit la pensie în 2026?",
-    a: `De la ${lei(PLAFON_TAXARE_PENSIE)} de lei brut. Până la acest plafon nu se reține nici CASS, nici impozit. Pentru partea care depășește ${lei(PLAFON_TAXARE_PENSIE)} de lei se reține mai întâi CASS 10%, apoi impozitul de 10% se calculează pe diferența rămasă după scăderea CASS.`,
+    q: "Cum se calculează pensia în 2026 după Legea nr. 360/2023?",
+    a: `Pensia brută se obține înmulțind numărul total de puncte (puncte contributive + puncte de stabilitate + puncte pentru perioade asimilate) cu Valoarea Punctului de Referință (VPR = ${VPR_2026} lei în 2026). Punctajul anual se calculează împărțind salariul brut lunar la câștigul salarial mediu brut (${lei(CASTIG_MEDIU_BASS_2026)} lei în 2026).`,
   },
   {
-    q: "Cât este Valoarea Punctului de Referință (VPR) în 2026?",
-    a: `VPR este ${VPR_2026} de lei. Pensia brută se obține înmulțind numărul total de puncte (punctele contributive + punctele de stabilitate + punctele pentru perioade necontributive) cu VPR. În opțiunile avansate ale calculatorului poți simula orice alt VPR.`,
+    q: "Cât este pensia minimă garantată în 2026?",
+    a: `Indemnizația socială pentru pensionari („pensia minimă”) este de ${lei(PENSIE_MINIMA_2026)} de lei. Dacă ai cel puțin 15 ani de stagiu minim și din formula pe puncte iese o sumă mai mică, statul completează diferența până la ${lei(PENSIE_MINIMA_2026)} lei.`,
   },
   {
-    q: "Cum aflu câte puncte am acumulat până acum?",
-    a: "Punctele contributive realizate apar pe decizia de pensionare (dacă ești deja pensionar) sau în extrasul de stagiu de cotizare, pe care îl poți descărca gratuit din contul tău online de pe site-ul Casei Naționale de Pensii Publice (cnpp.ro).",
+    q: "Cum influențează Pilonul II pensia de la stat?",
+    a: "Din contribuția de 25% la pensii (CAS), 4,75% merg în contul tău privat de Pilon II, iar 20,25% la pensia publică (Pilonul I). Prin urmare, punctajul anual pentru pensia de stat se reduce proporțional (la 81%), dar primești separat suma acumulată în Pilonul II la pensionare.",
   },
   {
     q: "Cum se acordă punctele de stabilitate?",
-    a: "Pentru stagiul contributiv lucrat peste 25 de ani primești suplimentar: 0,50 puncte/an între 25 și 30 de ani, 0,75 puncte/an între 30 și 35 de ani și 1,00 punct/an pentru fiecare an peste 35 de ani. Se iau în calcul doar anii contributivi (muncă cu CAS plătit), nu facultatea sau armata.",
+    a: "Pentru stagiul contributiv lucrat peste 25 de ani primești suplimentar: 0,50 puncte/an între 25 și 30 de ani, 0,75 puncte/an între 30 și 35 de ani și 1,00 punct/an pentru fiecare an peste 35 de ani. Se iau în calcul doar anii contributivi cu CAS plătit, nu facultatea sau armata.",
   },
   {
-    q: "Mamele primesc reducerea vârstei de pensionare pentru copii în orice condiții?",
-    a: "Reducerea de 6 luni pentru fiecare copil (până la cel mult 3 ani și 6 luni pentru 7 sau mai mulți copii) se acordă femeilor care au realizat stagiul complet de cotizare contributiv și au născut și crescut copii până la vârsta de 16 ani.",
+    q: "Ce puncte aduc facultatea, armata sau concediul de creștere a copilului?",
+    a: "Perioadele asimilate (studii superioare la zi absolvite, stagiul militar, concediul pentru creșterea copilului) primesc 0,25 puncte pentru fiecare an (art. 85 alin. 4), fără a genera însă puncte de stabilitate.",
+  },
+  {
+    q: "De la ce sumă se rețin CASS și impozit din pensie în 2026?",
+    a: `De la ${lei(PLAFON_TAXARE_PENSIE)} de lei brut. Până la acest plafon nu se reține nimic. Peste ${lei(PLAFON_TAXARE_PENSIE)} lei se reține mai întâi CASS 10% din diferență, apoi impozit 10% pe suma rămasă după scăderea CASS.`,
+  },
+  {
+    q: "Când te poți pensiona anticipat și ce penalizare se aplică?",
+    a: "Te poți pensiona anticipat cu cel mult 5 ani înainte de vârsta standard dacă ai realizat cel puțin stagiul complet contributiv (35 de ani). Penalizarea este între 0,40% și 0,20% pentru fiecare lună de anticipare (în funcție de anii lucrați peste stagiul complet) și dispare automat la atingerea vârstei standard. Dacă ai cel puțin 5 ani peste stagiul complet, te poți retrage cu până la 5 ani mai devreme fără penalizare.",
   },
 ];
 
@@ -102,8 +123,8 @@ export default function Page() {
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator pensie" }]} />
         <H1>Calculator pensie 2026</H1>
         <Lead>
-          Află pensia netă după CASS și impozit, calculează pensia din puncte și puncte de stabilitate sau verifică
-          vârsta standard de pensionare după data nașterii.
+          Estimează pensia de stat din salariul brut și vechime (cu opțiune Pilon II și puncte de stabilitate), calculează
+          pensia netă după CASS și impozit sau verifică vârsta oficială de pensionare.
         </Lead>
       </Hero>
 
@@ -118,72 +139,136 @@ export default function Page() {
           >
             <Repere
               randuri={[
-                ["Plafon scutit CASS și impozit", `${lei(PLAFON_TAXARE_PENSIE)} lei`],
                 ["Valoare Punct Referință (VPR)", `${VPR_2026} lei`],
-                ["Stagiu minim de cotizare", `${STAGIU_MINIM_PENSIE} ani`],
-                ["Stagiu complet bărbați", `${STAGIU_COMPLET_BARBATI} ani`],
+                ["Câștig mediu brut BASS 2026", `${lei(CASTIG_MEDIU_BASS_2026)} lei`],
+                ["Pensie minimă garantată", `${lei(PENSIE_MINIMA_2026)} lei`],
+                ["Plafon scutit CASS / impozit", `${lei(PLAFON_TAXARE_PENSIE)} lei`],
+                ["Stagiu minim / complet", `${STAGIU_MINIM_PENSIE} / ${STAGIU_COMPLET_BARBATI} ani`],
                 ["Vârstă standard bărbați", `${VARSTA_STANDARD_BARBATI_ANI} ani`],
               ]}
             />
           </CardCompanion>
         }
       >
-        <Prose>
-          <h2>Cum se calculează pensia netă în 2026</h2>
-          <p>
-            Conform modificărilor fiscale din Legea nr. 141/2025, pensiile de până la{" "}
-            <strong>{lei(PLAFON_TAXARE_PENSIE)} de lei brut</strong> sunt integral scutite de contribuții și impozit.
-            Peste acest prag se aplică două rețineri succesive, exclusiv asupra sumei care depășește plafonul:
-          </p>
-          <Formula
-            eticheta="Reținerile din pensia brută peste 3.000 lei"
-            randuri={[
-              "CASS 10%    = (pensie brută − 3.000) × 10%",
-              "Impozit 10% = (pensie brută − 3.000 − CASS) × 10%",
-              "Pensie netă = pensie brută − CASS − impozit",
-            ]}
-          />
-          <TabelArticol numeric>
-            <thead>
-              <tr>
-                <th scope="col">Pensie brută</th>
-                <th scope="col">CASS 10%</th>
-                <th scope="col">Impozit 10%</th>
-                <th scope="col">Pensie netă</th>
+        <h2>Ce pensie estimezi la 15–40 de ani vechime</h2>
+        <p>
+          Tabelul orientativ de mai jos arată pensia brută de stat (Pilonul I, fără Pilon II) estimată la{" "}
+          <strong>VPR = {VPR_2026} lei</strong> și câștigul salarial mediu brut din 2026 (
+          <strong>{lei(CASTIG_MEDIU_BASS_2026)} lei</strong>), cu punctele de stabilitate incluse peste 25 de ani și
+          pragul pensiei minime de <strong>{lei(PENSIE_MINIMA_2026)} lei</strong>:
+        </p>
+        <TabelArticol numeric>
+          <thead>
+            <tr>
+              <th scope="col">Vechime</th>
+              <th scope="col">Salariu minim ({lei(SALARIU_MINIM)})</th>
+              <th scope="col">Salariu mediu ({lei(CASTIG_MEDIU_BASS_2026)})</th>
+              <th scope="col">1,5× mediu ({lei(SALARIU_15X)})</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MATRICE_VECHIME.map((r) => (
+              <tr key={r.ani}>
+                <th scope="row">{r.ani} ani</th>
+                <td>
+                  {lei(r.minim.net.pensieBruta)} lei
+                  {r.minim.aplicaPensieMinima ? "*" : ""}
+                </td>
+                <td><strong>{lei(r.mediu.net.pensieBruta)} lei</strong></td>
+                <td>{lei(r.pesteMediu.net.pensieBruta)} lei</td>
               </tr>
-            </thead>
-            <tbody>
-              {TRANSE_PENSIE.map((r) => (
-                <tr key={r.pensieBruta}>
-                  <th scope="row">{lei(r.pensieBruta)} lei</th>
-                  <td>{r.cass ? `${lei(r.cass)} lei` : "0 lei"}</td>
-                  <td>{r.impozit ? `${lei(r.impozit)} lei` : "0 lei"}</td>
-                  <td><strong>{lei(r.pensieNeta)} lei</strong></td>
-                </tr>
-              ))}
-            </tbody>
-          </TabelArticol>
+            ))}
+          </tbody>
+        </TabelArticol>
+        <p className="source-note">
+          * Completată la indemnizația socială minimă de {lei(PENSIE_MINIMA_2026)} lei. Pentru participanții la Pilonul II
+          (4,75% din CAS), punctele contributive din Pilonul I sunt cu 19% mai mici, diferența acumulându-se în contul
+          privat de pensie.
+        </p>
 
-          <h2>Formula din puncte și vârsta de pensionare</h2>
-          <p>
-            În sistemul public reglementat de Legea nr. 360/2023, pensia brută este{" "}
-            <strong>Total puncte × VPR ({VPR_2026} lei)</strong>. Pe lângă punctele acumulate din salarii, anii lucrați
-            contributiv peste 25 de ani aduc puncte de stabilitate (0,50 pt/an între 25–30 ani, 0,75 pt/an între 30–35
-            ani și 1,00 pt/an peste 35 de ani).
-          </p>
-          <p>
-            Dacă vrei să verifici exact câți ani, luni și zile de vechime ai adunat până acum (fără perioade suprapuse),
-            folosește <Link href="/calculator-vechime-munca">calculatorul de vechime în muncă</Link>.
-          </p>
-          <p className="source-note">
-            Surse:{" "}
-            <a href="https://legislatie.just.ro/Public/DetaliiDocument/276927" target="_blank" rel="noopener">
-              Legea nr. 360/2023 privind sistemul public de pensii (art. 47, 51, 83–85 și Anexa nr. 5)
-            </a>
-            , Legea nr. 141/2025 și{" "}
-            <a href="https://www.cnpp.ro" target="_blank" rel="noopener">Casa Națională de Pensii Publice (CNPP)</a>.
-          </p>
-        </Prose>
+        <h2>Formula pe puncte, stabilitate și perioade asimilate</h2>
+        <p>
+          În sistemul public (Legea nr. 360/2023), pensia brută este produsul dintre numărul total de puncte și{" "}
+          <strong>VPR ({VPR_2026} lei)</strong>. Peste 25 de ani de stagiu contributiv se adaugă{" "}
+          <strong>puncte de stabilitate</strong> (0,50 pt/an între 25–30 ani, 0,75 pt/an între 30–35 ani și 1,00 pt/an
+          peste 35 de ani), iar perioadele asimilate (facultate la zi, armată, creștere copil) aduc câte{" "}
+          <strong>0,25 puncte/an</strong>.
+        </p>
+        <p>
+          Dacă vrei să îți aduni exact perioadele lucrate fără zile suprapuse, folosește{" "}
+          <Link href="/calculator-vechime-munca">calculatorul de vechime în muncă</Link>.
+        </p>
+
+        <h2>Ce se reține din pensie în 2026 (CASS și impozit)</h2>
+        <p>
+          Pensiile până la <strong>{lei(PLAFON_TAXARE_PENSIE)} de lei brut</strong> sunt integral scutite. Peste acest
+          prag se aplică două rețineri succesive, doar pe suma care depășește plafonul:
+        </p>
+        <Formula
+          eticheta="Reținerile din pensia brută peste 3.000 lei"
+          randuri={[
+            "CASS 10%    = (pensie brută − 3.000) × 10%",
+            "Impozit 10% = (pensie brută − 3.000 − CASS) × 10%",
+            "Pensie netă = pensie brută − CASS − impozit",
+          ]}
+        />
+        <TabelArticol numeric>
+          <thead>
+            <tr>
+              <th scope="col">Pensie brută</th>
+              <th scope="col">CASS 10%</th>
+              <th scope="col">Impozit 10%</th>
+              <th scope="col">Pensie netă</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANSE_NET.map((r) => (
+              <tr key={r.pensieBruta}>
+                <th scope="row">{lei(r.pensieBruta)} lei</th>
+                <td>{r.cass ? `${lei(r.cass)} lei` : "0 lei"}</td>
+                <td>{r.impozit ? `${lei(r.impozit)} lei` : "0 lei"}</td>
+                <td><strong>{lei(r.pensieNeta)} lei</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </TabelArticol>
+
+        <h2>Pensia anticipată și condițiile de muncă (art. 58)</h2>
+        <p>
+          Cu stagiul complet contributiv (35 de ani) te poți pensiona anticipat cu până la 5 ani mai devreme. Diminuarea
+          pentru fiecare lună de anticipare (Tabelul nr. 4 din Legea 360/2023) depinde de anii lucrați peste stagiul
+          complet și dispare la împlinirea vârstei standard:
+        </p>
+        <TabelArticol numeric>
+          <thead>
+            <tr>
+              <th scope="col">Stagiu peste stagiul complet (35 ani)</th>
+              <th scope="col">Diminuare / lună de anticipare</th>
+            </tr>
+          </thead>
+          <tbody>
+            {REDUCERI_PENSIE_ANTICIPATA.map((row) => (
+              <tr key={row.stagiuPesteComplet}>
+                <th scope="row">{row.stagiuPesteComplet}</th>
+                <td>{row.procentPeLuna.toLocaleString("ro-RO", { minimumFractionDigits: 2 })}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </TabelArticol>
+        <p>
+          Perioadele lucrate în <strong>condiții deosebite sau speciale de muncă</strong> reduc separat vârsta standard
+          de pensionare și adaugă puncte suplimentare (0,25 pt/an pentru condiții deosebite, 0,50 pt/an pentru condiții
+          speciale).
+        </p>
+
+        <p className="source-note">
+          Surse:{" "}
+          <a href="https://legislatie.just.ro/Public/DetaliiDocument/276927" target="_blank" rel="noopener">
+            Legea nr. 360/2023 privind sistemul public de pensii (art. 47, 51, 58, 83–85 și Anexa nr. 5)
+          </a>
+          , Legea nr. 141/2025, Legea BASS nr. 44/2026 și{" "}
+          <a href="https://www.cnpp.ro" target="_blank" rel="noopener">Casa Națională de Pensii Publice (CNPP)</a>.
+        </p>
       </Section>
 
       <ReclamaIntreSectiuni />
@@ -195,7 +280,6 @@ export default function Page() {
           { href: "/salariu-mediu", label: "Salariul mediu pe economie", descriere: "Indicatorul BASS la care se raportează punctul lunar." },
           { href: "/calculator-inflatie", label: "Calculator inflație", descriere: "Cum a evoluat puterea de cumpărare în timp." },
           { href: "/", label: "Calculator salariu net", descriere: "Vezi cât plătești lunar la CAS (25%)." },
-          { href: "/calculator-impozit-auto", label: "Calculator impozit auto", descriere: "Impozitul anual al mașinii după cmc și normă Euro." },
         ]}
       />
       <ReclamaMultiplex />

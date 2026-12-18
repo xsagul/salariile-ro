@@ -6,9 +6,13 @@ import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
 import {
   NORME_POLUARE,
+  PRAG_PLATA_INTEGRALA_LEI,
+  PRAG_TAXA_LUX_AUTO,
+  TIPURI_VEHICUL,
   calculeazaImpozitAuto,
   type NormaPoluare,
   type RezultatImpozitAuto,
+  type TipVehicul,
 } from "@/lib/impozit-auto";
 import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
@@ -63,17 +67,22 @@ function RandRezultat({
 }
 
 export default function CalculatorImpozitAuto() {
+  const [tipVehicul, setTipVehicul] = useState<TipVehicul>("autoturism");
   const [cilindree, setCilindree] = useState("");
   const [norma, setNorma] = useState<NormaPoluare>("euro6");
   const [cotaLocala, setCotaLocala] = useState("0");
   const [bonificatie, setBonificatie] = useState("10");
   const [reducereHibrid, setReducereHibrid] = useState("30");
+  const [valoareAchizitie, setValoareAchizitie] = useState("");
   const [avansat, setAvansat] = useState(false);
   const [eroareCmc, setEroareCmc] = useState(false);
   const [rezAfisat, setRezAfisat] = useState<{ date: RezultatImpozitAuto; key: string } | null>(null);
 
-  const esteElectric = norma === "electric";
-  const cheieCurenta = JSON.stringify({ cilindree, norma, cotaLocala, bonificatie, reducereHibrid });
+  const suportaNormaEuro = tipVehicul !== "tractor";
+  const esteElectric = suportaNormaEuro && norma === "electric";
+  const cheieCurenta = JSON.stringify({
+    tipVehicul, cilindree, norma, cotaLocala, bonificatie, reducereHibrid, valoareAchizitie,
+  });
   const stale = rezAfisat !== null && rezAfisat.key !== cheieCurenta;
   const r = rezAfisat?.date;
 
@@ -85,15 +94,17 @@ export default function CalculatorImpozitAuto() {
     }
     setEroareCmc(false);
     const rez = calculeazaImpozitAuto({
+      tipVehicul,
       cilindreeCmc: cmc,
       norma,
       cotaAditionalaProcent: Number(cotaLocala) || 0,
       bonificatieProcent: Number(bonificatie) || 0,
       reducereHibridProcent: Number(reducereHibrid) || 0,
+      valoareAchizitieLei: Number(valoareAchizitie) || 0,
     });
     if (!rez) return;
     setRezAfisat({ date: rez, key: cheieCurenta });
-    masoaraCalcul("impozit_auto", { varianta: norma, avansat });
+    masoaraCalcul("impozit_auto", { varianta: `${tipVehicul}_${norma}`, avansat });
     deruleazaLaRezultat("rezultat-auto", "calc-auto");
   };
 
@@ -107,27 +118,49 @@ export default function CalculatorImpozitAuto() {
             calculeaza();
           }}
         >
-          <h2 id="calculator-auto-titlu" className={colHeader}>Datele mașinii</h2>
+          <h2 id="calculator-auto-titlu" className={colHeader}>Datele vehiculului</h2>
 
           <div className="mb-5 min-w-0">
-            <label htmlFor="auto-norma" className={fieldLabel}>Norma de poluare / tip motor</label>
+            <label htmlFor="auto-tip" className={fieldLabel}>Tip vehicul</label>
             <div className="relative min-w-0">
               <select
-                id="auto-norma"
-                value={norma}
+                id="auto-tip"
+                value={tipVehicul}
                 onChange={(e) => {
-                  setNorma(e.target.value as NormaPoluare);
+                  setTipVehicul(e.target.value as TipVehicul);
                   if (eroareCmc) setEroareCmc(false);
                 }}
-                className={`${controlBox} min-h-11 cursor-pointer appearance-none pr-9`}
+                className={`${controlBox} min-h-11 cursor-pointer appearance-none bg-none pr-9`}
               >
-                {NORME_POLUARE.map((item) => (
+                {TIPURI_VEHICUL.map((item) => (
                   <option key={item.id} value={item.id}>{item.label}</option>
                 ))}
               </select>
               <Chevron />
             </div>
           </div>
+
+          {suportaNormaEuro && (
+            <div className="mb-5 min-w-0">
+              <label htmlFor="auto-norma" className={fieldLabel}>Norma de poluare / tip motor</label>
+              <div className="relative min-w-0">
+                <select
+                  id="auto-norma"
+                  value={norma}
+                  onChange={(e) => {
+                    setNorma(e.target.value as NormaPoluare);
+                    if (eroareCmc) setEroareCmc(false);
+                  }}
+                  className={`${controlBox} min-h-11 cursor-pointer appearance-none bg-none pr-9`}
+                >
+                  {NORME_POLUARE.map((item) => (
+                    <option key={item.id} value={item.id}>{item.label}</option>
+                  ))}
+                </select>
+                <Chevron />
+              </div>
+            </div>
+          )}
 
           {!esteElectric && (
             <div className="mb-5 min-w-0">
@@ -188,19 +221,20 @@ export default function CalculatorImpozitAuto() {
                 setCotaLocala("0");
                 setBonificatie("10");
                 setReducereHibrid("30");
+                setValoareAchizitie("");
               }
               setAvansat(!avansat);
             }}
             className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
           >
-            {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Opțiuni avansate (primărie & bonificație)"}
+            {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Opțiuni avansate (primărie, bonificație, taxa lux)"}
           </button>
 
           {avansat && (
             <div id="optiuni-avansate-auto" className="mb-5 space-y-4">
-              <div>
-                <label htmlFor="auto-cota" className={fieldLabel}>Cotă adițională consiliu local (0–100%)</label>
-                <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
+              <div className="grid grid-cols-2 items-end gap-3">
+                <div>
+                  <label htmlFor="auto-cota" className={fieldLabel}>Cotă adițională primărie (%)</label>
                   <input
                     id="auto-cota"
                     type="text"
@@ -209,17 +243,11 @@ export default function CalculatorImpozitAuto() {
                     value={cotaLocala}
                     placeholder="0"
                     onChange={(e) => setCotaLocala(e.target.value.replace(/\D/g, "").slice(0, 3))}
-                    className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
+                    className={`${controlBox} min-h-11 tabular-nums`}
                   />
-                  <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
-                    %
-                  </span>
                 </div>
-              </div>
-
-              <div>
-                <label htmlFor="auto-bonif" className={fieldLabel}>Bonificație plată integrală până la 31 martie (0–10%)</label>
-                <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
+                <div>
+                  <label htmlFor="auto-bonif" className={fieldLabel}>Bonificație 31 martie (%)</label>
                   <input
                     id="auto-bonif"
                     type="text"
@@ -228,15 +256,12 @@ export default function CalculatorImpozitAuto() {
                     value={bonificatie}
                     placeholder="10"
                     onChange={(e) => setBonificatie(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                    className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
+                    className={`${controlBox} min-h-11 tabular-nums`}
                   />
-                  <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
-                    %
-                  </span>
                 </div>
               </div>
 
-              {norma === "hibrid_sub50" && (
+              {suportaNormaEuro && norma === "hibrid_sub50" && (
                 <div>
                   <label htmlFor="auto-hibrid" className={fieldLabel}>Reducere locală hibrid ≤50 g CO₂/km (0–30%)</label>
                   <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
@@ -252,6 +277,29 @@ export default function CalculatorImpozitAuto() {
                     />
                     <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
                       %
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {tipVehicul === "autoturism" && (
+                <div>
+                  <label htmlFor="auto-valoare" className={fieldLabel}>
+                    Valoare de achiziție (opțional, pentru taxa lux &gt; {fmt(PRAG_TAXA_LUX_AUTO)} lei)
+                  </label>
+                  <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
+                    <input
+                      id="auto-valoare"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      value={valoareAchizitie ? fmt(Number(valoareAchizitie)) : ""}
+                      placeholder="ex: 450.000"
+                      onChange={(e) => setValoareAchizitie(e.target.value.replace(/\D/g, "").slice(0, 7))}
+                      className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
+                    />
+                    <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
+                      lei
                     </span>
                   </div>
                 </div>
@@ -308,10 +356,23 @@ export default function CalculatorImpozitAuto() {
                   {r && r.majorareLocalaLei > 0 && (
                     <RandRezultat eticheta="Cotă adițională consiliu local" valoare={r.majorareLocalaLei} semn="+ " />
                   )}
-                  <RandRezultat eticheta="Impozit plătit în 2 rate (31 mar. + 30 sept.)" valoare={r?.rataSemestriala} />
+                  <RandRezultat
+                    eticheta={
+                      r?.plataIntegralaObligatorie
+                        ? `Plată integrală obligatorie până la 31 mar. (≤ ${PRAG_PLATA_INTEGRALA_LEI} lei)`
+                        : "Impozit plătit în 2 rate (31 mar. + 30 sept.)"
+                    }
+                    valoare={r?.rataSemestriala}
+                  />
                   <RandRezultat eticheta="Plată integrală până la 31 martie (cu bonificație)" valoare={r?.impozitCuBonificatie} />
+                  {r && r.taxaLuxLei > 0 && (
+                    <RandRezultat
+                      eticheta="Impozit special ANAF (0,9% peste 375.000 lei, Formular 216)"
+                      valoare={r.taxaLuxLei}
+                    />
+                  )}
                   <tr className="bg-stone-900 font-bold text-white">
-                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Impozit anual standard</th>
+                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Impozit auto anual (primărie)</th>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
                       {r ? <span className="marcaj">{suma(r.impozitAnual)}</span> : "—"}
                     </td>
@@ -329,12 +390,21 @@ export default function CalculatorImpozitAuto() {
                   </p>
                 ) : (
                   <p className="mb-2">
-                    Tranșă: <strong>{r.transaLabel}</strong>. {fmt(r.cilindreeCmc)} cm³ ÷ 200 = {(r.cilindreeCmc / 200).toLocaleString("ro-RO", { maximumFractionDigits: 2 })},
-                    rotunjit în sus la <strong>{r.grupe200} grupe</strong> × {r.tarifPerGrupa.toLocaleString("ro-RO")} lei/grupă.
+                    Categorie: <strong>{r.transaLabel}</strong>. {fmt(r.cilindreeCmc)} cm³ ÷ 200 ={" "}
+                    {(r.cilindreeCmc / 200).toLocaleString("ro-RO", { maximumFractionDigits: 2 })}, rotunjit în sus la{" "}
+                    <strong>{r.grupe200} grupe</strong> × {r.tarifPerGrupa.toLocaleString("ro-RO")} lei/grupă.
+                  </p>
+                )}
+                {r.taxaLuxLei > 0 && (
+                  <p className="mb-2">
+                    Separat de impozitul local, pentru autoturismele cu valoare de achiziție peste {fmt(PRAG_TAXA_LUX_AUTO)} lei
+                    se datorează la ANAF (Formular 216, termen 31 decembrie) impozitul special de 0,9% aplicat exclusiv
+                    asupra diferenței peste plafon, timp de 5 ani de la achiziție.
                   </p>
                 )}
                 <p>
-                  Sumele de bază sunt pragurile minime din Codul fiscal; fiecare primărie poate aproba cote adiționale sau o bonificație de până la 10% pentru plata integrală până pe 31 martie.
+                  Sumele de bază sunt pragurile minime din Codul fiscal; fiecare consiliu local stabilește indexarea
+                  anuală cu rata inflației, eventuala cotă adițională și bonificația de până la 10% pentru plata până pe 31 martie.
                 </p>
               </details>
             )}

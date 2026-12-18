@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import {
+  CASTIG_MEDIU_BASS_2026,
+  PENSIE_MINIMA_2026,
   VPR_2026,
   calculeazaPensieDinPuncte,
+  calculeazaPensieDinSalariu,
   calculeazaPensieNeta,
   calculeazaVarstaPensionare,
   puncteStabilitate,
@@ -83,8 +86,36 @@ assert.equal(f8Copii.reducereCopiiLuni, 42);
 assert.equal(f8Copii.varstaEfectivaAni, 61);
 assert.equal(f8Copii.varstaEfectivaLuni, 6);
 
-// 7. Cazuri invalide
+// 7. Estimare pensie din salariu (fără Pilon II: 35 ani la salariul mediu 9.192 → 35 + 6.25 = 41.25 pt × 81 = 3.342 lei)
+const salMediu35 = calculeazaPensieDinSalariu({
+  salariuBrut: CASTIG_MEDIU_BASS_2026,
+  aniContributivi: 35,
+  participaPilon2: false,
+});
+assert.ok(salMediu35);
+assert.equal(salMediu35.totalPuncte, 41.25);
+assert.equal(salMediu35.net.pensieBruta, 3_342);
+assert.equal(salMediu35.aplicaPensieMinima, false);
+
+// Cu Pilon II (factor 0.81): punctaj contributiv = 35 × 0.81 = 28.35 + 6.25 = 34.60 pt × 81 = 2.803 lei
+const salMediu35P2 = calculeazaPensieDinSalariu({
+  salariuBrut: CASTIG_MEDIU_BASS_2026,
+  aniContributivi: 35,
+  participaPilon2: true,
+});
+assert.ok(salMediu35P2);
+assert.equal(salMediu35P2.totalPuncte, 34.6);
+assert.equal(salMediu35P2.net.pensieBruta, 2_803);
+
+// Pensie minimă garantată (1.281 lei): salariu minim 4.325 lei × 15 ani → sub 1.281, completată la 1.281
+const salMin15 = calculeazaPensieDinSalariu({ salariuBrut: 4_325, aniContributivi: 15, participaPilon2: false });
+assert.ok(salMin15);
+assert.equal(salMin15.aplicaPensieMinima, true);
+assert.equal(salMin15.net.pensieBruta, PENSIE_MINIMA_2026);
+
+// 8. Cazuri invalide
 assert.equal(calculeazaPensieNeta(0), null);
+assert.equal(calculeazaPensieDinSalariu({ salariuBrut: 100, aniContributivi: 35 }), null);
 assert.equal(calculeazaVarstaPensionare({ sex: "F", anNastere: 1900, lunaNastere: 1 }), null);
 
-console.log("✓ Calculator pensie (net, puncte și Anexa 5): toate testele au trecut");
+console.log("✓ Calculator pensie (salariu, net, puncte și Anexa 5): toate testele au trecut");

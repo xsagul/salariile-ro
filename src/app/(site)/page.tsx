@@ -258,51 +258,14 @@ export default function Page() {
                     <li className="text-stone-600">ANAF – Declarația 112</li>
                   </ul>
 
-                  <h3 className="mt-6 mb-2 text-base font-bold tracking-[-0.01em] text-stone-900">Pagini conexe</h3>
-                  <ul data-nosnippet className={`${LISTA_CARD}`}>
-                    {/* Legături editoriale către instrumentele și paginile
-                        principale care altfel ar fi accesibile mai ales din
-                        meniu sau footer. */}
-                    {([
-                      ["Salarii pe meserii", "/salarii"],
-                      ["Salariul minim pe economie 2026", "/salariu-minim"],
-                      ["Salariul minim în construcții", "/salariu-minim-constructii-2026"],
-                      ["Salariul mediu pe economie", "/salariu-mediu"],
-                      ["Deducerea personală 2026", "/deducere-personala-2026"],
-                      ["Calculator salariu part-time", "/calculator-salariu-part-time"],
-                      ["Calculator salariu construcții", "/calculator-salariu-constructii"],
-                      ["Calculator taxe PFA și SRL", "/calculator-pfa"],
-                      ["Calculator pensie (net, puncte și vârstă)", "/calculator-pensie"],
-                      ["Calculator impozit auto", "/calculator-impozit-auto"],
-                      ["Calculator concediu medical", "/calculator-concediu-medical"],
-                      ["Calculator creștere copil", "/calculator-indemnizatie-crestere-copil"],
-                      ["Calculator concediu de odihnă", "/calculator-concediu-odihna"],
-                      ["Calculator vechime în muncă", "/calculator-vechime-munca"],
-                      ["Calculator TVA", "/calculator-tva"],
-                      ["Calculator inflație", "/calculator-inflatie"],
-                      ["Rata inflației", "/rata-inflatiei"],
-                      ["Calculator salarii învățământ", "/calculator-salariu-invatamant"],
-                      ["Calculator salarii sănătate", "/calculator-salariu-sanatate"],
-                      ["Calculator ore suplimentare și spor de noapte", "/calculator-ore-suplimentare"],
-                      ["Generator fluturaș de salariu", "/fluturas-salariu"],
-                      ["Zile libere 2027", "/zile-libere-2027"],
-                      ["Zile lucrătoare 2027", "/zile-lucratoare-2027"],
-                      ["Zile lucrătoare 2026", "/zile-lucratoare-2026"],
-                      ["Vacanțe școlare 2026–2027", "/vacante-scolare-2026-2027"],
-                      ["Model cerere demisie (PDF/Word)", "/model-cerere-demisie"],
-                      ["Model cerere concediu (PDF/Word)", "/model-cerere-concediu"],
-                      ["Widget pentru site-ul tău", "/widget"],
-                      // Singurul link intern spre pagina engleză: în subsol primea
-                      // câte o parte din autoritatea fiecărei pagini pentru 35 de afișări.
-                      ["Romanian salary calculator (English)", "/en/salary-calculator"],
-                    ] as const).map(([label, href]) => (
-                      <li key={href}>
-                        <Link href={href} className="font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">{label}</Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-5 border-t border-stone-200 pt-4 text-sm text-stone-600">
+                    English version:{" "}
+                    <Link href="/en/salary-calculator" className="font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">
+                      Romanian salary calculator
+                    </Link>
+                  </p>
 
-                  <p className="mt-6 text-xs text-stone-600">Ultima actualizare: {PAGE_LAST_MODIFIED["/"].toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</p>
+                  <p className="mt-4 text-xs text-stone-600">Ultima actualizare: {PAGE_LAST_MODIFIED["/"].toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</p>
                 </div>
               </aside>
             </div>

@@ -3,11 +3,12 @@
 // src/app/components/GeneratorCerere.tsx
 // Componentă interactivă pentru paginile dedicate de modele HR (/model-cerere-demisie,
 // /model-cerere-concediu): selecție variantă, completare opțională (100% locală în browser,
-// fără a trimite date personale), copiere 1-click pentru Word/email și descărcare PDF A4.
+// fără a trimite date personale), descărcare reală Word (.docx), descărcare PDF A4 și copiere text.
 
 import { useState } from "react";
 import { documentNou } from "@/app/components/DescarcaZileLucratoare";
 import { trimiteEveniment } from "@/lib/analytics";
+import { genereazaDocxCerere } from "@/lib/docx";
 import { SPATIU_JOS } from "@/app/components/ui";
 import {
   CONCEDIU_VARIANTE,
@@ -27,11 +28,12 @@ function astaziRo(): string {
 
 export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }) {
   const variante = tip === "demisie" ? DEMISIE_VARIANTE : CONCEDIU_VARIANTE;
+  const anCurent = String(new Date().getFullYear());
   const [selectatId, setSelectatId] = useState(variante[0].id);
-  const [campuri, setCampuri] = useState<CampuriCerere>({ dataDepunere: astaziRo() });
+  const [campuri, setCampuri] = useState<CampuriCerere>({ dataDepunere: astaziRo(), anConcediu: anCurent });
   const [copiat, setCopiat] = useState(false);
-  const [seDescarca, setSeDescarca] = useState(false);
-  const [eroarePdf, setEroarePdf] = useState(false);
+  const [seDescarcaPdf, setSeDescarcaPdf] = useState(false);
+  const [eroareDescarcare, setEroareDescarcare] = useState(false);
 
   const varianta = variante.find((x) => x.id === selectatId) ?? variante[0];
   const textAfisat = `${varianta.titluDocument}\n\n${varianta.genereaza(campuri, false)}`;
@@ -50,9 +52,34 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
     }
   };
 
+  const descarcaWord = () => {
+    setEroareDescarcare(false);
+    try {
+      const bytes = genereazaDocxCerere({
+        titluDocument: varianta.titluDocument,
+        text: varianta.genereaza(campuri, true),
+        confirmarePrimire: varianta.confirmarePrimire,
+      });
+      const blob = new Blob([bytes as BlobPart], {
+        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = varianta.fisierDocx;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trimiteEveniment("descarca_word_cerere", { tip, varianta: varianta.id });
+    } catch {
+      setEroareDescarcare(true);
+    }
+  };
+
   const descarcaPdf = async () => {
-    setSeDescarca(true);
-    setEroarePdf(false);
+    setSeDescarcaPdf(true);
+    setEroareDescarcare(false);
     try {
       const doc = await documentNou("portrait");
       deseneazaPdfCerere(doc, {
@@ -61,104 +88,100 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
         confirmarePrimire: varianta.confirmarePrimire,
       });
       doc.save(varianta.fisierPdf);
-      // Trimitem exclusiv tipul fișierului descărcat, niciodată datele introduse de utilizator.
-      trimiteEveniment("file_download", {
-        file_extension: "pdf",
-        file_name: varianta.fisierPdf,
-        link_text: varianta.id,
-      });
+      trimiteEveniment("descarca_pdf_cerere", { tip, varianta: varianta.id });
     } catch {
-      setEroarePdf(true);
+      setEroareDescarcare(true);
     } finally {
-      setSeDescarca(false);
+      setSeDescarcaPdf(false);
     }
   };
 
+  const goleste = () => setCampuri({ dataDepunere: astaziRo(), anConcediu: anCurent });
+  const grilaTaburi = variante.length === 4 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3";
+
   return (
-    <section className="border-b border-stone-200 bg-canvas" aria-labelledby="generator-cerere-titlu">
+    <section className="border-b border-stone-200 bg-canvas" aria-label="Generator model cerere">
       <div className={`mx-auto max-w-6xl px-4 pt-5 sm:px-6 sm:pt-6 ${SPATIU_JOS}`}>
-        {/* Selector de variantă */}
-        <div
-          role="group"
-          aria-label="Alege tipul cererii"
-          className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-3"
-        >
-          {variante.map((opt) => {
-            const activ = opt.id === varianta.id;
+        {/* Selector variantă */}
+        <div role="tablist" aria-label="Tipuri de cerere" className={`mb-5 grid gap-2 ${grilaTaburi}`}>
+          {variante.map((x) => {
+            const activ = x.id === varianta.id;
             return (
               <button
-                key={opt.id}
+                key={x.id}
                 type="button"
-                aria-pressed={activ}
-                onClick={() => setSelectatId(opt.id)}
-                className={`min-h-12 rounded-md border px-4 py-2.5 text-left transition-colors ${
+                role="tab"
+                aria-selected={activ}
+                onClick={() => setSelectatId(x.id)}
+                className={`flex min-h-11 flex-col items-start justify-center rounded-md border px-4 py-2.5 text-left transition-colors ${
                   activ
-                    ? "border-stone-900 bg-stone-900 text-white shadow-soft"
-                    : "border-stone-300 bg-surface text-stone-800 hover:border-stone-400"
+                    ? "border-stone-900 bg-stone-900 text-white"
+                    : "border-stone-200 bg-surface text-stone-800 hover:border-stone-300"
                 }`}
               >
-                <span className="block text-sm font-semibold">{opt.eticheta}</span>
-                <span className={`block text-xs ${activ ? "text-stone-300" : "text-stone-600"}`}>
-                  {opt.subtitlu}
-                </span>
+                <span className="text-sm font-semibold">{x.eticheta}</span>
+                <span className={`text-xs ${activ ? "text-stone-300" : "text-stone-600"}`}>{x.subtitlu}</span>
               </button>
             );
           })}
         </div>
 
+        {/* Grilă 3+2: documentul gata de descărcat/copiat (stânga) + completare opțională (dreapta) */}
         <div className="grid items-start gap-6 md:grid-cols-5">
-          {/* Previzualizare model + acțiuni directe (prim-plan pe mobil și PC) */}
           <div className="min-w-0 rounded-md border border-stone-200 bg-surface p-4 shadow-soft sm:p-6 md:col-span-3">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3">
               <div>
-                <h2 id="generator-cerere-titlu" className="text-lg font-medium text-stone-900">
-                  {varianta.eticheta}
-                </h2>
+                <h2 className="text-base font-bold text-stone-900">{varianta.eticheta}</h2>
                 <p className="text-xs text-stone-600">{varianta.temeiLegal}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={copiaza}
-                  className="inline-flex min-h-11 items-center rounded border border-stone-300 bg-canvas px-4 text-sm font-medium text-stone-900 transition-colors hover:bg-stone-100"
+                  onClick={descarcaWord}
+                  className="inline-flex min-h-11 items-center rounded bg-stone-900 px-3.5 text-xs font-medium text-white transition-colors hover:bg-stone-800"
                 >
-                  {copiat ? "Text copiat ✓" : "Copiază pentru Word"}
+                  Descarcă Word (.docx)
                 </button>
                 <button
                   type="button"
-                  disabled={seDescarca}
                   onClick={descarcaPdf}
-                  className="inline-flex min-h-11 items-center rounded border border-stone-900 bg-stone-900 px-4 text-sm font-medium text-white shadow-soft transition-colors hover:bg-stone-800 disabled:opacity-60"
+                  disabled={seDescarcaPdf}
+                  className="inline-flex min-h-11 items-center rounded border border-stone-300 bg-surface px-3.5 text-xs font-medium text-stone-900 transition-colors hover:bg-canvas disabled:opacity-60"
                 >
-                  {seDescarca ? "Se pregătește…" : "Descarcă PDF"}
+                  {seDescarcaPdf ? "Se generează…" : "Descarcă PDF"}
+                </button>
+                <button
+                  type="button"
+                  onClick={copiaza}
+                  className="inline-flex min-h-11 items-center rounded border border-stone-200 bg-canvas px-3 text-xs font-medium text-stone-700 transition-colors hover:border-stone-300 hover:text-stone-900"
+                >
+                  {copiat ? "Copiat" : "Copiază text"}
                 </button>
               </div>
             </div>
 
-            {eroarePdf && (
-              <p role="alert" className="mb-3 text-xs font-medium text-stone-900">
-                Nu s-a putut genera PDF-ul. Încearcă din nou sau copiază textul de mai jos.
+            {eroareDescarcare && (
+              <p role="alert" className="mb-3 rounded border border-stone-300 bg-canvas px-3 py-2 text-xs text-stone-900">
+                Fișierul nu s-a putut genera automat în acest browser. Folosește butonul „Copiază text” pentru a-l lipi direct în Word.
               </p>
             )}
 
-            <pre className="overflow-x-auto whitespace-pre-wrap rounded border border-stone-200 bg-canvas p-4 font-sans text-sm text-stone-800">
+            <pre className="whitespace-pre-wrap rounded border border-stone-200 bg-canvas p-4 font-sans text-sm text-stone-800 sm:p-5">
               {textAfisat}
             </pre>
 
             <p className="mt-3 text-xs text-stone-600">
-              Poți descărca PDF-ul gol (cu linii pentru completare de mână) sau îl poți completa din câmpurile alăturate.
-              Datele rămân doar în browserul tău și nu sunt trimise pe niciun server.
+              Poți descărca modelul gol (cu linii de completat de mână) sau îl poți completa mai jos înainte de descărcare. Datele rămân exclusiv în browserul tău și nu sunt trimise pe niciun server.
             </p>
           </div>
 
-          {/* Completare rapidă opțională */}
           <div className="min-w-0 rounded-md border border-stone-200 bg-surface p-4 shadow-soft sm:p-6 md:col-span-2">
-            <div className="mb-4 flex items-center justify-between border-b border-stone-200 pb-2">
-              <h3 className="text-base font-medium text-stone-900">Completează rapid (opțional)</h3>
+            <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-stone-200 pb-2">
+              <h2 className="text-base font-bold text-stone-900">Completează rapid (opțional)</h2>
               <button
                 type="button"
-                onClick={() => setCampuri({ dataDepunere: astaziRo() })}
-                className="text-xs text-stone-600 underline underline-offset-2 hover:text-stone-900"
+                onClick={goleste}
+                className="text-xs font-medium text-stone-600 underline underline-offset-2 hover:text-stone-900"
               >
                 Golește
               </button>
@@ -204,7 +227,8 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {/* `items-end`: toate căsuțele de pe același rând rămân aliniate exact pe aceeași linie */}
+              <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="cerere-data-start" className={fieldLabel}>{varianta.etichetaDataStart}</label>
                   <input
@@ -248,7 +272,7 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
               </div>
 
               {varianta.etichetaZile && (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="cerere-zile" className={fieldLabel}>{varianta.etichetaZile}</label>
                     <input
@@ -262,7 +286,21 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                       className={`${inputBox} tabular-nums`}
                     />
                   </div>
-                  {varianta.etichetaDataSfarsit && (
+                  {varianta.cuAnConcediu ? (
+                    <div>
+                      <label htmlFor="cerere-an-concediu" className={fieldLabel}>Aferent anului</label>
+                      <input
+                        id="cerere-an-concediu"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        placeholder={anCurent}
+                        value={campuri.anConcediu ?? ""}
+                        onChange={(e) => seteaza("anConcediu", e.target.value.replace(/\D/g, "").slice(0, 4))}
+                        className={`${inputBox} tabular-nums`}
+                      />
+                    </div>
+                  ) : varianta.etichetaDataSfarsit ? (
                     <div>
                       <label htmlFor="cerere-data-depunere" className={fieldLabel}>Data depunerii</label>
                       <input
@@ -275,7 +313,22 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                         className={`${inputBox} tabular-nums`}
                       />
                     </div>
-                  )}
+                  ) : null}
+                </div>
+              )}
+
+              {varianta.cuAnConcediu && varianta.etichetaDataSfarsit && (
+                <div>
+                  <label htmlFor="cerere-data-depunere" className={fieldLabel}>Data depunerii</label>
+                  <input
+                    id="cerere-data-depunere"
+                    type="text"
+                    autoComplete="off"
+                    placeholder="zz.ll.aaaa"
+                    value={campuri.dataDepunere ?? ""}
+                    onChange={(e) => seteaza("dataDepunere", e.target.value)}
+                    className={`${inputBox} tabular-nums`}
+                  />
                 </div>
               )}
 

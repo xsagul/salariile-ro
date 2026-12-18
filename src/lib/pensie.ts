@@ -6,10 +6,32 @@
 /** Valoarea Punctului de Referință (VPR) în vigoare în 2026 (Legea 360/2023). */
 export const VPR_2026 = 81;
 
+/** Câștigul salarial mediu brut folosit la fundamentarea BASS 2026 (Legea nr. 44/2026). */
+export const CASTIG_MEDIU_BASS_2026 = 9_192;
+
+/** Indemnizația socială pentru pensionari („pensia minimă garantată”) în 2026. */
+export const PENSIE_MINIMA_2026 = 1_281;
+
+/** Cota totală CAS (25%) și cota direcționată spre Pilonul II în 2026 (4,75%). */
+export const COTA_CAS_TOTALA = 25;
+export const COTA_PILON_2_2026 = 4.75;
+
+/** Punctaj acordat pentru perioade asimilate (facultate la zi, armată, creștere copil — art. 85 alin. 4). */
+export const PUNCT_AN_ASIMILAT = 0.25;
+
 /** Plafonul neimpozabil și scutit de CASS pentru pensii (Legea 141/2025). */
 export const PLAFON_TAXARE_PENSIE = 3_000;
 export const COTA_CASS_PENSIE = 0.1;
 export const COTA_IMPOZIT_PENSIE = 0.1;
+
+/** Tabelul nr. 4 din Legea nr. 360/2023 (art. 58 alin. 3) — diminuarea lunară a pensiei anticipate. */
+export const REDUCERI_PENSIE_ANTICIPATA: readonly { stagiuPesteComplet: string; procentPeLuna: number }[] = [
+  { stagiuPesteComplet: "Până la 1 an", procentPeLuna: 0.4 },
+  { stagiuPesteComplet: "Între 1 și 2 ani", procentPeLuna: 0.35 },
+  { stagiuPesteComplet: "Între 2 și 3 ani", procentPeLuna: 0.3 },
+  { stagiuPesteComplet: "Între 3 și 4 ani", procentPeLuna: 0.25 },
+  { stagiuPesteComplet: "Între 4 și 5 ani", procentPeLuna: 0.2 },
+] as const;
 
 /** Stagii legale de cotizare (Legea 360/2023, art. 47). */
 export const STAGIU_MINIM_PENSIE = 15;
@@ -110,6 +132,84 @@ export function calculeazaPensieDinPuncte(input: {
     puncteStabilitate: stabilitate,
     totalPuncte,
     vpr,
+    net,
+  };
+}
+
+export type RezultatPensieDinSalariu = {
+  salariuBrut: number;
+  aniContributivi: number;
+  aniAsimilati: number;
+  participaPilon2: boolean;
+  castigMediuBrut: number;
+  vpr: number;
+  punctAnual: number;
+  puncteContributive: number;
+  puncteAsimilate: number;
+  puncteStabilitate: number;
+  totalPuncte: number;
+  pensieBrutaCalculata: number;
+  aplicaPensieMinima: boolean;
+  subStagiuMinim: boolean;
+  net: RezultatPensieNeta;
+};
+
+/**
+ * Estimează pensia publică (brută și netă) din salariul brut lunar și anii de stagiu contributiv,
+ * raportând salariul la câștigul salarial mediu brut (BASS 2026 = 9.192 lei) și aplicând
+ * reducerea proporțională pentru Pilonul II (4,75% din 25% CAS = factor 0,81) plus punctele
+ * de stabilitate peste 25 de ani și pragul pensiei minime garantate (1.281 lei la >= 15 ani).
+ */
+export function calculeazaPensieDinSalariu(input: {
+  salariuBrut: number;
+  aniContributivi: number;
+  participaPilon2?: boolean;
+  aniAsimilati?: number;
+  castigMediuBrut?: number;
+  vpr?: number;
+}): RezultatPensieDinSalariu | null {
+  const salariuBrut = Number(input.salariuBrut);
+  const aniContributivi = Number(input.aniContributivi);
+  const aniAsimilati = Math.max(0, Math.min(10, Number(input.aniAsimilati ?? 0)));
+  const castigMediuBrut = Number(input.castigMediuBrut ?? CASTIG_MEDIU_BASS_2026);
+  const vpr = Number(input.vpr ?? VPR_2026);
+  const participaPilon2 = input.participaPilon2 ?? true;
+
+  if (!Number.isFinite(salariuBrut) || salariuBrut < 500 || salariuBrut > 500_000) return null;
+  if (!Number.isFinite(aniContributivi) || aniContributivi <= 0 || aniContributivi > 55) return null;
+  if (!Number.isFinite(castigMediuBrut) || castigMediuBrut <= 0) return null;
+  if (!Number.isFinite(vpr) || vpr <= 0) return null;
+
+  const factorPilon1 = participaPilon2 ? (COTA_CAS_TOTALA - COTA_PILON_2_2026) / COTA_CAS_TOTALA : 1;
+  const punctAnual = Number(((salariuBrut / castigMediuBrut) * factorPilon1).toFixed(5));
+  const puncteContributive = Number((punctAnual * aniContributivi).toFixed(5));
+  const puncteAsimilate = Number((aniAsimilati * PUNCT_AN_ASIMILAT).toFixed(5));
+  const stabilitate = puncteStabilitate(aniContributivi);
+  const totalPuncte = Number((puncteContributive + puncteAsimilate + stabilitate).toFixed(5));
+
+  // Legea 360/2023 art. 83 alin. (2): fracțiunile de leu se întregesc la leu în favoarea pensionarului.
+  const pensieBrutaCalculata = Math.max(1, Math.ceil(totalPuncte * vpr));
+  const subStagiuMinim = aniContributivi < STAGIU_MINIM_PENSIE;
+  const aplicaPensieMinima = !subStagiuMinim && pensieBrutaCalculata < PENSIE_MINIMA_2026;
+  const pensieBrutaEfectiva = aplicaPensieMinima ? PENSIE_MINIMA_2026 : pensieBrutaCalculata;
+  const net = calculeazaPensieNeta(pensieBrutaEfectiva);
+  if (!net) return null;
+
+  return {
+    salariuBrut,
+    aniContributivi,
+    aniAsimilati,
+    participaPilon2,
+    castigMediuBrut,
+    vpr,
+    punctAnual,
+    puncteContributive,
+    puncteAsimilate,
+    puncteStabilitate: stabilitate,
+    totalPuncte,
+    pensieBrutaCalculata,
+    aplicaPensieMinima,
+    subStagiuMinim,
     net,
   };
 }
