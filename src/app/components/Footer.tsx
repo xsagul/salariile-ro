@@ -58,78 +58,99 @@ const IMPLEMENTED_PAGES = new Set<string>([
 ]);
 
 type FooterLink = { href: string; label: string; external?: boolean };
+type FooterGroup = { title: string; links: FooterLink[] };
 
 // Subsolul apare pe fiecare pagină: fiecare link de aici primește o parte din
-// autoritatea întregului site. Pe 15 septembrie 2026 au rămas doar paginile cu
-// cerere măsurată și cele trei pagini de încredere (despre, contact,
-// confidențialitate). Scoase, dar legate din textul paginilor înrudite: /widget,
-// /compara, /date-salarii, /metodologie, /cookies, /termeni,
-// /calculator-ore-suplimentare și /en/salary-calculator (legată de pe homepage).
-// /zile-libere-2026 a revenit pe 26 septembrie 2026, la cererea proprietarului.
-const FOOTER_GROUPS: Array<{ title: string; links: FooterLink[] }> = [
-  {
-    title: "Calculatoare salariu",
-    links: [
-      { href: "/", label: "Calculator salariu net" },
-      { href: "/calculator-salariu-part-time", label: "Salariu part-time" },
-      { href: "/calculator-salariu-constructii", label: "Salariu construcții" },
-      { href: "/calculator-salariu-invatamant", label: "Salariu învățământ" },
-      { href: "/calculator-salariu-sanatate", label: "Salariu sănătate" },
-      { href: "/fluturas-salariu", label: "Generator fluturaș salariu" },
-      { href: "/calculator-pfa", label: "Calculator PFA" },
-      { href: "/calculator-tva", label: "Calculator TVA" },
-      { href: "/calculator-inflatie", label: "Calculator inflație" },
-    ],
-  },
-  {
-    title: "Concedii, pensii și modele",
-    links: [
-      { href: "/calculator-concediu-medical", label: "Concediu medical" },
-      { href: "/calculator-concediu-odihna", label: "Concediu de odihnă" },
-      { href: "/calculator-indemnizatie-crestere-copil", label: "Creștere copil" },
-      { href: "/calculator-indemnizatie-somaj", label: "Indemnizație șomaj" },
-      { href: "/calculator-vechime-munca", label: "Vechime în muncă" },
-      { href: "/calculator-pensie", label: "Calculator pensie" },
-      { href: "/calculator-impozit-auto", label: "Impozit auto" },
-      { href: "/model-cerere-demisie", label: "Model cerere demisie" },
-      { href: "/model-cerere-concediu", label: "Model cerere concediu" },
-    ],
-  },
-  {
-    title: "Calendar și indicatori",
-    links: [
-      { href: "/salariu-minim", label: "Salariu minim 2026" },
-      { href: "/salariu-minim-constructii-2026", label: "Salariu minim construcții" },
-      { href: "/salariu-mediu", label: "Salariu mediu 2026" },
-      { href: "/deducere-personala-2026", label: "Deducere personală 2026" },
-      { href: "/rata-inflatiei", label: "Rata inflației" },
-      { href: "/zile-libere-2026", label: "Zile libere 2026" },
-      { href: "/zile-libere-2027", label: "Zile libere 2027" },
-      { href: "/zile-lucratoare-2026", label: "Zile lucrătoare 2026" },
-      { href: "/zile-lucratoare-2027", label: "Zile lucrătoare 2027" },
-    ],
-  },
-  {
-    title: "Salarii, joburi și proiect",
-    links: [
-      { href: "/vacante-scolare-2026-2027", label: "Vacanțe școlare 2026–2027" },
-      { href: "/salarii", label: "Salarii pe meserii" },
-      { href: "/locuri-de-munca", label: "Locuri de muncă" },
-      { href: "/adauga-anunt-angajare", label: "Adaugă anunț angajare" },
-      { href: "/noutati", label: "Noutăți legislative" },
-      { href: "/despre", label: "Despre proiect" },
-      { href: "/contact", label: "Contact" },
-      { href: "/politica-confidentialitate", label: "Politica de confidențialitate" },
-    ],
-  },
+// autoritatea întregului site. Grupat strict pe clustere tematice reale, cu
+// titluri scurte (1 singur rând pe mobil, 0 decalaje între coloane) și linkuri
+// scurte. Paginile de încredere (Despre, Contact, Confidențialitate) stau curat
+// în bara legală de jos, lângă „Setări cookies”.
+const FOOTER_COLUMNS: FooterGroup[][] = [
+  [
+    {
+      title: "Salarii",
+      links: [
+        { href: "/", label: "Calculator salariu net" },
+        { href: "/calculator-salariu-part-time", label: "Salariu part-time" },
+        { href: "/calculator-salariu-constructii", label: "Salariu construcții" },
+        { href: "/calculator-salariu-invatamant", label: "Salariu învățământ" },
+        { href: "/calculator-salariu-sanatate", label: "Salariu sănătate" },
+        { href: "/fluturas-salariu", label: "Fluturaș de salariu" },
+        { href: "/salariu-minim", label: "Salariu minim 2026" },
+        { href: "/salariu-minim-constructii-2026", label: "Minim construcții" },
+        { href: "/salariu-mediu", label: "Salariu mediu 2026" },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Muncă și concedii",
+      links: [
+        { href: "/calculator-concediu-medical", label: "Concediu medical" },
+        { href: "/calculator-concediu-odihna", label: "Concediu de odihnă" },
+        { href: "/calculator-indemnizatie-crestere-copil", label: "Creștere copil" },
+        { href: "/calculator-indemnizatie-somaj", label: "Indemnizație șomaj" },
+        { href: "/calculator-vechime-munca", label: "Vechime în muncă" },
+        { href: "/calculator-pensie", label: "Calculator pensie" },
+        { href: "/model-cerere-demisie", label: "Cerere de demisie" },
+        { href: "/model-cerere-concediu", label: "Cerere de concediu" },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Taxe și economie",
+      links: [
+        { href: "/calculator-pfa", label: "Calculator PFA" },
+        { href: "/calculator-tva", label: "Calculator TVA" },
+        { href: "/calculator-impozit-auto", label: "Impozit auto" },
+        { href: "/calculator-inflatie", label: "Calculator inflație" },
+        { href: "/rata-inflatiei", label: "Rata inflației" },
+        { href: "/deducere-personala-2026", label: "Deducere personală" },
+        { href: "/noutati", label: "Noutăți fiscale" },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Calendar",
+      links: [
+        { href: "/zile-libere-2026", label: "Zile libere 2026" },
+        { href: "/zile-libere-2027", label: "Zile libere 2027" },
+        { href: "/zile-lucratoare-2026", label: "Zile lucrătoare 2026" },
+        { href: "/zile-lucratoare-2027", label: "Zile lucrătoare 2027" },
+        { href: "/vacante-scolare-2026-2027", label: "Vacanțe școlare" },
+      ],
+    },
+    {
+      title: "Piața muncii",
+      links: [
+        { href: "/salarii", label: "Salarii pe meserii" },
+        { href: "/locuri-de-munca", label: "Locuri de muncă" },
+        { href: "/adauga-anunt-angajare", label: "Adaugă anunț" },
+      ],
+    },
+  ],
+];
+
+const FOOTER_LEGAL_LINKS: FooterLink[] = [
+  { href: "/despre", label: "Despre" },
+  { href: "/contact", label: "Contact" },
+  { href: "/politica-confidentialitate", label: "Confidențialitate" },
 ];
 
 export default function Footer() {
-  // Filtrăm doar grupurile care au cel puțin un link implementat
-  const visibleGroups = FOOTER_GROUPS.map((group) => ({
-    ...group,
-    links: group.links.filter((l) => l.external || IMPLEMENTED_PAGES.has(l.href)),
-  })).filter((group) => group.links.length > 0);
+  // Filtrăm doar grupurile și linkurile implementate
+  const visibleColumns = FOOTER_COLUMNS.map((col) =>
+    col
+      .map((group) => ({
+        ...group,
+        links: group.links.filter((l) => l.external || IMPLEMENTED_PAGES.has(l.href)),
+      }))
+      .filter((group) => group.links.length > 0),
+  ).filter((col) => col.length > 0);
+
+  const visibleLegalLinks = FOOTER_LEGAL_LINKS.filter((l) => l.external || IMPLEMENTED_PAGES.has(l.href));
 
   return (
     <footer className="hairline-t bg-canvas pt-8 pb-6 text-stone-600 sm:pt-12">
@@ -146,34 +167,38 @@ export default function Footer() {
           </p>
         </div>
 
-        {visibleGroups.length > 0 && (
+        {visibleColumns.length > 0 && (
           <div className="mb-8 grid grid-cols-2 gap-x-6 gap-y-8 border-b border-stone-200 pb-8 lg:grid-cols-4">
-            {visibleGroups.map((group) => (
-              <div key={group.title}>
-                <div className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-stone-900">
-                  {group.title}
-                </div>
-                {group.links.map((link) =>
-                  link.external ? (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="-mx-2 flex min-h-10 items-center rounded px-2 py-1.5 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900 sm:min-h-8 sm:py-1"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="-mx-2 flex min-h-10 items-center rounded px-2 py-1.5 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900 sm:min-h-8 sm:py-1"
-                    >
-                      {link.label}
-                    </Link>
-                  )
-                )}
+            {visibleColumns.map((col) => (
+              <div key={col[0].title} className="space-y-6">
+                {col.map((group) => (
+                  <div key={group.title}>
+                    <div className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-stone-900">
+                      {group.title}
+                    </div>
+                    {group.links.map((link) =>
+                      link.external ? (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="-mx-2 flex min-h-10 items-center rounded px-2 py-1.5 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900 sm:min-h-8 sm:py-1"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          className="-mx-2 flex min-h-10 items-center rounded px-2 py-1.5 text-sm text-stone-600 hover:bg-stone-100 hover:text-stone-900 sm:min-h-8 sm:py-1"
+                        >
+                          {link.label}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
@@ -189,7 +214,18 @@ export default function Footer() {
               site-uri.ro
             </a>
           </p>
-          <ButonPreferinteGoogle />
+          <nav aria-label="Informații despre site" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-stone-600">
+            {visibleLegalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-10 items-center underline-offset-2 hover:text-stone-900 hover:underline sm:min-h-8"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <ButonPreferinteGoogle className="inline-flex min-h-10 items-center text-xs text-stone-600 underline decoration-stone-400 underline-offset-2 hover:text-stone-900 sm:min-h-8" />
+          </nav>
           {/* Profiluri publice ale autorului – semnal E-E-A-T vizibil pentru
               Quality Raters. rel="me" = atribut microformat oficial pentru
               identitatea autorului. URL-urile nu sunt afișate niciodată
