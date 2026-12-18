@@ -413,6 +413,11 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
                 {s.exceptii.map((e) => <li key={e}>{e}</li>)}
               </ul>
               <p className="mt-3 text-sm text-stone-600 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2">
+                {s.eticheta === "2026–2027" ? (
+                  <>
+                    <Link href="/vacante-scolare-2026-2027">Vezi structura completă pe 5 module și vacanța de schi 2027 pe județe</Link>.{" "}
+                  </>
+                ) : null}
                 Sursa: <a href={s.sursa.url} target="_blank" rel="noopener">{s.sursa.text}</a>.
               </p>
             </div>

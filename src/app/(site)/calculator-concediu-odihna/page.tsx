@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "@/app/components/Link";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Prose, Repere, Section } from "@/app/components/ui";
 import CalculatorConcediuOdihna from "@/app/components/CalculatorConcediuOdihna";
 import ModelCerere from "@/app/components/ModelCerere";
@@ -139,6 +140,10 @@ export default function Page() {
           </p>
 
           <h2>Model cerere concediu de odihnă</h2>
+          <p>
+            Pentru varianta completabilă și descărcare PDF A4 (inclusiv concediu fără plată și evenimente familiale),
+            vezi pagina dedicată <Link href="/model-cerere-concediu">model cerere concediu (PDF și Word)</Link>.
+          </p>
           <ModelCerere
             titlu="Cerere concediu de odihnă"
             text={`Către conducerea [Nume firmă],
@@ -151,6 +156,10 @@ Data: [zz.ll.aaaa]                    Semnătura: _______________`}
           />
 
           <h2>Model cerere de demisie (cu sau fără preaviz)</h2>
+          <p>
+            Pentru toate cele trei variante (cu preaviz, cu acordul părților art. 55 lit. b și fără preaviz) plus
+            descărcare PDF A4, vezi <Link href="/model-cerere-demisie">model cerere demisie (PDF și Word)</Link>.
+          </p>
           <ModelCerere
             titlu="Cerere de demisie"
             text={`Către conducerea [Nume firmă],
@@ -175,6 +184,8 @@ Data: [zz.ll.aaaa]                    Semnătura: _______________`}
 
       <PaginiConexe
         linkuri={[
+          { href: "/model-cerere-concediu", label: "Model cerere concediu (PDF & Word)", descriere: "Concediu de odihnă, fără plată și evenimente familiale." },
+          { href: "/model-cerere-demisie", label: "Model cerere demisie (PDF & Word)", descriere: "Cu preaviz, cu acordul părților și fără preaviz." },
           { href: "/zile-libere-2027", label: "Zile libere legale 2027", descriere: "Sărbătorile care nu se scad din concediu." },
           { href: "/zile-lucratoare-2026", label: "Zile lucrătoare 2026", descriere: "Câte zile lucrătoare are fiecare lună." },
           { href: "/calculator-concediu-medical", label: "Calculator concediu medical", descriere: "Procente, prima zi neplătită și netul estimat." },

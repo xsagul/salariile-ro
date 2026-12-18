@@ -288,6 +288,9 @@ export default function Page() {
                       ["Zile libere 2027", "/zile-libere-2027"],
                       ["Zile lucrătoare 2027", "/zile-lucratoare-2027"],
                       ["Zile lucrătoare 2026", "/zile-lucratoare-2026"],
+                      ["Vacanțe școlare 2026–2027", "/vacante-scolare-2026-2027"],
+                      ["Model cerere demisie (PDF/Word)", "/model-cerere-demisie"],
+                      ["Model cerere concediu (PDF/Word)", "/model-cerere-concediu"],
                       ["Widget pentru site-ul tău", "/widget"],
                       // Singurul link intern spre pagina engleză: în subsol primea
                       // câte o parte din autoritatea fiecărei pagini pentru 35 de afișări.

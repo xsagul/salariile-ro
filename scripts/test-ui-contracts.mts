@@ -124,7 +124,7 @@ for (const etapa of ["inceput", "oprit_reguli", "trimis", "respins_server", "ero
 assert.match(await read("src/app/components/anunturi/GestioneazaAnunt.tsx"), /masoaraPostare\("confirmat"/, "Confirmarea din email trebuie măsurată");
 for (const apel of formularAnunt.matchAll(/masoaraPostare\(([\s\S]*?)\);/g))
   assert.doesNotMatch(apel[1], /\bv\b|\bv\.|mesaj|email|telefon/, `FormularAnunt: postare_anunt pare să poarte ce a scris omul: ${apel[0]}`);
-for (const nume of [...calculatoare, "FiltruMeserii", "EmbedCode", "Masurare", "anunturi/FormularAnunt", "anunturi/GestioneazaAnunt"]) {
+for (const nume of [...calculatoare, "FiltruMeserii", "EmbedCode", "GeneratorCerere", "Masurare", "anunturi/FormularAnunt", "anunturi/GestioneazaAnunt"]) {
   const sursa = await read(`src/app/components/${nume}.tsx`);
   for (const apel of sursa.matchAll(/(?:masoaraCalcul|trimiteEveniment)\(([\s\S]*?)\);/g)) {
     assert.doesNotMatch(

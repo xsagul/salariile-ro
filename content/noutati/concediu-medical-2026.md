@@ -1,27 +1,37 @@
 ---
-title: "Concediu medical 2026: calcul, coduri și plată"
-description: "Cum se calculează concediul medical în 2026: procente pe cod de indemnizație, brut sau net, prima zi neplătită, durata și actele pentru plată."
+title: "Concediu medical 2026: coduri (01–17) și plată"
+description: "Tabel complet cu toate codurile de concediu medical 2026 (01–17), procente (55%–100%), prima zi neplătită, cine plătește și calcul brut-net."
 date: "2026-08-05"
-updated: "2026-11-19"
+updated: "2026-12-18"
 hero: "/noutati/concediu-medical-2026.webp"
 heroAlt: "Calendar, certificat medical, termometru și monede, ilustrație pentru concediul medical 2026"
 ---
 
 **Concediul medical obișnuit se plătește cu 55%, 65% sau 75% din venitul tău mediu, după cât durează boala.** Din februarie 2026 se aplică și regula primei zile lucrătoare neplătite. Pentru a vedea imediat suma brută, reținerile și netul estimat pe situația ta, folosește [calculatorul de concediu medical 2026](/calculator-concediu-medical).
 
-## Codul de pe certificat spune cât se plătește
+## Tabel complet: toate codurile de concediu medical (01–17) și procentele
 
-Pe certificat, uită-te la rubrica **„Cod indemnizație”**. Ea stabilește tipul concediului și procentul. „Cod diagnostic” e altceva: descrie boala, nu suma.
+Pe certificat, uită-te la rubrica **„Cod indemnizație”**. Ea stabilește tipul concediului, procentul de plată și cine suportă indemnizația. „Cod diagnostic” e altceva: descrie boala, nu suma.
 
-| Cod indemnizație | Tip de concediu | Cât se plătește din baza de calcul |
-|---|---|---:|
-| 01 | Boală obișnuită sau accident în afara muncii | 55%, 65% sau 75%, după durată |
-| 06 | Urgență medico-chirurgicală | 100% |
-| 08 | Sarcină și lăuzie (maternitate) | 85% |
-| 09 | Îngrijirea copilului bolnav | 85% |
-| 15 | Risc maternal | 75% |
+| Cod | Tip de concediu medical | Procent din baza de calcul | Cine plătește / reguli cheie |
+|---|---|---:|---|
+| 01 | Boală obișnuită sau accident în afara muncii | 55% / 65% / 75% (după durată) | Prima zi neplătită (2026–2027); zilele 2–6 firma, apoi FNUASS |
+| 02 | Accident în timpul deplasării la/de la muncă | 80% (100% dacă e urgență) | Primele 3 zile angajator, apoi fond accidente de muncă |
+| 03 | Accident de muncă | 80% (100% dacă e urgență) | Primele 3 zile angajator, apoi fond accidente de muncă |
+| 04 | Boală profesională | 80% (100% dacă e urgență) | Primele 3 zile angajator, apoi fond accidente de muncă |
+| 05 | Boală infectocontagioasă din grupa A | 100% | Integral FNUASS; fără stagiu minim |
+| 06 | Urgență medico-chirurgicală | 100% | Cel mult 5 zile fără internare; fără stagiu minim |
+| 07 | Carantină | 100% | Integral FNUASS (în baza deciziei DSP) |
+| 08 | Sarcină și lăuzie (maternitate) | 85% | Integral FNUASS (126 zile); fără zi neplătită |
+| 09 | Îngrijirea copilului bolnav | 85% | Integral FNUASS (până la 7 ani / 18 ani cu handicap) |
+| 10 | Reducerea cu 1/4 a timpului de muncă | 25% | Max. 90 zile în ultimele 12 luni |
+| 12 | Tuberculoză | 100% | Integral FNUASS pe durata tratamentului |
+| 13 | Boală cardiovasculară (lista CNAS) | 75% | Zilele 2–6 firma, apoi FNUASS |
+| 14 | Neoplazii (cancer), SIDA | 100% | Integral FNUASS; fără stagiu minim |
+| 15 | Risc maternal | 75% | Integral FNUASS; fără zi neplătită și fără stagiu minim |
+| 17 | Îngrijirea pacientului cu afecțiuni oncologice | 85% | Integral FNUASS; fără zi neplătită |
 
-Acestea sunt codurile cele mai des întâlnite, nu toate. Chiar și la 100%, nu primești neapărat cât salariul net obișnuit, pentru că baza de calcul și zilele plătite se socotesc separat.
+Chiar și la 100%, nu primești neapărat cât salariul net obișnuit, pentru că baza de calcul și zilele plătite se socotesc separat.
 
 Codul 06 nu acoperă orice concediu de după o operație. Încadrarea o face medicul, iar o urgență fără internare se dă pe acest cod cel mult 5 zile. Dacă boala continuă, prelungirea nu mai e pe codul de urgență.
 
