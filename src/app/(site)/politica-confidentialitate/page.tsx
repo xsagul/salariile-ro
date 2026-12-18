@@ -91,7 +91,7 @@ export default function PoliticaConfidentialitatePage() {
         >
             <h2>1. Operatorul de date</h2>
             <p>
-              Acest site este întreținut individual ca proiect personal de către Știuriuc Sorin-Marian, persoană fizică din România. Pentru orice cerere privind datele tale personale, poți folosi adresa de email de pe pagina de <Link href="/contact">contact</Link>.
+              Acest site este întreținut individual ca proiect independent de către Știuriuc Sorin-Marian, persoană fizică din România. Pentru orice cerere privind datele tale personale, poți folosi adresa de email de pe pagina de <Link href="/contact">contact</Link>.
             </p>
             <p>
               Nu există companie, PFA sau SRL în spatele site-ului. Operatorul de date este persoana fizică ce întreține site-ul.

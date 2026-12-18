@@ -59,7 +59,7 @@ export default function ContactPage() {
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Contact" }]} />
         <H1>Contact</H1>
         <Lead>
-          Salariile.ro este un proiect personal întreținut de un singur om. Cel mai bun mod de contact este prin email.
+          Salariile.ro este un proiect independent întreținut de un singur om. Cel mai bun mod de contact este prin email.
         </Lead>
       </Hero>
 
@@ -90,7 +90,7 @@ export default function ContactPage() {
           <strong><a href="mailto:contact@salariile.ro">contact@salariile.ro</a></strong>
         </p>
         <p>
-          Răspund la toate mesajele, de obicei în câteva ore, uneori în câteva zile: site-ul e un proiect personal,
+          Răspund la toate mesajele, de obicei în câteva ore, uneori în câteva zile: site-ul e un proiect independent,
           întreținut în timpul liber.
         </p>
         <ul>

@@ -13,7 +13,7 @@ export const personSchema = {
   url: "https://salariile.ro/despre",
   jobTitle: "Dezvoltator full-stack",
   description:
-    "Întreține salariile.ro ca proiect personal independent de transparență fiscală pentru România.",
+    "Întreține salariile.ro ca proiect independent de transparență fiscală pentru România.",
   sameAs: [
     "https://www.linkedin.com/in/sorin-stiuriuc/",
     "https://github.com/xsagul",

@@ -80,7 +80,7 @@ export default function TermeniPage() {
               Toate informațiile, calculele și articolele publicate pe salariile.ro au <strong>caracter strict informativ</strong>. Nu constituie consultanță fiscală, juridică, financiară sau de altă natură profesională.
             </p>
             <p>
-              Site-ul este întreținut individual ca proiect personal, nu de către un contabil autorizat, expert fiscal sau jurist. Detalii despre cine întreține site-ul găsești pe pagina <Link href="/despre">Despre</Link>, iar metodologia de calcul este documentată pe pagina <Link href="/metodologie">Metodologie</Link>.
+              Site-ul este întreținut individual ca proiect independent, nu de către un contabil autorizat, expert fiscal sau jurist. Detalii despre cine întreține site-ul găsești pe pagina <Link href="/despre">Despre</Link>, iar metodologia de calcul este documentată pe pagina <Link href="/metodologie">Metodologie</Link>.
             </p>
             <p>
               Pentru situații fiscale individuale complexe (cumul de venituri, scutiri speciale, beneficii nesalariale ample, contracte cu clauze atipice, situații PFA, micro-întreprinderi, dividende etc.) recomand consultarea unui specialist autorizat: contabil, expert contabil sau consultant fiscal.

@@ -77,7 +77,7 @@ Datele publice, rezultatele calculelor și explicațiile scurte pot fi citate cu
 ## Metodologie și transparență
 
 - [Metodologie de calcul](https://salariile.ro/metodologie): formulele complete (brut → bază CAS/CASS → impozit → net), sursele legislative articol cu articol, sincronizarea cu Declarația 112 ANAF, limitările declarate
-- [Despre proiect](https://salariile.ro/despre): cine întreține site-ul (proiect personal, dezvoltator full-stack), motivația, cum se mențin calculele actualizate
+- [Despre proiect](https://salariile.ro/despre): cine întreține site-ul (proiect independent, dezvoltator full-stack), motivația, cum se mențin calculele actualizate
 - [Contact](https://salariile.ro/contact): adresă email pentru raportarea erorilor
 
 ## Calculatoare pentru sume specifice
@@ -123,4 +123,4 @@ Datele publice, rezultatele calculelor și explicațiile scurte pot fi citate cu
 
 - Site Next.js generat static (HTML complet la build), găzduit pe Cloudflare, cu calcul fiscal interactiv în browser; Cloudflare Web Analytics este cookieless, iar GA4 și reclamele Google AdSense (pe unele pagini, niciodată în calculatoare sau widgeturi) respectă alegerea din CMP-ul Google prin Consent Mode
 - Conținut și calcule revizuite la 17 decembrie 2026; regimul salarial curent este valabil din 1 iulie 2026
-- Operator: Știuriuc Sorin-Marian (persoană fizică, proiect personal)
+- Operator: Știuriuc Sorin-Marian (persoană fizică, proiect independent)
