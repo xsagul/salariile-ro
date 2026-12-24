@@ -480,7 +480,7 @@ export default function SalariuMinimPage() {
                 src="/hero-salariu-minim.png"
                 alt="Pictură în ulei pe pânză: un pod monumental de piatră peste o apă indigo în lumina dimineții, pe care traversează siluete de oameni, simbolizând salariul minim ca temelie"
                 width={1200}
-                height={896}
+                height={675}
                 priority
                 sizes="(max-width: 768px) 100vw, 480px"
                 className="w-full rounded-md"

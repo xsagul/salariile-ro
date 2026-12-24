@@ -227,7 +227,7 @@ export default function SalariuMediuPage() {
               src="/hero-salariu-mediu.png"
               alt="Ilustrație editorială în tuș și gravură: o frânghie întinsă peste zeci de siluete mici adunate jos în stânga, trasă brusc în sus de doi uriași în dreapta, simbolizând diferența dintre medie și mediană"
               width={1200}
-              height={896}
+              height={675}
               priority
               sizes="(max-width: 768px) 100vw, 480px"
               className="w-full rounded-md"
