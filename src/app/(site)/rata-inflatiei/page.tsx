@@ -9,7 +9,7 @@
 // complet răspunde la aceleași căutări dintr-un loc cu autoritate.
 
 import type { Metadata } from "next";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { DOAR_INGUST, DOAR_LAT, Lat } from "@/app/components/TabelArticol";
 import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { Breadcrumb, CardCompanion, Faq, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
@@ -32,6 +32,8 @@ const semn = (n: number, z = 2) => `${n > 0 ? "+" : ""}${nr(n, z)}%`;
 
 const CALE = "/rata-inflatiei";
 const ACTUALIZAT = etichetaLuna(ULTIMA_LUNA);
+// „oct.”, „mai”: în tabele, luna întreagă ar lăți rândul peste ecranul telefonului.
+const lunaScurta = (luna: number) => (luna === 5 ? "mai" : `${numeLuna(luna).slice(0, luna === 9 ? 4 : 3)}.`);
 const ANUALA = inflatieAnuala(ULTIMA_LUNA.an, ULTIMA_LUNA.luna);
 const DE_LA_INCEPUT = (factorPreturi({ an: ULTIMA_LUNA.an - 1, luna: 12 }, ULTIMA_LUNA) - 1) * 100;
 
@@ -165,7 +167,7 @@ export default function Page() {
               <tbody>
                 <tr id={`an-${ULTIMA_LUNA.an}`}>
                   <th scope="row">{ULTIMA_LUNA.an}</th>
-                  <td>{ANUALA !== null ? `${nr(ANUALA)}% (${numeLuna(ULTIMA_LUNA.luna)})` : "—"}</td>
+                  <td>{ANUALA !== null ? `${nr(ANUALA)}% (${lunaScurta(ULTIMA_LUNA.luna)})` : "—"}</td>
                   <td>—</td>
                 </tr>
                 {ANI.map(({ an, decembrie, medie }) => (
@@ -185,16 +187,16 @@ export default function Page() {
               <thead>
                 <tr>
                   <th>Luna</th>
-                  <th>Indice</th>
-                  <th>Vs luna ant.</th>
-                  <th>An la an</th>
+                  <th className={DOAR_LAT}>Indice</th>
+                  <th>Lunar</th>
+                  <th>Anual</th>
                 </tr>
               </thead>
               <tbody>
                 {LUNI.map((l) => (
                   <tr key={`${l.an}-${l.luna}`}>
-                    <th scope="row">{etichetaLuna(l)}</th>
-                    <td>{nr(l.indice, 2)}</td>
+                    <th scope="row"><Lat>{etichetaLuna(l)}</Lat><span className={DOAR_INGUST}>{lunaScurta(l.luna)} {l.an}</span></th>
+                    <td className={DOAR_LAT}>{nr(l.indice, 2)}</td>
                     <td>{semn(l.indice - 100)}</td>
                     <td>{l.anLaAn !== null ? `${nr(l.anLaAn)}%` : "—"}</td>
                   </tr>

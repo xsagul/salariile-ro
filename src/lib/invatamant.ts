@@ -127,7 +127,7 @@ export const MAJORARI: Majorare[] = [
   },
   {
     cod: "simultan-2",
-    eticheta: "Predare simultană la 2 clase",
+    eticheta: "Predare simultană",
     cota: 0.07,
     temei: "Anexa I, cap. I, lit. B, art. 7 lit. a)",
   },
@@ -183,7 +183,7 @@ export function calculeazaInvatamant(input: IntrareInvatamant): RezultatInvatama
 
   if (input.doctorat) {
     linii.push({
-      eticheta: "Indemnizație titlu științific de doctor",
+      eticheta: "Titlu de doctor",
       suma: INDEMNIZATIE_DOCTORAT,
       temei: TEMEI_DOCTORAT,
     });
@@ -505,7 +505,7 @@ export function calculeazaConducereComplet(input: {
   let total = baza.salariu;
 
   if (input.doctorat) {
-    linii.push({ eticheta: "Indemnizație titlu științific de doctor", suma: INDEMNIZATIE_DOCTORAT, temei: TEMEI_DOCTORAT });
+    linii.push({ eticheta: "Titlu de doctor", suma: INDEMNIZATIE_DOCTORAT, temei: TEMEI_DOCTORAT });
     total += INDEMNIZATIE_DOCTORAT;
   }
 

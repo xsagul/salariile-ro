@@ -2,7 +2,7 @@
 title: "PFA sau SRL? Răspunsul se schimbă de 4 ori"
 description: "Am calculat, la aceleași încasări. La 60.000 lei câștigă PFA. La 100.000, SRL micro. La 200.000 diferența e de 34 de lei pe an. Nu există un prag simplu."
 date: "2026-09-02"
-updated: "2026-11-19"
+updated: "2026-12-24"
 hero: "/noutati/pfa-sau-srl-2026.webp"
 heroAlt: "Ilustrație editorială: o balanță în echilibru perfect, cu un dosar „PFA” pe un taler și unul „SRL” pe celălalt, între teancuri de monede, un calculator și un grafic."
 ---
@@ -11,16 +11,16 @@ heroAlt: "Ilustrație editorială: o balanță în echilibru perfect, cu un dosa
 
 ## Ce iese, la aceleași încasări
 
-| Încasări/an | PFA sistem real | SRL micro | SRL pe profit | Câștigă |
-|---|---:|---:|---:|---|
-| 60.000 lei | **37.665** | 33.392 | 33.535 | PFA, cu 4.130 |
-| 100.000 lei | 59.130 | **64.226** | 59.329 | micro, cu 4.897 |
-| 150.000 lei | 99.630 | **103.376** | 92.179 | micro, cu 3.746 |
-| 200.000 lei | **140.130** | 140.096 | 122.599 | PFA, cu **34 de lei** |
-| 300.000 lei | 221.886 | **223.256** | 193.159 | micro, cu 1.370 |
-| 500.000 lei | **401.886** | 389.576 | 334.279 | PFA, cu 12.310 |
+| Încasări | PFA | SRL micro | SRL profit |
+|---:|---:|---:|---:|
+| 60.000 | **37.665** | 33.392 | 33.535 |
+| 100.000 | 59.130 | **64.226** | 59.329 |
+| 150.000 | 99.630 | **103.376** | 92.179 |
+| 200.000 | **140.130** | 140.096 | 122.599 |
+| 300.000 | 221.886 | **223.256** | 193.159 |
+| 500.000 | **401.886** | 389.576 | 334.279 |
 
-Sumele sunt ce rămâne efectiv la tine, după toate taxele, într-un an.
+Sumele sunt în lei și arată ce îți rămâne într-un an, după toate taxele. Îngroșată e varianta câștigătoare. Avantajul ei merge de la 34 de lei, la încasări de 200.000, până la 12.310 lei, la 500.000.
 
 ## De ce oscilează
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CalculatorPartTime from "@/app/components/CalculatorPartTime";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section, LISTA_CARD } from "@/app/components/ui";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { Lat, Lei } from "@/app/components/TabelArticol";
 import {
   DEDUCERE_MINIM,
   SALARIU_MINIM,
@@ -124,14 +124,14 @@ export default function Page() {
           Brutul minim scade proporțional cu orele. Netul scade ceva mai puțin, pentru că deducerea personală nu se
           micșorează odată cu programul.
         </p>
-        <TabelArticol numeric>
+        <TabelArticol numeric lei>
           <thead>
             <tr>
-              <th scope="col">Program</th>
-              <th scope="col">Brut minim</th>
+              <th scope="col">Ore/zi</th>
+              <th scope="col">Brut<Lat> minim</Lat></th>
               <th scope="col">Net</th>
-              <th scope="col">Cost fără excepție</th>
-              <th scope="col">Cost cu excepție</th>
+              <th scope="col">Cost<Lat> fără excepție</Lat></th>
+              <th scope="col"><Lat>Cost cu </Lat>excepție</th>
             </tr>
           </thead>
           <tbody>
@@ -139,19 +139,19 @@ export default function Page() {
               <tr key={scenariu.ore} id={`scenariu-${scenariu.ore}-ore`} className="scroll-mt-20">
                 <th scope="row">
                   <a href={`#scenariu-${scenariu.ore}-ore`} className="hover:underline">
-                    {scenariu.ore} ore/zi
+                    {scenariu.ore}<Lat> ore</Lat>
                   </a>
                 </th>
-                <td>{fmt(scenariu.brut)}&nbsp;lei</td>
-                <td><strong>{fmt(scenariu.faraExceptie.netBani)}&nbsp;lei</strong></td>
-                <td>{fmt(scenariu.faraExceptie.costTotalCuDiferente)}&nbsp;lei</td>
-                <td>{fmt(scenariu.cuExceptie.costTotalCuDiferente)}&nbsp;lei</td>
+                <td>{fmt(scenariu.brut)}<Lei /></td>
+                <td><strong>{fmt(scenariu.faraExceptie.netBani)}<Lei /></strong></td>
+                <td>{fmt(scenariu.faraExceptie.costTotalCuDiferente)}<Lei /></td>
+                <td>{fmt(scenariu.cuExceptie.costTotalCuDiferente)}<Lei /></td>
               </tr>
             ))}
           </tbody>
         </TabelArticol>
         <p className="source-note">
-          Pentru o lună întreagă, la locul de muncă de bază, fără persoane în întreținere. „Cu excepție” înseamnă un
+          Pentru o lună întreagă, la locul de muncă de bază, fără persoane în întreținere. Costul e al firmei, pe lună. „Excepție” înseamnă un
           angajat scutit de regula bazei minime, explicată mai jos.
         </p>
       </Section>

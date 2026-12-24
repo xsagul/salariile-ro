@@ -4,6 +4,7 @@ import { useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   calculeazaIndemnizatieCO,
   calculeazaZileProportionale,
@@ -19,9 +20,6 @@ const suma = (n: number | undefined) => (n === undefined ? "—" : `${fmt(n)} le
 
 const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 const NUME_LUNI = [
   "ianuarie", "februarie", "martie", "aprilie", "mai", "iunie",
@@ -43,6 +41,8 @@ type ModCalcul = "indemnizatie" | "zile";
 type RezultatAfisat =
   | { mod: "indemnizatie"; rez: RezultatIndemnizatieCO; key: string }
   | { mod: "zile"; rez: RezultatZileProportionale; key: string };
+
+const numar = (n: number) => (n === 1 ? "o zi" : `${n} ${n >= 20 ? "de zile" : "zile"}`);
 
 function RandRezultat({ eticheta, valoare, ultim = false }: { eticheta: string; valoare: string | undefined; ultim?: boolean }) {
   const b = ultim ? "border-b-0 " : "";
@@ -410,11 +410,11 @@ export default function CalculatorConcediuOdihna({ lunaCurenta }: { lunaCurenta:
                     </thead>
                     <tbody>
                       <RandRezultat
-                        eticheta={rezInd ? `Brut pentru concediu (${rezInd.zileConcediu} zile)` : "Brut pentru zilele de concediu"}
+                        eticheta="Brut pentru concediu"
                         valoare={rezInd ? suma(rezInd.brutConcediu) : undefined}
                       />
                       <RandRezultat
-                        eticheta={rezInd ? `Brut pentru zilele lucrate (${rezInd.zileLucrate} zile)` : "Brut pentru zilele lucrate"}
+                        eticheta="Brut zile lucrate"
                         valoare={rezInd ? suma(rezInd.brutZileLucrate) : undefined}
                       />
                       <RandRezultat
@@ -422,7 +422,7 @@ export default function CalculatorConcediuOdihna({ lunaCurenta }: { lunaCurenta:
                         valoare={rezInd ? suma(rezInd.netConcediuEstimat) : undefined}
                       />
                       <tr className="bg-stone-900 font-bold text-white">
-                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești în mână în luna aceea</th>
+                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești în mână</th>
                         <td className="px-3 py-3 text-right whitespace-nowrap">
                           {rezInd ? <span className="marcaj">{suma(rezInd.netLunaTotal)}</span> : "—"}
                         </td>
@@ -435,7 +435,7 @@ export default function CalculatorConcediuOdihna({ lunaCurenta }: { lunaCurenta:
                   <details className="mt-3 text-sm text-stone-600">
                     <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
                     <p className="mb-2">
-                      O zi de concediu se plătește cu {rezInd.tarifZilnicAplicat.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei brut
+                      Suma în mână e pentru toată luna: {numar(rezInd.zileConcediu)} de concediu și {numar(rezInd.zileLucrate)} lucrate. O zi de concediu se plătește cu {rezInd.tarifZilnicAplicat.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei brut
                       {rezInd.castigaMedia3Luni ? ", după media pe 3 luni." : "."}
                     </p>
                     <p>
@@ -468,11 +468,11 @@ export default function CalculatorConcediuOdihna({ lunaCurenta }: { lunaCurenta:
                         valoare={rezZile ? `${rezZile.zileRamase} zile` : undefined}
                       />
                       <RandRezultat
-                        eticheta="Bani la plecare, brut"
+                        eticheta="Brut la plecare"
                         valoare={rezZile ? suma(rezZile.brutCompensare) : undefined}
                       />
                       <tr className="bg-stone-900 font-bold text-white">
-                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Bani la plecare, în mână</th>
+                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești în mână</th>
                         <td className="px-3 py-3 text-right whitespace-nowrap">
                           {rezZile ? <span className="marcaj">{suma(rezZile.netCompensareEstimat)}</span> : "—"}
                         </td>

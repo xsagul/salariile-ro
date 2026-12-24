@@ -5,6 +5,7 @@ import CampData from "@/app/components/CampData";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   STAGIU_COMPLET_PENSIE_ANI,
   STAGIU_MINIM_PENSIE_ANI,
@@ -19,9 +20,6 @@ import { masoaraCalcul } from "@/lib/analytics";
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right";
 
 type RezultatAfisat = {
   rezultat: RezultatVechime;
@@ -36,15 +34,16 @@ function numar(n: number, unu: string, multe: string): string {
   return `${fmt(n)}${n >= 20 && (rest === 0 || rest >= 20) ? " de" : ""} ${multe}`;
 }
 
-function formatVechime(r: RezultatVechime): string {
-  return [numar(r.ani, "an", "ani"), numar(r.luni, "lună", "luni"), numar(r.zile, "zi", "zile")].filter(Boolean).join(", ") || "0 zile";
+/** Anii și lunile; zilele au rândul lor, ca suma să încapă pe o linie și la 320 px. */
+function vechimeScurta(r: RezultatVechime): string {
+  return [numar(r.ani, "an", "ani"), numar(r.luni, "lună", "luni")].filter(Boolean).join(" ") || numar(r.zile, "zi", "zile") || "0 zile";
 }
 
 function formatLuniInAni(luniTotale: number): string {
   if (luniTotale <= 0) return "îndeplinit";
   const ani = Math.floor(luniTotale / 12);
   const luni = luniTotale % 12;
-  return `mai ai ${[numar(ani, "an", "ani"), numar(luni, "lună", "luni")].filter(Boolean).join(" și ")}`;
+  return [numar(ani, "an", "ani"), numar(luni, "lună", "luni")].filter(Boolean).join(" și ");
 }
 
 function astaziRo(): string {
@@ -227,7 +226,7 @@ export default function CalculatorVechimeMunca() {
           <div aria-hidden={!r} className={stale ? "opacity-50 transition-opacity" : "transition-opacity"}>
             <div className="overflow-hidden rounded border border-stone-300">
               <table aria-label="Rezultat calcul vechime în muncă" className={tabelRezultat}>
-                <colgroup><col /><col className="w-[56%] sm:w-1/2" /></colgroup>
+                <colgroup><col /><col className="w-1/2" /></colgroup>
                 <thead>
                   <tr className="bg-canvas">
                     <th scope="col" className={`${celulaIndicator} font-medium`}>Indicator</th>
@@ -236,21 +235,31 @@ export default function CalculatorVechimeMunca() {
                 </thead>
                 <tbody>
                   <tr className="bg-stone-900 font-bold text-white">
-                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Vechime totală</th>
+                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Vechime</th>
                     <td className="px-3 py-3 text-right">
-                      {r ? <span className="marcaj">{formatVechime(r)}</span> : "—"}
+                      {r ? <span className="marcaj">{vechimeScurta(r)}</span> : "—"}
                     </td>
                   </tr>
+                  {r && r.zile > 0 && r.ani + r.luni > 0 && (
+                    <tr>
+                      <th scope="row" className={`${celulaIndicator} font-normal`}>Zile în plus</th>
+                      <td className={celulaSuma}>{numar(r.zile, "zi", "zile")}</td>
+                    </tr>
+                  )}
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Spor de vechime la stat</th>
-                    <td className={celulaSuma}>{r ? (r.gradatie.gradatie === 0 ? "încă niciuna" : `gradația ${r.gradatie.gradatie} (${r.gradatie.sporCumulat})`) : "—"}</td>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Gradația la stat</th>
+                    <td className={celulaSuma}>{r ? (r.gradatie.gradatie === 0 ? "încă niciuna" : r.gradatie.gradatie) : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Pentru pensie, minimul de {STAGIU_MINIM_PENSIE_ANI} ani</th>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Spor la stat</th>
+                    <td className={celulaSuma}>{r ? r.gradatie.sporCumulat : "—"}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Până la {STAGIU_MINIM_PENSIE_ANI} ani</th>
                     <td className={celulaSuma}>{r ? formatLuniInAni(r.luniRamaseStagiuMinimPensie) : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Pentru pensie întreagă, {STAGIU_COMPLET_PENSIE_ANI} de ani</th>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Până la {STAGIU_COMPLET_PENSIE_ANI} de ani</th>
                     <td className={celulaSuma}>{r ? formatLuniInAni(r.luniRamaseStagiuCompletPensie) : "—"}</td>
                   </tr>
                   <tr>
@@ -260,6 +269,12 @@ export default function CalculatorVechimeMunca() {
                 </tbody>
               </table>
             </div>
+
+            {r && (
+              <p className="mt-3 text-sm text-stone-600">
+                Pentru pensie ai nevoie de cel puțin {STAGIU_MINIM_PENSIE_ANI} ani. Pensia întreagă cere {STAGIU_COMPLET_PENSIE_ANI} de ani.
+              </p>
+            )}
 
             {r && (
               <details className="mt-3 text-sm text-stone-600">

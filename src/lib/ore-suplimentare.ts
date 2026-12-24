@@ -175,7 +175,7 @@ export function calculeazaOre(input: IntrareOre): RezultatOre | null {
 
   if (oreSarb > 0) {
     linii.push({
-      eticheta: "Spor pentru sărbători legale",
+      eticheta: "Spor de sărbătoare",
       ore: oreSarb,
       cota: cotaSarb,
       suma: lei(oreSarb * tarifOrar * cotaSarb),

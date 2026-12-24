@@ -15,7 +15,7 @@
 
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { DOAR_LAT, Lat } from "@/app/components/TabelArticol";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorInflatie from "@/app/components/CalculatorInflatie";
 import { ReclamaSubCalculator, ReclamaIntreSectiuni } from "@/app/components/Reclama";
@@ -48,6 +48,9 @@ export const metadata: Metadata = {
 
 // Exemplele sunt calculate din serie, nu scrise de mână: când INS publică o lună
 // nouă, se schimbă singure.
+/** „ianuarie 2000” → „ian. 2000”: în tabel, data stă pe un rând și pe telefon. */
+const lunaScurta = (l: Parameters<typeof etichetaLuna>[0]) => etichetaLuna(l).replace(/^(\p{L}{3})\p{L}+/u, "$1.");
+
 const EXEMPLE = [
   { suma: 100, de: { an: 2000, luna: 1 } },
   { suma: 1000, de: { an: 2010, luna: 1 } },
@@ -214,24 +217,24 @@ export default function Page() {
             <tr>
               <th>Suma</th>
               <th>Din</th>
-              <th>Valorează în {ACTUALIZAT}</th>
-              <th>Prețuri × de</th>
+              <th><Lat>Valorează </Lat>acum</th>
+              <th className={DOAR_LAT}>Prețuri × de</th>
             </tr>
           </thead>
           <tbody>
             {EXEMPLE.map(({ suma, de, r }) => (
               <tr key={`${de.an}-${suma}`}>
                 <td>{nr(suma, 0)} {r.monedaDe === "ROL" ? "lei vechi" : "lei"}</td>
-                <td>{etichetaLuna(de)}</td>
-                <td className="font-medium text-stone-900">{nr(r.echivalent)} lei</td>
-                <td>{nr(r.factorPreturi)}</td>
+                <td>{lunaScurta(de)}</td>
+                <td className="font-medium text-stone-900">{nr(r.echivalent, 0)} lei</td>
+                <td className={DOAR_LAT}>{nr(r.factorPreturi)}</td>
               </tr>
             ))}
           </tbody>
         </TabelArticol>
 
         <p className="source-note">
-          Sursa: {SURSA.institutie},{" "}
+          „Acum” înseamnă {ACTUALIZAT}, ultima lună publicată de INS. Sursa: {SURSA.institutie},{" "}
           <a href={SURSA.url} target="_blank" rel="noopener">
             TEMPO-Online, matricea {SURSA.matrice}
           </a>

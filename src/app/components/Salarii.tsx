@@ -6,7 +6,7 @@ import Link from "@/app/components/Link";
 import type { ReactNode } from "react";
 import type { GrilaPublica } from "@/lib/grile-publice";
 import { INS_SURSA, type ValoareJudet } from "@/lib/ins-date";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { CADRU_TABEL, Lat, TABEL_STANDARD } from "@/app/components/TabelArticol";
 
 export const lei = (valoare: number) => new Intl.NumberFormat("ro-RO").format(Math.round(valoare));
 
@@ -220,8 +220,8 @@ export function TabelJudete({
           </p>
         )}
       </div>
-      <div className="mt-4 overflow-x-auto">
-        <table className={`${TABEL_STANDARD} min-w-[32rem]`}>
+      <div className={`mt-4 ${CADRU_TABEL}`}>
+        <table className={TABEL_STANDARD}>
           <caption className="sr-only">
             {`Câștig salarial nominal mediu brut lunar pe județe, media anului ${an}, activitatea CAEN Rev.2 ${numeActivitate}.${areMedieNationala ? ` Media brută națională a aceleiași activități: ${lei(media)} lei.` : ""}`}
           </caption>
@@ -231,10 +231,10 @@ export function TabelJudete({
                 Județ
               </th>
               <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
-                Brut lunar · media {an}
+                Brut<Lat> lunar · media {an}</Lat>
               </th>
               <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
-                Față de media brută națională · {an}
+                Față de <Lat>media brută națională · {an}</Lat><span className="@xl/tabel:hidden">țară</span>
               </th>
             </tr>
           </thead>

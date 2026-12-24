@@ -27,7 +27,7 @@ import {
 } from "@/lib/ins-date";
 import { personSchema } from "@/lib/person";
 import { ogPage, SITE_URL, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { DOAR_INGUST, CADRU_TABEL, DOAR_LAT, TABEL_STANDARD } from "@/app/components/TabelArticol";
 
 const PAGE_PATH = "/salarii/femei-barbati";
 const CSV_PATH = "/date-diferente-salariale-femei-barbati-romania.csv";
@@ -168,7 +168,7 @@ function BaraDiferenta({ valoare, maxim }: { valoare: number; maxim: number }) {
   const inFavoareaFemeilor = valoare > 0;
   return (
     <span className="flex items-center gap-2">
-      <span className="h-2 w-16 shrink-0 overflow-hidden rounded bg-stone-900/[0.08]" aria-hidden="true">
+      <span className="h-2 w-16 shrink-0 overflow-hidden @max-xl/tabel:hidden rounded bg-stone-900/[0.08]" aria-hidden="true">
         <span
           className={`block h-full rounded ${inFavoareaFemeilor ? "bg-stone-400" : "bg-stone-900"}`}
           style={{ width: `${latime}%` }}
@@ -275,8 +275,8 @@ export default function FemeiBarbatiPage() {
               este mai mică decât diferența din majoritatea grupelor luate separat, pentru că femeile sunt
               concentrate în grupe mai bine plătite, mai ales printre specialiști, unde sunt majoritare.
             </p>
-            <div className="my-6 overflow-x-auto">
-              <table className={`${TABEL_STANDARD} min-w-[42rem]`}>
+            <div className={`my-6 ${CADRU_TABEL}`}>
+              <table className={TABEL_STANDARD}>
                 <caption className="sr-only">
                   Venit brut realizat pe grupe majore de ocupații și sexe, octombrie {AN}
                 </caption>
@@ -292,9 +292,9 @@ export default function FemeiBarbatiPage() {
                       Femei
                     </th>
                     <th className="border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600">
-                      Diferență
+                      Dif<span className={DOAR_LAT}>erență</span><span className={DOAR_INGUST}>.</span>
                     </th>
-                    <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
+                    <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                       Femei în grupă
                     </th>
                   </tr>
@@ -309,15 +309,15 @@ export default function FemeiBarbatiPage() {
                         {grupa.nume}
                       </th>
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
-                        {lei(grupa.brutMasculin)} lei
+                        {lei(grupa.brutMasculin)} <span className={DOAR_LAT}>lei</span>
                       </td>
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
-                        {lei(grupa.brutFeminin)} lei
+                        {lei(grupa.brutFeminin)} <span className={DOAR_LAT}>lei</span>
                       </td>
                       <td className="border-b border-stone-100 px-3 py-2 text-left text-stone-700">
                         <BaraDiferenta valoare={grupa.diferenta} maxim={maximGrupe} />
                       </td>
-                      <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
+                      <td className={`border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700 ${DOAR_LAT}`}>
                         {grupa.pondereFemei !== null ? `${procent(grupa.pondereFemei, 0)}%` : "—"}
                       </td>
                     </tr>
@@ -343,8 +343,8 @@ export default function FemeiBarbatiPage() {
               asta este o interpretare, nu ceva măsurat aici. La fel, inversarea de după 60 de ani se explică probabil
               prin cine rămâne în activitate la vârsta aceea, nu printr-un avantaj real.
             </p>
-            <div className="my-6 overflow-x-auto">
-              <table className={`${TABEL_STANDARD} min-w-[36rem]`}>
+            <div className={`my-6 ${CADRU_TABEL}`}>
+              <table className={TABEL_STANDARD}>
                 <caption className="sr-only">
                   Venit brut realizat pe grupe de vârstă și sexe, toate ocupațiile, octombrie {AN}
                 </caption>
@@ -374,10 +374,10 @@ export default function FemeiBarbatiPage() {
                         {prag.varsta}
                       </th>
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
-                        {lei(prag.brutMasculin)} lei
+                        {lei(prag.brutMasculin)} <span className={DOAR_LAT}>lei</span>
                       </td>
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
-                        {lei(prag.brutFeminin)} lei
+                        {lei(prag.brutFeminin)} <span className={DOAR_LAT}>lei</span>
                       </td>
                       <td className="border-b border-stone-100 px-3 py-2 text-left text-stone-700">
                         <BaraDiferenta valoare={prag.diferenta} maxim={maximVarste} />

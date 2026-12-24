@@ -7,7 +7,7 @@ import { netDeStart } from "@/app/components/SalariuGrila";
 import { netOficialDeStart } from "@/app/components/SalariuOficial";
 import { netDeclarat } from "@/app/components/SalariuDeclarat";
 import { ogPage, twPage } from "@/lib/seo";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { CADRU_TABEL, DOAR_LAT, Lat, TABEL_STANDARD } from "@/app/components/TabelArticol";
 import Reclama, { ReclamaMultiplex } from "@/app/components/Reclama";
 
 type IntrareClasament = {
@@ -98,16 +98,16 @@ export default function Clasament() {
 
         <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
 
-        <div className="my-8 overflow-x-auto">
+        <div className={`my-8 ${CADRU_TABEL}`}>
           <table className={TABEL_STANDARD}>
             <caption className="sr-only">Clasament salarii nete pe meserii și sursa reperului</caption>
             <thead>
               <tr className="border-b border-stone-300 text-stone-700">
                 <th scope="col" className="p-3 text-left font-semibold">Loc</th>
                 <th scope="col" className="p-3 text-left font-semibold">Meserie</th>
-                <th scope="col" className="p-3 text-left font-semibold">Domeniu</th>
-                <th scope="col" className="p-3 text-right font-semibold">Reper net / lună</th>
-                <th scope="col" className="p-3 text-left font-semibold">Sursa reperului</th>
+                <th scope="col" className={`p-3 text-left font-semibold ${DOAR_LAT}`}>Domeniu</th>
+                <th scope="col" className="p-3 text-right font-semibold"><Lat>Reper </Lat>net<Lat> / lună</Lat></th>
+                <th scope="col" className={`p-3 text-left font-semibold ${DOAR_LAT}`}>Sursa reperului</th>
               </tr>
             </thead>
             <tbody>
@@ -122,11 +122,11 @@ export default function Clasament() {
                       {x.nume}
                     </Link>
                   </th>
-                  <td className="p-3 text-stone-600">{x.categorie}</td>
+                  <td className={`p-3 text-stone-600 ${DOAR_LAT}`}>{x.categorie}</td>
                   <td className="whitespace-nowrap p-3 text-right font-bold tabular-nums text-stone-900">
-                    {x.deLa ? "de la " : ""}{x.net.toLocaleString("ro-RO")} lei net
+                    {x.deLa ? "de la " : ""}{x.net.toLocaleString("ro-RO")} lei
                   </td>
-                  <td className="p-3 text-stone-600">
+                  <td className={`p-3 text-stone-600 ${DOAR_LAT}`}>
                     <span className="inline-block rounded bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700">
                       {x.sursa}
                     </span>

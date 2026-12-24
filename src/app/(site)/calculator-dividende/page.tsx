@@ -3,7 +3,7 @@ import Link from "@/app/components/Link";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorDividende from "@/app/components/CalculatorDividende";
 import { ReclamaIntreSectiuni, ReclamaMultiplex, ReclamaSubCalculator } from "@/app/components/Reclama";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { DOAR_LAT, Lat, Lei } from "@/app/components/TabelArticol";
 import {
   CASS_TRAPA_6,
   CASS_TRAPA_12,
@@ -160,24 +160,24 @@ export default function Page() {
           Pentru un asociat fără alte venituri extrasalariale (chirii, dobânzi). Observă cum rata efectivă scade peste
           pragul maxim CASS de {lei(PLAFON_CASS_24)} lei net:
         </p>
-        <TabelArticol numeric>
+        <TabelArticol numeric lei>
           <thead>
             <tr>
-              <th scope="col">Dividend brut</th>
-              <th scope="col">Impozit 16%</th>
+              <th scope="col"><Lat>Dividend </Lat>brut</th>
+              <th scope="col">Impozit<Lat> 16%</Lat></th>
               <th scope="col">CASS</th>
-              <th scope="col">Rămas în mână</th>
-              <th scope="col">Rată efectivă</th>
+              <th scope="col">Rămas<Lat> în mână</Lat></th>
+              <th scope="col" className={DOAR_LAT}>Rată efectivă</th>
             </tr>
           </thead>
           <tbody>
             {TRANSE.map((r) => (
               <tr key={r.dividendBrut}>
-                <th scope="row">{lei(r.dividendBrut)} lei</th>
-                <td>{lei(r.impozitDividende)} lei</td>
-                <td>{r.cassSuplimentar ? `${lei(r.cassSuplimentar)} lei` : "0 lei"}</td>
-                <td><strong>{lei(r.ramasInMana)} lei</strong></td>
-                <td>{r.rataEfectivaProcent.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
+                <th scope="row">{lei(r.dividendBrut)}<Lei /></th>
+                <td>{lei(r.impozitDividende)}<Lei /></td>
+                <td>{lei(r.cassSuplimentar)}<Lei /></td>
+                <td><strong>{lei(r.ramasInMana)}<Lei /></strong></td>
+                <td className={DOAR_LAT}>{r.rataEfectivaProcent.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
               </tr>
             ))}
           </tbody>

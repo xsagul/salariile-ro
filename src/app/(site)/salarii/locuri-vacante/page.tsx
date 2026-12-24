@@ -30,7 +30,7 @@ import {
 } from "@/lib/ins-date";
 import { personSchema } from "@/lib/person";
 import { ogPage, SITE_URL, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { CADRU_TABEL, DOAR_LAT, Lat, TABEL_STANDARD } from "@/app/components/TabelArticol";
 
 const PAGE_PATH = "/salarii/locuri-vacante";
 const CSV_PATH = "/date-locuri-vacante-romania.csv";
@@ -300,8 +300,8 @@ export default function LocuriVacantePage() {
               mediu pe economie. Nu sunt măsurate în același moment și nu trebuie citite ca o corelație; sunt două
               lucruri adevărate despre aceeași grupă, puse unul lângă altul.
             </p>
-            <div className="my-6 overflow-x-auto">
-              <table className={`${TABEL_STANDARD} min-w-[44rem]`}>
+            <div className={`my-6 ${CADRU_TABEL}`}>
+              <table className={TABEL_STANDARD}>
                 <caption className="sr-only">
                   Locuri de muncă vacante și câștig brut pe grupe majore de ocupații
                 </caption>
@@ -311,15 +311,15 @@ export default function LocuriVacantePage() {
                       Grupa de ocupații
                     </th>
                     <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
-                      Posturi vacante, {PERIOADA}
+                      Posturi<Lat> vacante, {PERIOADA}</Lat>
                     </th>
-                    <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
+                    <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                       Rata
                     </th>
                     <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
-                      Brut estimat, la zi
+                      Brut<Lat> estimat, la zi</Lat>
                     </th>
-                    <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
+                    <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                       Față de anul trecut
                     </th>
                   </tr>
@@ -333,13 +333,13 @@ export default function LocuriVacantePage() {
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-900">
                         {lei(rand.posturi)}
                       </td>
-                      <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
+                      <td className={`border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700 ${DOAR_LAT}`}>
                         {rand.rata !== null ? `${rand.rata.toLocaleString("ro-RO", { maximumFractionDigits: 2 })}%` : "—"}
                       </td>
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
                         {rand.brutIndexat !== null ? `${lei(rand.brutIndexat)} lei` : "—"}
                       </td>
-                      <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
+                      <td className={`border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700 ${DOAR_LAT}`}>
                         {rand.variatieAnuala !== null
                           ? `${rand.variatieAnuala >= 0 ? "+" : "−"}${procent(Math.abs(rand.variatieAnuala), 0)}%`
                           : "—"}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   CASTIG_MEDIU_BASS_2026,
   PENSIE_MINIMA_2026,
@@ -35,9 +36,6 @@ const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 const controlBox =
   "w-full min-w-0 rounded border border-stone-300 bg-surface px-3 py-2 text-base text-stone-900 outline-none transition focus:border-stone-400 focus:shadow-[0_0_6px_rgba(28,25,23,0.12)] sm:text-sm";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 type ModPensie = "salariu" | "decizie" | "varsta";
 type SubModDecizie = "net" | "puncte";
@@ -633,20 +631,20 @@ export default function CalculatorPensie() {
                         <>
                           <tr>
                             <th scope="row" className={`${celulaIndicator} font-normal`}>
-                              Puncte contributive{rSalariu.puncteAsimilate > 0 ? " + asimilate" : ""}
+                              Puncte contributive
                             </th>
                             <td className={celulaSuma}>
                               {(rSalariu.puncteContributive + rSalariu.puncteAsimilate).toLocaleString("ro-RO", { maximumFractionDigits: 2 })} pt
                             </td>
                           </tr>
                           <tr>
-                            <th scope="row" className={`${celulaIndicator} font-normal`}>Puncte de stabilitate (peste 25 ani)</th>
+                            <th scope="row" className={`${celulaIndicator} font-normal`}>Puncte de stabilitate</th>
                             <td className={celulaSuma}>
                               {rSalariu.puncteStabilitate.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} pt
                             </td>
                           </tr>
                           <tr>
-                            <th scope="row" className={`${celulaIndicator} font-normal`}>Puncte × valoarea punctului ({rSalariu.vpr} lei)</th>
+                            <th scope="row" className={`${celulaIndicator} font-normal`}>Total puncte</th>
                             <td className={celulaSuma}>
                               {rSalariu.totalPuncte.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} pt
                             </td>
@@ -656,13 +654,13 @@ export default function CalculatorPensie() {
                       {rPuncte && (
                         <>
                           <tr>
-                            <th scope="row" className={`${celulaIndicator} font-normal`}>Puncte totale (contributive + stabilitate)</th>
+                            <th scope="row" className={`${celulaIndicator} font-normal`}>Total puncte</th>
                             <td className={celulaSuma}>
                               {rPuncte.totalPuncte.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} pt
                             </td>
                           </tr>
                           <tr>
-                            <th scope="row" className={`${celulaIndicator} font-normal`}>Din care puncte de stabilitate</th>
+                            <th scope="row" className={`${celulaIndicator} font-normal`}>Din care stabilitate</th>
                             <td className={celulaSuma}>
                               {rPuncte.puncteStabilitate.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} pt
                             </td>
@@ -670,16 +668,16 @@ export default function CalculatorPensie() {
                         </>
                       )}
                       <RandRezultat
-                        eticheta={rSalariu?.aplicaPensieMinima ? "Pensie brută (completată la pensia minimă)" : "Pensie brută"}
+                        eticheta="Pensie brută"
                         valoare={rNet?.pensieBruta}
                       />
                       <RandRezultat
-                        eticheta={`CASS (10% peste ${fmt(PLAFON_TAXARE_PENSIE)} lei)`}
+                        eticheta="CASS, sănătate (10%)"
                         valoare={rNet?.cass}
                         retinere
                       />
                       <RandRezultat
-                        eticheta={`Impozit pe venit (10% peste ${fmt(PLAFON_TAXARE_PENSIE)} lei − CASS)`}
+                        eticheta="Impozit pe venit (10%)"
                         valoare={rNet?.impozit}
                         retinere
                       />
@@ -709,6 +707,8 @@ export default function CalculatorPensie() {
                         Punctaj anual estimat: {fmt(rSalariu.salariuBrut)} ÷ {fmt(rSalariu.castigMediuBrut)}
                         {rSalariu.participaPilon2 ? " × 0,81 (ajustare Pilon II)" : ""} ={" "}
                         <strong>{rSalariu.punctAnual.toLocaleString("ro-RO", { maximumFractionDigits: 3 })} pt/an</strong>.
+                        {rSalariu.puncteAsimilate > 0 ? " Punctele contributive le cuprind și pe cele asimilate." : ""} Fiecare punct valorează{" "}
+                        {rSalariu.vpr} lei, iar punctele de stabilitate se dau pentru anii lucrați peste 25.
                         {rSalariu.aplicaPensieMinima
                           ? ` Din puncte rezultă ${fmt(rSalariu.pensieBrutaCalculata)} lei, dar statul completează până la indemnizația socială minimă de ${fmt(PENSIE_MINIMA_2026)} lei.`
                           : ""}
@@ -736,7 +736,7 @@ export default function CalculatorPensie() {
                     <colgroup><col /><col className="w-40 sm:w-48" /></colgroup>
                     <thead>
                       <tr className="bg-canvas">
-                        <th scope="col" className={`${celulaIndicator} font-medium`}>Criteriu legal (Anexa nr. 5)</th>
+                        <th scope="col" className={`${celulaIndicator} font-medium`}>Criteriu</th>
                         <th scope="col" className={`${celulaSuma} font-medium`}>Rezultat</th>
                       </tr>
                     </thead>
@@ -749,26 +749,28 @@ export default function CalculatorPensie() {
                       </tr>
                       {rVarsta && rVarsta.reducereCopiiLuni > 0 && (
                         <tr>
-                          <th scope="row" className={`${celulaIndicator} font-normal`}>Reducere mame (art. 51)</th>
+                          <th scope="row" className={`${celulaIndicator} font-normal`}>Reducere pentru copii</th>
                           <td className={celulaSuma}>− {rVarsta.reducereCopiiLuni} luni</td>
                         </tr>
                       )}
                       <tr>
-                        <th scope="row" className={`${celulaIndicator} font-normal`}>Stagiu complet / minim</th>
+                        <th scope="row" className={`${celulaIndicator} font-normal`}>Stagiu complet</th>
                         <td className={celulaSuma}>
-                          {rVarsta
-                            ? `${formatAniLuni(rVarsta.stagiuCompletAni, rVarsta.stagiuCompletLuni)} / ${rVarsta.stagiuMinimAni} ani`
-                            : "—"}
+                          {rVarsta ? formatAniLuni(rVarsta.stagiuCompletAni, rVarsta.stagiuCompletLuni) : "—"}
                         </td>
                       </tr>
                       <tr>
-                        <th scope="row" className={`${celulaIndicator} font-normal`}>Pensie anticipată (cu stagiu complet)</th>
+                        <th scope="row" className={`${celulaIndicator} font-normal`}>Stagiu minim</th>
+                        <td className={celulaSuma}>{rVarsta ? `${rVarsta.stagiuMinimAni} ani` : "—"}</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className={`${celulaIndicator} font-normal`}>Pensie anticipată</th>
                         <td className={celulaSuma}>
                           {rVarsta ? `din ${LUNI[rVarsta.lunaPensionare - 1]} ${rVarsta.anPensionare - 5}` : "—"}
                         </td>
                       </tr>
                       <tr className="bg-stone-900 font-bold text-white">
-                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Luna pensionării standard</th>
+                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Te pensionezi în</th>
                         <td className="px-3 py-3 text-right whitespace-nowrap">
                           {rVarsta ? (
                             <span className="marcaj">
@@ -785,6 +787,7 @@ export default function CalculatorPensie() {
 
                 {rVarsta && (
                   <p className="mt-3 text-xs text-stone-600">
+                    Vârsta și stagiul sunt din Anexa nr. 5 la Legea 360/2023.{" "}
                     {rVarsta.reducereCopiiLuni > 0
                       ? `Cu reducerea de ${rVarsta.reducereCopiiLuni} luni pentru copii, vârsta efectivă devine ${formatAniLuni(rVarsta.varstaEfectivaAni, rVarsta.varstaEfectivaLuni)} (condiționată de realizarea stagiului complet de cotizare contributiv). `
                       : ""}

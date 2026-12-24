@@ -11,27 +11,41 @@ heroAlt: "Calendar, certificat medical, termometru și monede, ilustrație pentr
 
 ## Tabel complet: codurile de indemnizație (01–17) și procentele 2026
 
-Rubrica **„Cod indemnizație”** de pe certificat stabilește procentul din baza de calcul, cine plătește și dacă se aplică excepții la stagiul minim sau la prima zi neplătită:
+Rubrica **„Cod indemnizație”** de pe certificat stabilește procentul din baza de calcul, cine plătește și ce taxe se rețin:
 
-| Cod | Tip de concediu medical | Procent din baza de calcul | Cine plătește / reguli cheie |
-|---|---|---:|---|
-| 01 | Boală obișnuită sau accident în afara muncii | 55% / 65% / 75% (după durată) | Prima zi neplătită (2026–2027); zilele 2–6 firma, apoi FNUASS |
-| 02 | Accident în timpul deplasării la/de la muncă | 80% (100% dacă e urgență) | Primele 3 zile angajator, apoi fond accidente de muncă |
-| 03 | Accident de muncă | 80% (100% dacă e urgență) | Primele 3 zile angajator, apoi fond accidente de muncă |
-| 04 | Boală profesională | 80% (100% dacă e urgență) | Primele 3 zile angajator, apoi fond accidente de muncă |
-| 05 | Boală infectocontagioasă din grupa A | 100% | Integral FNUASS; fără stagiu minim |
-| 06 | Urgență medico-chirurgicală | 100% | Cel mult 5 zile fără internare; fără stagiu minim; scutit de CASS |
-| 07 | Carantină | 100% | Integral FNUASS (în baza deciziei DSP) |
-| 08 | Sarcină și lăuzie (maternitate) | 85% | Integral FNUASS (126 zile); fără zi neplătită; scutit de CASS și impozit |
-| 09 | Îngrijirea copilului bolnav | 85% | Integral FNUASS (45 / 90 zile); scutit de CASS și impozit |
-| 10 | Reducerea cu 1/4 a timpului de muncă | max. 25% | Diferența de salariu, max. 90 zile în ultimele 12 luni (FNUASS) |
-| 11 | Trecerea temporară în altă muncă | max. 25% | Diferența de salariu, max. 90 zile în ultimele 12 luni (FNUASS) |
-| 12 | Tuberculoză | 100% | Integral FNUASS pe durata tratamentului (1–1,5 ani); fără stagiu minim |
-| 13 | Boală cardiovasculară (lista CNAS) | 75% | Zilele 2–6 firma, apoi FNUASS (până la 1 an în 2 ani) |
-| 14 | Neoplazii (cancer), SIDA | 100% | Integral FNUASS (1–1,5 ani); fără stagiu minim |
-| 15 | Risc maternal | 75% | Integral FNUASS (120 zile); fără zi neplătită și fără stagiu minim |
-| 16 | Unele tipuri de arsuri (inclusiv recuperare) | 100% | Integral FNUASS; fără stagiu minim |
-| 17 | Îngrijirea pacientului cu afecțiuni oncologice | 85% | Integral FNUASS; fără zi neplătită; scutit de CASS și impozit |
+| Cod | Tip de concediu | Procent |
+|---|---|---:|
+| 01 | Boală obișnuită sau accident în afara muncii | 55–75% |
+| 02 | Accident în drum spre muncă sau spre casă | 80% |
+| 03 | Accident de muncă | 80% |
+| 04 | Boală profesională | 80% |
+| 05 | Boală infectocontagioasă din grupa A | 100% |
+| 06 | Urgență medico-chirurgicală | 100% |
+| 07 | Carantină | 100% |
+| 08 | Sarcină și lăuzie (maternitate) | 85% |
+| 09 | Îngrijirea copilului bolnav | 85% |
+| 10 | Reducerea cu un sfert a timpului de muncă | max. 25% |
+| 11 | Trecerea temporară în altă muncă | max. 25% |
+| 12 | Tuberculoză | 100% |
+| 13 | Boală cardiovasculară din lista CNAS | 75% |
+| 14 | Cancer, SIDA | 100% |
+| 15 | Risc maternal | 75% |
+| 16 | Unele tipuri de arsuri, inclusiv recuperarea | 100% |
+| 17 | Îngrijirea pacientului cu afecțiuni oncologice | 85% |
+
+La codul 01, procentul depinde de câte zile ține boala, cum vezi mai jos. La codurile 02, 03 și 04 urcă la 100% dacă e urgență medico-chirurgicală.
+
+**Cine plătește:**
+- codurile 01 și 13: firma, zilele 2–6, apoi statul, prin fondul de sănătate (FNUASS);
+- codurile 02, 03 și 04: firma, primele 3 zile, apoi fondul de accidente de muncă;
+- codurile 05, 07, 08, 09, 12, 14, 15, 16 și 17: statul, de la prima zi;
+- codurile 10 și 11: statul acoperă diferența de salariu, cel mult 90 de zile în 12 luni.
+
+**Cât poate dura:** maternitatea are 126 de zile, riscul maternal 120, îngrijirea copilului bolnav 45 sau 90. Tuberculoza, cancerul și SIDA ajung la 1–1,5 ani, iar bolile cardiovasculare din listă la un an în ultimii doi.
+
+**Fără stagiu minim de asigurare:** codurile 05, 06, 12, 14, 15 și 16.
+
+**Taxe:** la codurile 08, 09 și 17 nu se rețin nici CASS, nici impozit. La codul 06 nu se reține CASS.
 
 Codul 06 nu acoperă orice concediu de după o operație. Încadrarea o face medicul, iar o urgență fără internare se dă pe acest cod cel mult 5 zile. Dacă boala continuă, prelungirea trece pe alt cod.
 
@@ -56,7 +70,7 @@ Rubrica **„Cod diagnostic”** folosește clasificarea oficială cu 999 de cod
 
 La codul 01, procentul depinde de durata totală a episodului de boală (nu de fiecare certificat separat):
 
-| Durata episodului | Procent brut din baza de calcul |
+| Durata episodului | Procent |
 |---|---:|
 | până la 7 zile | 55% |
 | între 8 și 14 zile | 65% |

@@ -10,7 +10,7 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { ANI_CALENDAR, pasteOrtodox, sarbatoriAn } from "@/lib/sarbatori";
 import { interval, puntiAn, sarbatoriIntre, weekenduriPrelungite, zile, ZI_MS, type Minivacanta, type Punte } from "@/lib/punti";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { DOAR_INGUST, DOAR_LAT } from "@/app/components/TabelArticol";
 import UrmatoareaZiLibera from "@/app/components/UrmatoareaZiLibera";
 import CalendarAn, { type CelulaZi, type LunaCalendar } from "@/app/components/CalendarAn";
 import DescarcaZileLibere from "@/app/components/DescarcaZileLibere";
@@ -30,12 +30,19 @@ const PUBLICAT: Partial<Record<AnZileLibere, string>> = { 2026: "2026-05-19", 20
 // Zilele lucrătoare date libere personalului bugetar prin HG nr. 1.060/2026, cu pauza
 // care iese împreună cu sărbătorile și weekendul alăturat.
 const ZILE_BUGETARI_2027 = [
-  { zi: "Vineri, 8 ianuarie", pauza: "6–10 ianuarie, 5 zile (Boboteaza și Sfântul Ioan)" },
-  { zi: "Luni, 31 mai", pauza: "29 mai – 1 iunie, 4 zile (Ziua Copilului)" },
-  { zi: "Luni, 29 noiembrie", pauza: "27 noiembrie – 1 decembrie, 5 zile (Sfântul Andrei și Ziua Națională)" },
+  { zi: "8 ianuarie", pauza: "6–10 ianuarie", zile: 5 },
+  { zi: "31 mai", pauza: "29 mai – 1 iunie", zile: 4 },
+  { zi: "29 noiembrie", pauza: "27 nov. – 1 dec.", zile: 5 },
 ] as const;
 
+// Zilele din 2027 despre care oamenii întreabă în Google „e zi liberă?” (Search Console,
+// 26 noiembrie – 24 decembrie 2026). Răspunsul se calculează din calendarul legal și din
+// zilele bugetarilor, nu se scrie de mână.
+const ZILE_INTREBATE_2027 = ["1-4", "1-5", "1-8", "4-30", "5-4", "5-31", "6-21", "11-29", "12-24", "12-31"];
+const LIBERE_LA_STAT_2027 = new Set(["1-8", "5-31", "11-29"]);
+
 const LUNI_NUME = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
+const LUNI_SCURT = ["ian.", "feb.", "mar.", "apr.", "mai", "iun.", "iul.", "aug.", "sept.", "oct.", "nov.", "dec."];
 const ZILE_LUNG = ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă", "duminică"];
 const NUMERE = ["Niciuna", "Una", "Două", "Trei", "Patru", "Cinci", "Șase", "Șapte", "Opt"];
 
@@ -60,10 +67,10 @@ export function metadataZileLibere(an: AnZileLibere): Metadata {
   const descriere = `Calendar ${an} cu datele sărbătorilor legale și zilele de concediu propuse pentru minivacanțe.`;
   const description =
     an === 2027
-      ? "Zile libere 2027 în România: cele 17 sărbători legale pe date și zile, calendarul pe luni, minivacanțele și zilele date bugetarilor, inclusiv 8 ianuarie."
+      ? "8 ianuarie 2027 e zi liberă la stat, nu și la privat. Vezi cele 17 sărbători legale din 2027, pe zile, și ce concediu îți iei pentru minivacanțe."
       : `Zile libere ${an} în România: sărbătorile legale pe date și zile ale săptămânii, calendarul pe luni și minivacanțele, cu zilele de concediu propuse.`;
   return {
-    title: { absolute: `Zile libere ${an}: calendarul sărbătorilor legale` },
+    title: { absolute: an === 2027 ? "Zile libere 2027: calendar, minivacanțe și 8 ianuarie" : `Zile libere ${an}: calendarul sărbătorilor legale` },
     // Construită ca descrierea de la zile lucrătoare (proprietar, 27 sept. 2026, varianta B).
     description,
     alternates: { canonical: `https://salariile.ro${cale(an)}` },
@@ -260,7 +267,7 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
                 {" "}Bugetarii mai au liber, cu recuperare, pe{" "}
                 <a href="#bugetari" className="font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">
                   8 ianuarie, 31 mai și 29 noiembrie
-                </a>.
+                </a>. La privat sunt zile lucrătoare.
               </>
             ) : null}
           </p>
@@ -272,15 +279,13 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
           <div className="md:grid md:grid-cols-5 md:gap-6">
           <div className="md:col-span-3">
 
-            {/* Pe telefon două coloane: data cu ziua săptămânii dedesubt și sărbătoarea,
-                care primește tot restul lățimii. Cu trei coloane înguste, numele lungi
-                treceau pe două-trei rânduri și rândurile ieșeau inegale. De la `lg` în sus,
-                ziua are coloana ei. */}
+            {/* Fiecare sărbătoare stă pe un singur rând, și pe telefon (proprietar, 24 decembrie
+                2026): luna și ziua se scurtează când tabelul e îngust, nu trec dedesubt. */}
             <TabelArticol>
               <thead>
                 <tr>
-                  <th scope="col" className="w-32 lg:w-auto">Data</th>
-                  <th scope="col" className="hidden lg:table-cell">Ziua</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Ziua</th>
                   <th scope="col">Sărbătoarea</th>
                 </tr>
               </thead>
@@ -290,10 +295,10 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
                   return (
                     <tr key={`${h.m}-${h.d}`}>
                       <th scope="row" className={`whitespace-nowrap align-top ${h.weekend ? "!font-normal !text-stone-600" : "!font-semibold"}`}>
-                        {h.d} {LUNI_NUME[h.m - 1].toLowerCase()}
-                        <span className="mt-0.5 block text-xs font-normal text-stone-600 lg:hidden">{h.zi}</span>
+                        {h.d} <span className={DOAR_LAT}>{LUNI_NUME[h.m - 1].toLowerCase()}</span>
+                        <span className={DOAR_INGUST}>{LUNI_SCURT[h.m - 1]}</span>
                       </th>
-                      <td className={`hidden align-top lg:table-cell ${ton}`}>{h.zi}</td>
+                      <td className={`align-top ${ton}`}>{h.zi}</td>
                       <td className={`align-top ${ton}`}>{h.nume}</td>
                     </tr>
                   );
@@ -329,7 +334,8 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
               Stă imediat după calendar: din 14 decembrie 2026, „8 ianuarie 2027 zi liberă” e
               cea mai frecventă căutare care ajunge pe pagină, iar răspunsul diferă la stat și la privat. */}
           {an === 2027 ? (
-            <div id="bugetari" className={`${SEPARATOR_SECTIUNE} max-w-3xl scroll-mt-24`}>
+            <div id="bugetari" className={`${SEPARATOR_SECTIUNE} scroll-mt-24 md:grid md:grid-cols-5 md:gap-6`}>
+              <div className="md:col-span-3">
               <h2 className={TITLU_SECTIUNE}>8 ianuarie 2027 e zi liberă doar pentru bugetari</h2>
               <p className="mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
                 Dacă lucrezi la stat, vineri, 8 ianuarie, ai liber și faci cinci zile la rând, cu Boboteaza, Sfântul Ioan
@@ -338,14 +344,24 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
               <p className="mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
                 Guvernul a dat bugetarilor trei astfel de zile în 2027:
               </p>
-              <ul className="mt-5 divide-y divide-stone-200 rounded-md border border-stone-200 bg-surface">
-                {ZILE_BUGETARI_2027.map((z) => (
-                  <li key={z.zi} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
-                    <span className="font-semibold text-stone-900">{z.zi}</span>
-                    <span className="text-stone-700 sm:text-right">{z.pauza}</span>
-                  </li>
-                ))}
-              </ul>
+              <TabelArticol tableClassName="[&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
+                <thead>
+                  <tr>
+                    <th scope="col">Zi liberă</th>
+                    <th scope="col">Toată pauza</th>
+                    <th scope="col" className="text-right">Zile</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ZILE_BUGETARI_2027.map((z) => (
+                    <tr key={z.zi}>
+                      <th scope="row">{z.zi}</th>
+                      <td>{z.pauza}</td>
+                      <td className="text-right">{z.zile}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </TabelArticol>
               <p className="mt-5 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
                 Orele se recuperează: fiecare instituție prelungește programul în alte zile, după propria planificare.
                 Rămân la lucru cei din locurile unde activitatea nu se poate opri, judecătorii și personalul
@@ -360,6 +376,35 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
                 <a href="https://legislatie.just.ro/Public/DetaliiDocument/317368" target="_blank" rel="noopener">HG nr. 1.060/2026</a>,
                 publicată în Monitorul Oficial nr. 1043 din 21 decembrie 2026.
               </p>
+              </div>
+              <div className="mt-8 md:col-span-2 md:mt-0">
+                <h2 className={TITLU_CARD}>E zi liberă sau nu?</h2>
+                <TabelArticol tableClassName="[&_td]:whitespace-nowrap [&_th]:whitespace-nowrap md:max-lg:[&_td]:px-2! md:max-lg:[&_th]:px-2!">
+                  <thead>
+                    <tr>
+                      <th scope="col">Data</th>
+                      <th scope="col">Ziua</th>
+                      <th scope="col">Stat</th>
+                      <th scope="col">Privat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ZILE_INTREBATE_2027.map((cheie) => {
+                      const [m, d] = cheie.split("-").map(Number);
+                      const legala = lista.some((h) => h.m === m && h.d === d);
+                      const stat = legala || LIBERE_LA_STAT_2027.has(cheie);
+                      return (
+                        <tr key={cheie}>
+                          <th scope="row">{d} {LUNI_SCURT[m - 1]}</th>
+                          <td>{ZILE_LUNG[dowMonday(an, m - 1, d)]}</td>
+                          <td className={stat ? "font-semibold text-stone-900" : ""}>{stat ? "da" : "nu"}</td>
+                          <td className={legala ? "font-semibold text-stone-900" : ""}>{legala ? "da" : "nu"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </TabelArticol>
+              </div>
             </div>
           ) : null}
 
@@ -367,11 +412,9 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
           {ZILE_LUCRATOARE.has(an) ? (
             <div className={`${SEPARATOR_SECTIUNE}`}>
               <div className={`${card} max-w-3xl`}>
-                <p className="text-xs font-medium uppercase tracking-wide text-stone-600">Tabel separat</p>
-                <h2 className={`mt-2 ${TITLU_CARD}`}>Ai nevoie de zilele și orele lucrătoare pe lună?</h2>
+                <h2 className={TITLU_CARD}>Zilele lucrătoare din {an}, pe luni</h2>
                 <p className="mt-2 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
-                  Pagina dedicată centralizează pentru fiecare lună numărul de zile lucrătoare și orele de lucru,
-                  plus totalurile anuale. Aici păstrăm calendarul sărbătorilor și al minivacanțelor.
+                  Câte zile și câte ore se lucrează în fiecare lună, plus totalul anului.
                 </p>
                 <Link
                   href={`/zile-lucratoare-${an}`}

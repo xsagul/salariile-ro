@@ -4,6 +4,7 @@ import { useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   MAXIM_ICC_BRUT,
   MINIM_ICC_BRUT,
@@ -20,9 +21,6 @@ const suma = (n: number | undefined, semn = "") => (n === undefined ? "—" : `$
 
 const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 const COPII = [
   { valoare: 1, eticheta: "1 copil" },
@@ -221,14 +219,14 @@ export default function CalculatorCrestereCopil() {
                   </tr>
                 </thead>
                 <tbody>
-                  <RandRezultat eticheta="Indemnizație brută (85%)" valoare={r?.brutBaza} />
+                  <RandRezultat eticheta="Indemnizație brută" valoare={r?.brutBaza} />
                   {r && r.numarCopii > 1 && (
                     <RandRezultat eticheta={`Majorare ${r.numarCopii} copii`} valoare={r.suplimentMultipluBrut} />
                   )}
-                  <RandRezultat eticheta="CASS (sănătate, 10%)" valoare={r?.cass} retinere />
-                  <RandRezultat eticheta="Impozit pe venit și CAS" valoare={r ? 0 : undefined} />
+                  <RandRezultat eticheta="CASS, sănătate (10%)" valoare={r?.cass} retinere />
+                  <RandRezultat eticheta="Impozit și CAS" valoare={r ? 0 : undefined} />
                   <tr className="bg-stone-900 font-bold text-white">
-                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești pe card, lunar</th>
+                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești pe lună</th>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
                       {r ? <span className="marcaj">{suma(r.netLunar)}</span> : "—"}
                     </td>
@@ -246,11 +244,11 @@ export default function CalculatorCrestereCopil() {
                     <td className={celulaSuma}>{r ? `${r.durataAni} ani` : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Stimulent întoarcere sub 6 luni</th>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Stimulent sub 6 luni</th>
                     <td className={celulaSuma}>{r ? `${fmt(STIMULENT_SUB_6_LUNI)} lei` : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} border-b-0 font-normal`}>Stimulent întoarcere după 6 luni</th>
+                    <th scope="row" className={`${celulaIndicator} border-b-0 font-normal`}>Stimulent după 6 luni</th>
                     <td className={`${celulaSuma} border-b-0`}>{r ? `${fmt(STIMULENT_DUPA_6_LUNI)} lei` : "—"}</td>
                   </tr>
                 </tbody>
@@ -267,6 +265,10 @@ export default function CalculatorCrestereCopil() {
                     : r.plafonatMinim
                       ? `, ridicat la minimul de ${fmt(MINIM_ICC_BRUT)} lei.`
                       : "."}
+                </p>
+                <p className="mb-2">
+                  Stimulentul îl primești lunar dacă te întorci la muncă mai devreme: {fmt(STIMULENT_SUB_6_LUNI)} lei dacă revii înainte ca
+                  cel mic să împlinească 6 luni{handicap ? " (1 an pentru copilul cu handicap)" : ""}, {fmt(STIMULENT_DUPA_6_LUNI)} lei dacă revii după.
                 </p>
                 <p>Cel puțin {r.luniCelalaltParinte} luni din concediu îi revin celuilalt părinte, dacă are stagiul legal.</p>
               </details>

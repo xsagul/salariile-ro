@@ -5,6 +5,7 @@ import CampData from "@/app/components/CampData";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   CASTIG_MEDIU_BASS,
   CODURI_CONCEDIU_MEDICAL,
@@ -27,9 +28,6 @@ const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 const controlBox =
   "w-full min-w-0 rounded border border-stone-300 bg-surface px-3 py-2 text-base text-stone-900 outline-none transition focus:border-stone-400 focus:shadow-[0_0_6px_rgba(28,25,23,0.12)] sm:text-sm";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 type DateMedical = {
   venit: string;
@@ -333,7 +331,7 @@ export default function CalculatorConcediuMedical() {
                 </thead>
                 <tbody>
                   <RandRezultat
-                    eticheta={r ? `Indemnizație brută (${Math.round(r.procent * 100)}%, ${zile(r.zilePlatite)} plătite)` : "Indemnizație brută"}
+                    eticheta="Indemnizație brută"
                     valoare={r?.indemnizatieBruta}
                   />
                   <RandRezultat eticheta="Pensie (CAS)" valoare={r?.cas} retinere />
@@ -354,11 +352,11 @@ export default function CalculatorConcediuMedical() {
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <tbody>
                   <RandRezultat
-                    eticheta={r ? `Plătește firma, pentru ${zile(r.zileAngajator)}` : "Plătește firma"}
+                    eticheta={r ? `Firma, pentru ${zile(r.zileAngajator)}` : "Plătește firma"}
                     valoare={r?.brutAngajator}
                   />
                   <RandRezultat
-                    eticheta={r ? `Plătește statul, pentru ${zile(r.zileFnuass)}` : "Plătește statul"}
+                    eticheta={r ? `Statul, pentru ${zile(r.zileFnuass)}` : "Plătește statul"}
                     valoare={r?.brutFnuass}
                     ultim
                   />
@@ -370,7 +368,7 @@ export default function CalculatorConcediuMedical() {
               <details className="mt-3 text-sm text-stone-600">
                 <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
                 <p className="mb-2">
-                  Baza pe zi e {r.bazaZilnica.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei: venitul pe 6 luni împărțit la cele {r.zileLucratoare6Luni} de zile lucrătoare din ele.{" "}
+                  Indemnizația e {Math.round(r.procent * 100)}% din baza pe zi, pentru {zile(r.zilePlatite)}. Baza pe zi e {r.bazaZilnica.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei: venitul pe 6 luni împărțit la cele {r.zileLucratoare6Luni} de zile lucrătoare din ele.{" "}
                   {r.zileNeplatite ? "Prima zi lucrătoare nu se plătește." : "Toate zilele lucrătoare se plătesc."}
                 </p>
                 <p className="mb-2">

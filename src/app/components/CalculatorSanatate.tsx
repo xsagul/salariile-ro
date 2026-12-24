@@ -32,20 +32,20 @@ import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 
-function Row({ label, value, sub, neg, bold, ultim, temei }: {
+function Row({ label, value, sub, neg, bold, ultim }: {
   label: string; value: string | null; sub?: boolean; neg?: boolean;
-  bold?: boolean; ultim?: boolean; temei?: string;
+  bold?: boolean; ultim?: boolean;
 }) {
   const b = ultim ? "" : "border-b ";
   return (
     <tr>
-      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "pl-4 sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
+      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
         {label}
-        {temei ? <span className="mt-0.5 block text-xs text-stone-600">{temei}</span> : null}
       </td>
       <td className={`${b}border-stone-300 px-3 py-3 text-right tabular-nums whitespace-nowrap ${bold ? "font-bold text-stone-900" : ""}`}>
         {value === null ? "–" : `${neg ? "− " : ""}${value} lei`}
@@ -201,12 +201,12 @@ export default function CalculatorSanatate({ meserii }: { meserii: MeserieSanata
         <h2 className={colHeader}>Rezultatul</h2>
 
         <div className="overflow-hidden rounded border border-stone-300">
-          <table className="w-full table-auto border-collapse text-sm text-stone-700 [&_td]:align-middle [&_th]:align-middle sm:table-fixed">
+          <table className={tabelRezultat}>
             <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
             <thead>
               <tr>
                 <th className="border-b border-r border-b-stone-300 border-r-stone-300 bg-canvas px-3 py-3 text-left text-sm font-medium text-stone-700">
-                  Element de salarizare
+                  Element
                 </th>
                 <th className="border-b border-stone-300 bg-canvas px-3 py-3 text-right text-sm font-medium text-stone-700">
                   Sumă
@@ -215,26 +215,24 @@ export default function CalculatorSanatate({ meserii }: { meserii: MeserieSanata
             </thead>
             <tbody>
               <Row
-                label="Salariu de bază din grilă (gradația 0)"
+                label="Salariu din grilă"
                 value={r ? fmt(r.salariuGrila) : null}
-                temei="Legea 153/2017, Anexa nr. II"
               />
               <Row
-                label={r ? `Gradația ${r.gradatie} de vechime în muncă` : "Gradația de vechime în muncă"}
+                label={r ? `Adaos gradația ${r.gradatie}` : "Adaos de gradație"}
                 value={sporGradatie === null ? null : fmt(sporGradatie)}
                 sub
-                temei="art. 10 alin. (4) — cotele se compun, nu se adună"
               />
-              <Row label="Salariul de bază deținut" value={r ? fmt(r.salariuDeBaza) : null} bold />
+              <Row label="Salariu de bază" value={r ? fmt(r.salariuDeBaza) : null} bold />
 
               {(r?.linii ?? []).map((l) => (
-                <Row key={l.eticheta} label={l.eticheta} value={fmt(l.suma)} sub temei={l.temei} />
+                <Row key={l.eticheta} label={l.eticheta} value={fmt(l.suma)} sub />
               ))}
 
               <Row label="Brut total" value={r ? fmt(r.brutTotal) : null} bold />
-              <Row label="CAS 25%" value={r ? fmt(r.fiscal.cas) : null} sub neg />
-              <Row label="CASS 10%" value={r ? fmt(r.fiscal.cass) : null} sub neg />
-              <Row label="Impozit pe venit 10%" value={r ? fmt(r.fiscal.impozit) : null} sub neg />
+              <Row label="CAS, pensie (25%)" value={r ? fmt(r.fiscal.cas) : null} sub neg />
+              <Row label="CASS, sănătate (10%)" value={r ? fmt(r.fiscal.cass) : null} sub neg />
+              <Row label="Impozit pe venit (10%)" value={r ? fmt(r.fiscal.impozit) : null} sub neg />
               <tr className="bg-stone-900 font-bold text-white">
                 <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Salariu net</th>
                 <td className="px-3 py-3 text-right tabular-nums whitespace-nowrap">
@@ -244,6 +242,21 @@ export default function CalculatorSanatate({ meserii }: { meserii: MeserieSanata
             </tbody>
           </table>
         </div>
+
+        {r ? (
+          <details className="mt-3 text-sm text-stone-600">
+            <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
+            <p className="mb-2">
+              Salariul din grilă este cel de la gradația 0, din Legea 153/2017, Anexa nr. II. Gradația de vechime se adaugă după
+              art. 10 alin. (4): cotele se compun, nu se adună.
+            </p>
+            {r.linii.map((l) => (
+              <p key={l.eticheta} className="mb-2">
+                {l.eticheta}: {l.temei}.
+              </p>
+            ))}
+          </details>
+        ) : null}
 
         {r?.hranaPesteplafon ? (
           <p className="mt-4 rounded border border-stone-300 bg-canvas p-3 text-sm text-stone-700">

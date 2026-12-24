@@ -10,6 +10,7 @@ import { useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import {
@@ -25,9 +26,6 @@ import {
 
 const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 type AlegereCota = "standard" | "redusa" | "alta";
 
@@ -42,13 +40,12 @@ const COTE: { valoare: AlegereCota; eticheta: string; detaliu?: string }[] = [
   { valoare: "alta", eticheta: "Altă cotă" },
 ];
 
-function Rand({ eticheta, valoare, sub, inversat, ultim, calcul }: {
+function Rand({ eticheta, valoare, sub, inversat, ultim }: {
   eticheta: string;
   valoare: string | null;
   sub?: boolean;
   inversat?: boolean;
   ultim?: boolean;
-  calcul?: string;
 }) {
   if (inversat) {
     return (
@@ -65,9 +62,8 @@ function Rand({ eticheta, valoare, sub, inversat, ultim, calcul }: {
   const b = ultim ? "border-b-0 " : "";
   return (
     <tr>
-      <th scope="row" className={`${b}${celulaIndicator} font-normal ${sub ? "pl-4 sm:pl-8" : ""}`}>
+      <th scope="row" className={`${b}${celulaIndicator} font-normal ${sub ? "sm:pl-8" : ""}`}>
         {eticheta}
-        {calcul ? <span className="mt-0.5 block text-xs tabular-nums text-stone-600">{calcul}</span> : null}
       </th>
       <td className={`${b}${celulaSuma}`}>
         {valoare ?? "—"}
@@ -264,7 +260,6 @@ export default function CalculatorTva() {
                   eticheta={cota ? `TVA ${cota}%` : "TVA"}
                   valoare={r ? `${formatBani(r.tva)} lei` : null}
                   sub
-                  calcul={calculTva}
                 />
                 <Rand
                   eticheta="Preț cu TVA"
@@ -275,6 +270,12 @@ export default function CalculatorTva() {
               </tbody>
             </table>
           </div>
+
+          {r ? (
+            <p className="mt-3 text-sm tabular-nums text-stone-600">
+              Calculul TVA: {calculTva} = {formatBani(r.tva)} lei.
+            </p>
+          ) : null}
 
           {!r ? (
             <p className="mt-4 text-sm text-stone-600">

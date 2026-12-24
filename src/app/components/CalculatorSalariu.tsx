@@ -23,6 +23,7 @@ import { TEXTE, type Limba, type TexteCalculator } from "@/lib/calculator-texte"
 import { CURS_DATA, EUR_RON, converteste, cursVechi, inEuro, inLei, type Moneda } from "@/lib/curs";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { TITLU_PAGINA, SPATIU_JOS, SPATIU_SUS, SUB_BREADCRUMB, SUB_TITLU } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 
 type SelectOption = { v: number; l: string };
 
@@ -1339,7 +1340,7 @@ export default function CalculatorSalariu({
             <div className={stale ? "opacity-50 transition-opacity" : "transition-opacity"}>
               {/* Drepturi salariale */}
               <div className="overflow-hidden rounded border border-stone-300">
-                <table className="w-full table-auto border-collapse [&_td]:align-middle [&_th]:align-middle sm:table-fixed text-sm text-stone-700">
+                <table className={tabelRezultat}>
                   <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                   <thead>
                     <tr>
@@ -1354,32 +1355,32 @@ export default function CalculatorSalariu({
                     </tr>
                     {fluturasSnap && fluturasSnap.oreNorma > 0 && fluturasSnap.baza > 0 && (
                       <tr>
-                        <td className={`${cellL} text-stone-600`}>Ore standard ({fluturasSnap.oreNorma} ore/lună)</td>
+                        <td className={`${cellL} text-stone-600`}>Tarif orar, {fluturasSnap.oreNorma} ore</td>
                         <td className={`${cellR} text-stone-600`}>{(fluturasSnap.baza / fluturasSnap.oreNorma).toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei/oră</td>
                       </tr>
                     )}
                     {fluturasSnap && fluturasSnap.oreLucrate < fluturasSnap.oreNorma && (
                       <tr>
-                        <td className={`${cellL} pl-4 sm:pl-8`}>Venit realizat ({fluturasSnap.oreLucrate} din {fluturasSnap.oreNorma} ore)</td>
+                        <td className={`${cellL} sm:pl-8`}>Pentru {fluturasSnap.oreLucrate} ore lucrate</td>
                         <td className={cellR}>{fmt(fluturasSnap.bazaRealizata)}</td>
                       </tr>
                     )}
                     {fluturasSnap && fluturasSnap.plataSupl > 0 && (
                       <tr>
-                        <td className={`${cellL} pl-4 sm:pl-8`}>Ore suplimentare ({fluturasSnap.oreSupl} ore, spor {fluturasSnap.sporProc}%)</td>
+                        <td className={`${cellL} sm:pl-8`}>{fluturasSnap.oreSupl} ore în plus, +{fluturasSnap.sporProc}%</td>
                         <td className={cellR}>+ {fmt(fluturasSnap.plataSupl)}</td>
                       </tr>
                     )}
                     {fluturasSnap && fluturasSnap.fixe > 0 && (
                       <tr>
-                        <td className={`${cellL} pl-4 sm:pl-8`}>{t.sporuriPrimeRand}</td>
+                        <td className={`${cellL} sm:pl-8`}>{t.sporuriPrimeRand}</td>
                         <td className={cellR}>+ {fmt(fluturasSnap.fixe)}</td>
                       </tr>
                     )}
                     {rezAfisat.rez.tichete > 0 && (
                       <tr>
                         <td className={cellL}>
-                          Tichete de masă{(parseInt(nrTichete) || 0) > 0 && (parseInt(valoareTichet) || 0) > 0 ? ` (${parseInt(nrTichete)} × ${parseInt(valoareTichet)} lei)` : ""}
+                          {(parseInt(nrTichete) || 0) > 0 && (parseInt(valoareTichet) || 0) > 0 ? `Tichete, ${parseInt(nrTichete)} × ${parseInt(valoareTichet)} lei` : t.tichete}
                         </td>
                         <td className={cellR}>+ {fmt(rezAfisat.rez.tichete)}</td>
                       </tr>
@@ -1394,7 +1395,7 @@ export default function CalculatorSalariu({
 
               {/* Rețineri */}
               <div className="mt-3 overflow-hidden rounded border border-stone-300">
-                <table className="w-full table-auto border-collapse [&_td]:align-middle sm:table-fixed text-sm text-stone-700">
+                <table className={tabelRezultat}>
                   <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                   <tbody>
                     {rezAfisat.rez.facilitate > 0 && (
@@ -1404,7 +1405,7 @@ export default function CalculatorSalariu({
                       </tr>
                     )}
                     <tr>
-                      <td className={cellL}>CAS (pensii – 25%)</td>
+                      <td className={cellL}>{t.casPensii}</td>
                       <td className={cellR}>− {fmt(rezAfisat.rez.cas)}</td>
                     </tr>
                     <tr>
@@ -1431,7 +1432,7 @@ export default function CalculatorSalariu({
 
               {/* De plată */}
               <div className="mt-3 overflow-hidden rounded border border-stone-300">
-                <table className="w-full table-auto border-collapse [&_td]:align-middle sm:table-fixed text-sm text-stone-700">
+                <table className={tabelRezultat}>
                   <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                   <tbody>
                     <tr className="bg-stone-900">
@@ -1462,7 +1463,7 @@ export default function CalculatorSalariu({
           ) : rezAfisat ? (
             <div className={stale ? "opacity-50 transition-opacity" : "transition-opacity"}>
             <div className="overflow-hidden rounded border border-stone-300">
-              <table className="w-full table-auto border-collapse [&_td]:align-middle [&_th]:align-middle sm:table-fixed text-sm text-stone-700">
+              <table className={tabelRezultat}>
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <thead>
                   <tr>
@@ -1486,21 +1487,21 @@ export default function CalculatorSalariu({
                   )}
                   {rezAfisat.rez.facilitate > 0 && (
                     <tr>
-                      <td className={`${cellL} pl-4 sm:pl-8`}>{t.facilitateFiscala}</td>
+                      <td className={`${cellL} sm:pl-8`}>{t.facilitateFiscala}</td>
                       <td className={cellR}>{fmt(rezAfisat.rez.facilitate)}</td>
                     </tr>
                   )}
                   <tr>
-                    <td className={`${cellL} pl-4 sm:pl-8`}>{t.casPensii}</td>
+                    <td className={`${cellL} sm:pl-8`}>{t.casPensii}</td>
                     <td className={cellR}>− {fmt(rezAfisat.rez.cas)}</td>
                   </tr>
                   <tr>
-                    <td className={`${cellL} pl-4 sm:pl-8`}>{t.cassSanatate}</td>
+                    <td className={`${cellL} sm:pl-8`}>{t.cassSanatate}</td>
                     <td className={cellR}>− {fmt(rezAfisat.rez.cass)}</td>
                   </tr>
                   {rezAfisat.rez.deducerePersonala > 0 && (
                     <tr>
-                      <td className={`${cellL} pl-4 sm:pl-8`}>{t.deducereAplicata}</td>
+                      <td className={`${cellL} sm:pl-8`}>{t.deducereAplicata}</td>
                       <td className={cellR}>{fmt(rezAfisat.rez.deducerePersonala)}</td>
                     </tr>
                   )}
@@ -1541,7 +1542,7 @@ export default function CalculatorSalariu({
               <p className="mt-2 text-xs text-stone-600">{t.notaTichete}</p>
             )}
             <div className="mt-3 overflow-hidden rounded border border-stone-300">
-              <table className="w-full table-auto border-collapse [&_td]:align-middle [&_th]:align-middle sm:table-fixed text-sm text-stone-700">
+              <table className={tabelRezultat}>
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <tbody>
                   <tr>
@@ -1584,7 +1585,7 @@ export default function CalculatorSalariu({
                trei blocuri ca varianta calculată, cu antetul colorat ca pe homepage. */
             <div aria-hidden="true">
               <div className="overflow-hidden rounded border border-stone-300 text-stone-600">
-                <table className="w-full table-auto border-collapse [&_td]:align-middle [&_th]:align-middle sm:table-fixed text-sm">
+                <table className={tabelRezultat}>
                   <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                   <thead>
                     <tr>
@@ -1605,11 +1606,11 @@ export default function CalculatorSalariu({
                 </table>
               </div>
               <div className="mt-3 overflow-hidden rounded border border-stone-300 text-stone-600">
-                <table className="w-full table-auto border-collapse [&_td]:align-middle sm:table-fixed text-sm">
+                <table className={tabelRezultat}>
                   <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                   <tbody>
                     <tr>
-                      <td className={cellL}>CAS (pensii – 25%)</td>
+                      <td className={cellL}>{t.casPensii}</td>
                       <td className={cellR}>–</td>
                     </tr>
                     <tr>
@@ -1628,7 +1629,7 @@ export default function CalculatorSalariu({
                 </table>
               </div>
               <div className="mt-3 overflow-hidden rounded border border-stone-300 text-stone-600">
-                <table className="w-full table-auto border-collapse [&_td]:align-middle sm:table-fixed text-sm">
+                <table className={tabelRezultat}>
                   <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                   <tbody>
                     <tr className="bg-stone-900">
@@ -1646,7 +1647,7 @@ export default function CalculatorSalariu({
           ) : (
             <>
             <div className="overflow-hidden rounded border border-stone-300 text-stone-600" aria-hidden="true">
-              <table className="w-full table-auto border-collapse [&_td]:align-middle [&_th]:align-middle sm:table-fixed text-sm">
+              <table className={tabelRezultat}>
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <thead>
                   <tr>
@@ -1667,11 +1668,11 @@ export default function CalculatorSalariu({
                   </tr>
                   )}
                   <tr>
-                    <td className={`${cellL} pl-4 sm:pl-8`}>{t.casPensii}</td>
+                    <td className={`${cellL} sm:pl-8`}>{t.casPensii}</td>
                     <td className={cellR} aria-hidden="true">–</td>
                   </tr>
                   <tr>
-                    <td className={`${cellL} pl-4 sm:pl-8`}>{t.cassSanatate}</td>
+                    <td className={`${cellL} sm:pl-8`}>{t.cassSanatate}</td>
                     <td className={cellR} aria-hidden="true">–</td>
                   </tr>
                   <tr>
@@ -1697,7 +1698,7 @@ export default function CalculatorSalariu({
               </table>
             </div>
             <div className="mt-3 overflow-hidden rounded border border-stone-300 text-stone-600" aria-hidden="true">
-              <table className="w-full table-auto border-collapse [&_td]:align-middle [&_th]:align-middle sm:table-fixed text-sm">
+              <table className={tabelRezultat}>
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <tbody>
                   <tr>

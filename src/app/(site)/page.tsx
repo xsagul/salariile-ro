@@ -234,9 +234,11 @@ export default function Page() {
 
             </div>
 
-            {/* Rândul 2 – calculul invers, doar tabelul, pe toată lățimea. Formula e deja deasupra:
-                proprietarul a scos caseta care o repeta (24 decembrie 2026). */}
-            <div>
+            {/* Rândul 2 – calculul invers. Pe desktop ține aceeași împărțire 3/2 ca rândurile
+                vecine, nu se întinde pe tot ecranul (proprietar, 24 decembrie 2026). Caseta din
+                dreapta nu repetă formula de deasupra: spune ce face cine nu se potrivește în tabel. */}
+            <div className="md:grid md:grid-cols-5 md:gap-6">
+              <div className="md:col-span-3">
               <h2 className={`${SUB_TITLU_SECTIUNE} ${TITLU_SECTIUNE}`}>Ce salariu brut îți trebuie pentru netul dorit</h2>
               <TabelArticol numeric>
                 <thead>
@@ -259,6 +261,19 @@ export default function Page() {
               <p className="text-xs text-stone-600">
                 La locul de muncă de bază, fără tichete și fără persoane în întreținere.
               </p>
+              </div>
+
+              <aside className="mt-8 md:col-span-2 md:mt-0 md:self-start">
+                <div className="rounded-md border border-stone-200 bg-surface p-4 shadow-soft sm:p-6 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-stone-600">
+                  <h3 className="text-base font-bold tracking-[-0.01em] text-stone-900">Când tabelul nu ți se potrivește</h3>
+                  <ul className={`${SPATIU_TEXT_CARD} ${LISTA_CARD} text-stone-600`}>
+                    <li><Link href="/calculator-salariu-part-time">Lucrezi part-time.</Link> Firma poate plăti în plus contribuții până la nivelul salariului minim.</li>
+                    <li><Link href="/calculator-ore-suplimentare">Faci ore suplimentare.</Link> Dacă nu primești timp liber în schimb, ora se plătește cu cel puțin 75% în plus.</li>
+                    <li><Link href="/calculator-concediu-medical">Ai stat în medical.</Link> Zilele acelea se plătesc separat, ca indemnizație.</li>
+                    <li><Link href="/calculator-pfa">Ești pe PFA.</Link> Taxele se socotesc pe an, din venitul net.</li>
+                  </ul>
+                </div>
+              </aside>
             </div>
 
             <Reclama plasare="continut_jos" format="lat" />

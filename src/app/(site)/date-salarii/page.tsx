@@ -12,7 +12,7 @@ import {
 import { personSchema } from "@/lib/person";
 import { ogPage, SITE_URL, twPage } from "@/lib/seo";
 import BuletinSalarii from '@/app/components/BuletinSalarii';
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { DOAR_LAT } from "@/app/components/TabelArticol";
 import { ReclamaIntreSectiuni } from "@/app/components/Reclama";
 
 const PAGE_PATH = "/date-salarii";
@@ -213,7 +213,7 @@ export default function DateSalariiPage() {
                 <th scope="col">Indicator și perioadă</th>
                 <th scope="col">Brut (lei)</th>
                 <th scope="col">Net (lei)</th>
-                <th scope="col">Sursă</th>
+                <th scope="col" className={DOAR_LAT}>Sursă</th>
               </tr>
             </thead>
             <tbody>
@@ -235,7 +235,7 @@ export default function DateSalariiPage() {
                       {valueTypeLabels[record.net_value_type]}
                     </span>
                   </td>
-                  <td>
+                  <td className={DOAR_LAT}>
                     {record.source_ids.map((sourceId, index) => {
                       const source = SALARY_DATASET_SOURCES[sourceId];
                       return (

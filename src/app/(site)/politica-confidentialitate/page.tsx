@@ -117,7 +117,7 @@ export default function PoliticaConfidentialitatePage() {
             </ul>
             <h3 id="reclame">Reclamele Google AdSense</h3>
             <p>
-              Din 15 octombrie 2026, pe paginile de conținut și sub calculatoare se afișează reclame prin Google AdSense, marcate cu „Publicitate” (inclusiv formate discrete de tip ancoră jos, vinietă între pagini și laterale pe ecrane late), iar vizitatorii cu blocare de reclame pot vedea un mesaj opțional Google care poate fi închis. Reclamele nu apar în calculatoare, în formulare, în widgeturile pentru alte site-uri și pe paginile legale. Ce scrii în calculatoare nu ajunge la Google și nu influențează reclamele: sumele rămân în browser-ul tău.
+              Din 15 octombrie 2026, pe paginile de conținut și sub calculatoare se afișează reclame prin Google AdSense, marcate cu „Publicitate” (inclusiv formate discrete de tip ancoră jos și vinietă între pagini), iar vizitatorii cu blocare de reclame pot vedea un mesaj opțional Google care poate fi închis. Reclamele nu apar în calculatoare, în formulare, în widgeturile pentru alte site-uri și pe paginile legale. Ce scrii în calculatoare nu ajunge la Google și nu influențează reclamele: sumele rămân în browser-ul tău.
             </p>
             <p>
               Ca să afișeze și să măsoare reclamele, Google primește de la browserul tău adresa IP, tipul browserului și al dispozitivului, adresa paginii și alte date tehnice. Ce face Google cu ele depinde de alegerea din mesajul de consimțământ:

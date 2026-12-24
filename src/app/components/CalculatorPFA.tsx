@@ -39,6 +39,7 @@ import {
 } from "@/lib/forme-juridice";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 const doarCifre = (s: string) => s.replace(/\D/g, "");
@@ -248,7 +249,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 function Row({ label, value, sub, neg, bold }: { label: string; value: string; sub?: boolean; neg?: boolean; bold?: boolean }) {
   return (
     <tr className={bold ? "bg-canvas" : undefined}>
-      <td className={`${cellL} ${sub ? "pl-4 sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`} dangerouslySetInnerHTML={{ __html: label }} />
+      <td className={`${cellL} ${sub ? "sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`} >{label}</td>
       <td className={`${cellR} ${bold ? "font-bold text-stone-900" : ""}`}>{neg ? "− " : ""}{value}</td>
     </tr>
   );
@@ -598,7 +599,7 @@ export default function CalculatorPFA() {
             )}
 
             <div className="overflow-hidden rounded border border-stone-300">
-              <table className="w-full table-auto border-collapse text-sm text-stone-700 [&_td]:align-middle [&_th]:align-middle sm:table-fixed">
+              <table className={tabelRezultat}>
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <thead>
                   <tr>
@@ -609,29 +610,29 @@ export default function CalculatorPFA() {
                 <tbody>
                   {rezultatSrl ? (
                     <>
-                      <Row label="Venituri (cifra de afaceri)" value={fmtP(rezultatSrl.venituri)} />
+                      <Row label="Venituri" value={fmtP(rezultatSrl.venituri)} />
                       <Row label="Cheltuieli" value={fmtP(rezultatSrl.cheltuieli)} sub neg />
                       <Row
-                        label={'Cost salariu minim <span class="text-stone-600">' + (rezultatSrl.tip === "micro" ? "(obligatoriu la micro)" : "(opțional la impozit pe profit)") + "</span>"}
+                        label="Cost salariu minim"
                         value={fmtP(rezultatSrl.costSalarial)}
                         sub
                         neg
                       />
                       <Row
-                        label={rezultatSrl.tip === "micro" ? 'Impozit micro <span class="text-stone-600">(1% pe venituri)</span>' : 'Impozit pe profit <span class="text-stone-600">(16%)</span>'}
+                        label={rezultatSrl.tip === "micro" ? "Impozit micro (1%)" : "Impozit profit (16%)"}
                         value={fmtP(rezultatSrl.impozitFirma)}
                         sub
                         neg
                       />
                       <Row label="Dividende brute" value={fmtP(rezultatSrl.dividendeBrute)} />
-                      <Row label='Impozit pe dividende <span class="text-stone-600">(16%)</span>' value={fmtP(rezultatSrl.impozitDividende)} sub neg />
+                      <Row label="Impozit dividende" value={fmtP(rezultatSrl.impozitDividende)} sub neg />
                       <Row
-                        label={'CASS pe dividende <span class="text-stone-600">' + (rezultatSrl.cassDividende > 0 ? "(pe trepte, nu procent)" : "(sub 6 salarii minime)") + "</span>"}
+                        label="CASS pe dividende"
                         value={fmtP(rezultatSrl.cassDividende)}
                         sub
                         neg
                       />
-                      <Row label='Salariu net încasat <span class="text-stone-600">(se adaugă)</span>' value={fmtP(rezultatSrl.salariuNet)} sub />
+                      <Row label="Salariu net încasat" value={`+ ${fmtP(rezultatSrl.salariuNet)}`} sub />
                       <Row label="Total taxe la stat" value={fmtP(rezultatSrl.totalTaxe)} bold />
                       <tr className="bg-stone-900">
                         <td className="border-r border-r-stone-600 px-3 py-3 text-left text-sm font-bold text-white">Rămâne la tine</td>
@@ -641,22 +642,22 @@ export default function CalculatorPFA() {
                   ) : (
                     <>
                       {rez.tip === "real" ? (
-                        <Row label={mod === "net" ? "Venit net necesar" : "Venit net (încasări − cheltuieli)"} value={fmtP(rez.r.venitNet)} />
+                        <Row label={mod === "net" ? "Venit net necesar" : "Venit net"} value={fmtP(rez.r.venitNet)} />
                       ) : (
                         <>
-                          <Row label="Normă de venit (bază de calcul)" value={fmtP(rez.r.norma)} />
+                          <Row label="Normă de venit" value={fmtP(rez.r.norma)} />
                           {rez.incasari > 0 && (
-                            <Row label='Încasări efective <span class="text-stone-600">(nu schimbă taxele)</span>' value={fmtP(rez.incasari)} sub />
+                            <Row label="Încasări efective" value={fmtP(rez.incasari)} sub />
                           )}
                         </>
                       )}
-                      <Row label='CAS <span class="text-stone-600">(Pensii − 25%)</span>' value={fmtP(rez.r.cas)} sub neg />
-                      <Row label='CASS <span class="text-stone-600">(Sănătate − 10%)</span>' value={fmtP(rez.r.cass)} sub neg />
+                      <Row label="CAS, pensie (25%)" value={fmtP(rez.r.cas)} sub neg />
+                      <Row label="CASS, sănătate (10%)" value={fmtP(rez.r.cass)} sub neg />
                       {rez.r.cassDiferentaMinima > 0 && (
-                        <Row label='din care diferență până la minimul CASS <span class="text-stone-600">(nedeductibilă)</span>' value={fmtP(rez.r.cassDiferentaMinima)} sub />
+                        <Row label="din care diferență" value={fmtP(rez.r.cassDiferentaMinima)} sub />
                       )}
                       <Row
-                        label={rez.tip === "real" ? "Impozit pe venit (10%)" : 'Impozit pe venit <span class="text-stone-600">(10% pe normă, fără deducerea contribuțiilor)</span>'}
+                        label="Impozit pe venit (10%)"
                         value={fmtP(rez.r.impozit)}
                         sub
                         neg
@@ -665,9 +666,6 @@ export default function CalculatorPFA() {
                       <tr className="bg-stone-900">
                         <td className="border-r border-r-stone-600 px-3 py-3 text-left text-sm font-bold text-white">
                           Rămâne la tine
-                          {rez.tip === "norma" && rez.incasari === 0 && (
-                            <span className="block text-xs font-normal text-white/70">dacă încasezi exact cât norma</span>
-                          )}
                         </td>
                         <td className="px-3 py-3 text-right text-sm font-bold tabular-nums whitespace-nowrap text-white">
                           <span className="marcaj">{fmtP(rez.tip === "real" ? rez.r.ramas : rez.ramas)}</span>
@@ -678,6 +676,13 @@ export default function CalculatorPFA() {
                 </tbody>
               </table>
             </div>
+
+            {!rezultatSrl && rez.r.cassDiferentaMinima > 0 && (
+              <p className="mt-3 text-sm text-stone-600">
+                Venitul e sub pragul minim, așa că plătești în plus {fmtP(rez.r.cassDiferentaMinima)} lei până la CASS minim.
+                Diferența nu scade impozitul.
+              </p>
+            )}
 
             {/* Comparația directă a celor două regimuri, la aceleași cifre reale. */}
             {rez.tip === "norma" && rez.totalTaxeReal !== null && (
@@ -777,7 +782,7 @@ export default function CalculatorPFA() {
         ) : (
           <>
             <div className="overflow-hidden rounded border border-stone-300 text-stone-600" aria-hidden="true">
-              <table className="w-full table-auto border-collapse text-sm [&_td]:align-middle [&_th]:align-middle sm:table-fixed">
+              <table className={tabelRezultat}>
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <thead>
                   <tr>
@@ -787,9 +792,9 @@ export default function CalculatorPFA() {
                 </thead>
                 <tbody>
                   <tr><td className={`${cellL} font-medium`}>{regim === "norma" ? "Normă de venit" : "Venit net"}</td><td className={cellR}>–</td></tr>
-                  <tr><td className={`${cellL} pl-4 sm:pl-8`}>CAS (Pensii)</td><td className={cellR}>–</td></tr>
-                  <tr><td className={`${cellL} pl-4 sm:pl-8`}>CASS (Sănătate)</td><td className={cellR}>–</td></tr>
-                  <tr><td className={`${cellL} pl-4 sm:pl-8`}>Impozit pe venit</td><td className={cellR}>–</td></tr>
+                  <tr><td className={`${cellL} sm:pl-8`}>CAS, pensie (25%)</td><td className={cellR}>–</td></tr>
+                  <tr><td className={`${cellL} sm:pl-8`}>CASS, sănătate (10%)</td><td className={cellR}>–</td></tr>
+                  <tr><td className={`${cellL} sm:pl-8`}>Impozit pe venit (10%)</td><td className={cellR}>–</td></tr>
                   <tr className="bg-canvas"><td className={`${cellL} font-bold`}>Total taxe la stat</td><td className={cellR}>–</td></tr>
                   <tr className="bg-stone-900">
                     <td className="border-r border-r-stone-600 px-3 py-3 text-left text-sm font-bold text-white">Rămâne la tine</td>

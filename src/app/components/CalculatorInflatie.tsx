@@ -20,6 +20,7 @@ import { useMemo, useRef, useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import {
@@ -42,7 +43,6 @@ const controlBox =
 const etichetaRand = "mb-2 block text-sm text-stone-700";
 const cellL = "border-b border-r border-stone-300 px-2.5 py-3 text-left sm:px-3";
 const cellR = "border-b border-stone-300 px-2.5 py-3 text-right tabular-nums sm:px-3";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm leading-snug [overflow-wrap:anywhere]";
 
 const ANI = aniDisponibili();
 const LUNI = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -344,8 +344,8 @@ export default function CalculatorInflatie() {
 
           <div aria-live="polite">
             <div className="overflow-hidden rounded border border-stone-300">
-              <table className={`${tabelRezultat} text-stone-700`} aria-label="Rezultat calcul inflație">
-                <colgroup><col /><col className="w-[43%] sm:w-44" /></colgroup>
+              <table className={tabelRezultat} aria-label="Rezultat calcul inflație">
+                <colgroup><col /><col className="w-32 sm:w-44" /></colgroup>
                 <thead>
                   <tr className="bg-canvas">
                     <th scope="col" className={`${cellL} font-medium`}>Indicator</th>
@@ -355,8 +355,7 @@ export default function CalculatorInflatie() {
                 <tbody>
                   <tr>
                     <th scope="row" className={`${cellL} font-normal`}>
-                      Suma de plecare
-                      <span className="mt-0.5 block text-xs text-stone-600">{etichetaLuna(de)}</span>
+                      În {etichetaLuna(de)}
                     </th>
                     <td className={cellR}>{r ? sumaAfisata(r.suma, de) : "—"}</td>
                   </tr>
@@ -370,13 +369,10 @@ export default function CalculatorInflatie() {
                   </tr>
                   <tr className="bg-stone-900 font-bold text-white">
                     <th scope="row" className="border-r border-stone-600 px-2.5 py-3 text-left sm:px-3">
-                      Echivalent în {etichetaLuna(la)}
-                      <span className="mt-0.5 block text-xs font-normal text-stone-300">
-                        pentru aceeași putere de cumpărare
-                      </span>
+                      În {etichetaLuna(la)}
                     </th>
                     <td className="px-2.5 py-3 text-right tabular-nums sm:px-3">
-                      {r ? <span className="marcaj box-decoration-clone">{sumaAfisata(r.echivalent, la)}</span> : "—"}
+                      {r ? <span className="marcaj">{sumaAfisata(r.echivalent, la)}</span> : "—"}
                     </td>
                   </tr>
                 </tbody>

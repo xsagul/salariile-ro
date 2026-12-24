@@ -11,12 +11,12 @@ heroAlt: "Ilustrație editorială minimalistă, stil flat: o siluetă relaxată 
 
 ## Ultimele sărbători legale din 2026
 
-| Sărbătoarea | Data | Ziua | Status |
-| :--- | :--- | :--- | :--- |
-| Sfântul Andrei | 30 noiembrie | luni | Trecut |
-| Ziua Națională | 1 decembrie | marți | Trecut |
-| Crăciunul | 25 decembrie | vineri | **Zi liberă lucrătoare** |
-| A doua zi de Crăciun | 26 decembrie | sâmbătă | Pică în weekend |
+| Sărbătoarea | Data |
+| :--- | :--- |
+| Sfântul Andrei | luni, 30 noiembrie |
+| Ziua Națională | marți, 1 decembrie |
+| Crăciunul | **vineri, 25 decembrie** |
+| A doua zi de Crăciun | sâmbătă, 26 decembrie |
 
 A doua zi de Crăciun pică sâmbătă și nu se recuperează.
 

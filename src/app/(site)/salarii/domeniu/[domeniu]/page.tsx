@@ -26,7 +26,7 @@ import { netDeclarat } from "@/app/components/SalariuDeclarat";
 import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { CADRU_TABEL, DOAR_LAT, TABEL_STANDARD } from "@/app/components/TabelArticol";
 
 interface Props {
   params: Promise<{ domeniu: string }>;
@@ -249,8 +249,8 @@ export default async function DomeniuPage({ params }: Props) {
             <p className="mt-4 max-w-3xl text-base leading-normal text-stone-600">
               Ordonate după reperul net lunar verificat de pe pagina fiecărei meserii. Coloana de sector arată media brută INS din {LUNA}, iar intervalul arată minimul și maximul brut pe județe din {AN_JUDETE_SCURT}.
             </p>
-            <div className="my-6 overflow-x-auto">
-              <table className={`${TABEL_STANDARD} min-w-[48rem]`}>
+            <div className={`my-6 ${CADRU_TABEL}`}>
+              <table className={TABEL_STANDARD}>
                 <caption className="sr-only">
                   Meseriile din {numeMic}, cu reperul net lunar, brutul sectorului CAEN și intervalul pe județe
                 </caption>
@@ -259,7 +259,7 @@ export default async function DomeniuPage({ params }: Props) {
                     <th className="border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600">
                       Meserie
                     </th>
-                    <th className="border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600">
+                    <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                       Ce face
                     </th>
                     <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
@@ -268,7 +268,7 @@ export default async function DomeniuPage({ params }: Props) {
                     <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
                       Brut sector
                     </th>
-                    <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
+                    <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                       Interval județe
                     </th>
                   </tr>
@@ -288,7 +288,7 @@ export default async function DomeniuPage({ params }: Props) {
                           {denumireScurtaCaen(intrare.sector.cheie, intrare.sector.denumire)}
                         </span>
                       </th>
-                      <td className="border-b border-stone-100 px-3 py-3 align-top text-stone-600">
+                      <td className={`border-b border-stone-100 px-3 py-3 align-top text-stone-600 ${DOAR_LAT}`}>
                         {intrare.meserie.ceFace}
                       </td>
                       <td className="border-b border-stone-100 px-3 py-3 text-right align-top tabular-nums">
@@ -304,7 +304,7 @@ export default async function DomeniuPage({ params }: Props) {
                       <td className="border-b border-stone-100 px-3 py-3 text-right align-top whitespace-nowrap tabular-nums text-stone-700">
                         {lei(intrare.sector.brutCurent)} lei
                       </td>
-                      <td className="border-b border-stone-100 px-3 py-3 text-right align-top whitespace-nowrap tabular-nums text-stone-600">
+                      <td className={`border-b border-stone-100 px-3 py-3 text-right align-top whitespace-nowrap tabular-nums text-stone-600 ${DOAR_LAT}`}>
                         {intrare.interval
                           ? `${lei(intrare.interval.minim.brut)}–${lei(intrare.interval.maxim.brut)}`
                           : "—"}

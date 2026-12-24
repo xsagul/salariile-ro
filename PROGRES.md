@@ -6833,10 +6833,27 @@ sezon. Titlul lui `/salariu-minim` rămâne neatins: s-a schimbat pe 17 și 24 d
    (260/3, pagina există), indemnizație creștere copil (220/5, pagina există). Înainte de fiecare: verificare query ×
    pagină în GSC, ca să nu ia din traficul alteia.
 4. **Pagini scăzute după 9 octombrie:** `/calculator-pfa` (poziția 39 → 28) și `/zile-libere-2027` (în jur de 10).
-   „zile libere 2027” are 3.600 de căutări pe lună; merită întărită înainte de vara lui 2027.
+   Sezonul celei de-a doua e decembrie–ianuarie, nu vara: întărită pe 24 decembrie, vezi mai jos.
 5. **Nu se adaugă reclame** cât timp LCP (2.493 ms) și INP (196 ms) sunt la limită pe homepage.
 
 **Emailuri trimise pe 24 decembrie** (din octombrie plecaseră peste 60, aproape fără linkuri; de acum numai cu motiv concret):
 corecturi cu cifre la Playtech (exemplul de concediu medical dă 600–660 lei; corect, circa 443 lei brut) și Puterea
 (prima zi neplătită e cea lucrătoare, nu cea calendaristică); refuz politicos la schimbul de linkuri cerut de ThetaServ
 și la widgetul cerut de InfoBuz. Nu se recontactează.
+
+## 24 decembrie 2026, noaptea — tabelele: un rând, o linie, fără scroll lateral
+
+- **Cererea proprietarului:** rândurile din rezultat nu trec pe a doua linie pe niciun ecran, tabelele nu cer scroll
+  stânga-dreapta pe telefon, iar tabelul de pe homepage ține împărțirea stânga-dreapta. Regula e în `BRAND.md`, §9.
+- **Calculatoare:** toate cele 16 folosesc `tabel-rezultat.ts`. Etichetele sunt scurte, explicațiile stau sub tabel.
+- **Restul tabelelor:** pe telefon rămân coloanele care contează (`DOAR_LAT`, `Lat`, `Lei` din `TabelArticol.tsx`).
+- **Măsurare:** `npm run build`, apoi `npm run test:randuri` (320, 360, 375, 768 și 1280 px, cu rezultatul calculat).
+- **`/calculator-impozit-auto`:** tabelul de tarife pe 200 cm³ e scos. Proprietarul: „nu se înțelege nimic”. În 90 de
+  zile, nicio căutare cu „tabel” și un singur clic pe toată pagina.
+- **`/zile-libere-2027`:** titlu și descriere cu răspunsul la 8 ianuarie, tabel „E zi liberă sau nu?” pentru zilele
+  căutate în Google. Punct de plecare, 26 nov.–24 dec.: 7 clicuri, 1.317 afișări; „8 ianuarie 2027 zi libera”
+  915 afișări, 3 clicuri, poziția 9,7. De comparat pe 11 ianuarie.
+- **Concediu de maternitate:** amânat. Căutările scad (1.600 → 810 pe lună), iar prețul pe clic e aproape zero.
+- **Reclamele laterale de pe desktop, oprite în AdSense** (proprietarul: „clipesc pe laterale de zici că au bug”). Au adus
+  0,35 € din 7,34 € în 17–23 decembrie, 5 cenți pe zi. În același interval: vinieta 2,71 €, ancora 2,70 €, unitățile din cod
+  1,47 €. Clipitul nu a fost reprodus de Claude.

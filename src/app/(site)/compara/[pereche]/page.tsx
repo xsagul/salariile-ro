@@ -32,7 +32,7 @@ import { netDeclarat } from "@/app/components/SalariuDeclarat";
 import { brutDinNetStandard, calculStandard } from "@/lib/fiscal";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, MESERII_LAST_MODIFIED } from "@/lib/seo";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { CADRU_TABEL, TABEL_STANDARD } from "@/app/components/TabelArticol";
 
 type CifraVerificata = {
   net: number;
@@ -351,8 +351,8 @@ export default async function ComparatiePage({ params }: Props) {
             <summary className="min-h-11 cursor-pointer py-3 text-lg font-semibold">Detalii ale comparației</summary>
             <p className="mt-3 text-sm text-stone-600">Mediile de sector și reperele ISCO nu sunt un minim și un maxim salarial.</p>
             <h2 className={TITLU_SECTIUNE}>Net, brut și context statistic</h2>
-            <div className="my-6 overflow-x-auto">
-              <table className={`${TABEL_STANDARD} min-w-[34rem]`}>
+            <div className={`my-6 ${CADRU_TABEL}`}>
+              <table className={`${TABEL_STANDARD} max-[350px]:table-fixed max-[350px]:[overflow-wrap:break-word]`}>
                 <caption className="sr-only">
                   Date salariale pentru {comparatie.a.nume} și {comparatie.b.nume}
                 </caption>

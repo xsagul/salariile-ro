@@ -44,6 +44,7 @@ import {
 } from "@/lib/invatamant";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 
@@ -52,16 +53,15 @@ const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-
 type Categorie = "didactic" | "conducere";
 
 /** `value === null` = încă nu s-a calculat; se afișează „–”. */
-function Row({ label, value, sub, neg, bold, ultim, temei }: {
+function Row({ label, value, sub, neg, bold, ultim }: {
   label: string; value: string | null; sub?: boolean; neg?: boolean;
-  bold?: boolean; ultim?: boolean; temei?: string;
+  bold?: boolean; ultim?: boolean;
 }) {
   const b = ultim ? "" : "border-b ";
   return (
     <tr>
-      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "pl-4 sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
+      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
         {label}
-        {temei ? <span className="mt-0.5 block text-xs text-stone-600">{temei}</span> : null}
       </td>
       <td className={`${b}border-stone-300 px-3 py-3 text-right tabular-nums whitespace-nowrap ${bold ? "font-bold text-stone-900" : ""}`}>
         {value === null ? "–" : `${neg ? "− " : ""}${value} lei`}
@@ -311,12 +311,12 @@ export default function CalculatorInvatamant() {
           {/* Tabel fiscal: antet pe `canvas`, corp pe `surface`,
               iar rândul de total INVERSAT — singurul fundal plin de rând din sistem. */}
           <div className="overflow-hidden rounded border border-stone-300">
-            <table className="w-full table-auto border-collapse text-sm text-stone-700 [&_td]:align-middle [&_th]:align-middle sm:table-fixed">
+            <table className={tabelRezultat}>
               <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
               <thead>
                 <tr>
                   <th className="border-b border-r border-b-stone-300 border-r-stone-300 bg-canvas px-3 py-3 text-left text-sm font-medium text-stone-700">
-                    Element de salarizare
+                    Element
                   </th>
                   <th className="border-b border-stone-300 bg-canvas px-3 py-3 text-right text-sm font-medium text-stone-700">
                     Sumă
@@ -326,22 +326,22 @@ export default function CalculatorInvatamant() {
               <tbody>
                 {rez?.fel === "conducere" ? (
                   <Row
-                    label="Salariu de bază din anexă"
+                    label="Salariu din anexă"
                     value={fmt(rez.c.salariuDeBaza)}
                     bold
                   />
                 ) : (
                   <>
                     <Row
-                      label="Salariu de bază din grilă (gradația 0)"
+                      label="Salariu din grilă"
                       value={rez?.fel === "didactic" ? fmt(rez.d.salariuGrila) : null}
                       />
                     <Row
-                      label={rez?.fel === "didactic" ? `Gradația ${rez.d.gradatie} de vechime în muncă` : "Gradația de vechime în muncă"}
+                      label={rez?.fel === "didactic" ? `Adaos gradația ${rez.d.gradatie}` : "Adaos de gradație"}
                       value={rez?.fel === "didactic" ? fmt(rez.d.salariuDeBaza - rez.d.salariuGrila) : null}
                       sub
                     />
-                    <Row label="Salariul de bază deținut" value={r ? fmt(r.salariuDeBaza) : null} bold />
+                    <Row label="Salariu de bază" value={r ? fmt(r.salariuDeBaza) : null} bold />
                   </>
                 )}
 
@@ -350,8 +350,8 @@ export default function CalculatorInvatamant() {
                 ))}
 
                 <Row label="Total brut" value={r ? fmt(r.brutTotal) : null} bold />
-                <Row label="CAS (pensie – 25%)" value={r ? fmt(r.fiscal.cas) : null} sub neg />
-                <Row label="CASS (sănătate – 10%)" value={r ? fmt(r.fiscal.cass) : null} sub neg />
+                <Row label="CAS, pensie (25%)" value={r ? fmt(r.fiscal.cas) : null} sub neg />
+                <Row label="CASS, sănătate (10%)" value={r ? fmt(r.fiscal.cass) : null} sub neg />
                 <Row label="Impozit pe venit (10%)" value={r ? fmt(r.fiscal.impozit) : null} sub neg />
 
                 <tr className="bg-stone-900">
@@ -363,8 +363,8 @@ export default function CalculatorInvatamant() {
                   </td>
                 </tr>
 
-                <Row label="CAM (plătit de unitate – 2,25%)" value={r ? fmt(r.fiscal.cam) : null} />
-                <Row label="Cost total pentru unitatea de învățământ" value={r ? fmt(r.fiscal.costTotal) : null} bold ultim />
+                <Row label="CAM, unitate (2,25%)" value={r ? fmt(r.fiscal.cam) : null} />
+                <Row label="Cost total unitate" value={r ? fmt(r.fiscal.costTotal) : null} bold ultim />
               </tbody>
             </table>
           </div>

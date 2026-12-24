@@ -34,7 +34,7 @@ export default function GrilaInvatamant() {
                     <tr key={r.vechime} className="border-b border-stone-200 bg-surface" data-grila-rand={`${r.nr}:${r.vechime}`}>
                       <th scope="row" className="p-3 text-left font-normal">{r.vechime}</th>
                       <td className="p-3">{r.studii}</td>
-                      <td className="whitespace-nowrap p-3 text-right font-semibold tabular-nums">{fmt(r[COLOANA_IN_PLATA])} lei brut</td>
+                      <td className="whitespace-nowrap p-3 text-right font-semibold tabular-nums">{fmt(r[COLOANA_IN_PLATA])} lei</td>
                     </tr>
                   ))}</tbody>
                 </table>

@@ -10,6 +10,7 @@ import {
 } from "@/lib/fiscal";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 const fmtOre = (n: number) =>
@@ -20,9 +21,6 @@ const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 const controlBox =
   "w-full min-w-0 rounded border border-stone-300 bg-surface px-3 py-2 text-base text-stone-900 outline-none transition focus:border-stone-400 focus:shadow-[0_0_6px_rgba(28,25,23,0.12)] sm:text-sm";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 const EXCEPTII = [
   { value: "", label: "Nu se aplică nicio excepție" },
@@ -353,9 +351,9 @@ export default function CalculatorPartTime() {
                 </thead>
                 <tbody>
                   <RandRezultat eticheta="Salariu brut" valoare={rezAfisat?.brut} />
-                  <RandRezultat eticheta="CAS (pensie)" valoare={rezultat?.cas} retinere />
-                  <RandRezultat eticheta="CASS (sănătate)" valoare={rezultat?.cass} retinere />
-                  <RandRezultat eticheta="Impozit pe venit" valoare={rezultat?.impozit} retinere />
+                  <RandRezultat eticheta="CAS, pensie (25%)" valoare={rezultat?.cas} retinere />
+                  <RandRezultat eticheta="CASS, sănătate (10%)" valoare={rezultat?.cass} retinere />
+                  <RandRezultat eticheta="Impozit pe venit (10%)" valoare={rezultat?.impozit} retinere />
                   <tr className="bg-stone-900 font-bold text-white">
                     <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Salariu net</th>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
@@ -370,9 +368,9 @@ export default function CalculatorPartTime() {
               <table aria-label="Costuri pentru firmă" className={tabelRezultat}>
                 <colgroup><col /><col className="w-24 sm:w-36" /></colgroup>
                 <tbody>
-                  <RandRezultat eticheta="CAM (contribuția firmei)" valoare={rezultat?.cam} />
+                  <RandRezultat eticheta="CAM, firmă (2,25%)" valoare={rezultat?.cam} />
                   {diferenteAngajator > 0 && (
-                    <RandRezultat eticheta="Diferență CAS și CASS plătită de firmă" valoare={diferenteAngajator} />
+                    <RandRezultat eticheta="Diferență CAS și CASS" valoare={diferenteAngajator} />
                   )}
                   <tr className="bg-canvas font-bold text-stone-900">
                     <th scope="row" className="border-r border-stone-300 px-3 py-3 text-left">Cost total firmă</th>

@@ -17,7 +17,7 @@
 //     embed nu încarcă AdSense) sau pe paginile legale și de contact;
 //   - eticheta „Publicitate” deasupra, ca reclama să nu se confunde cu conținutul.
 //
-// Auto ads (overlay-only: ancoră doar jos, vinietă la 5 min, laterale desktop; fără In-page
+// Auto ads (overlay-only: ancoră doar jos, vinietă la 5 min; fără laterale, fără In-page
 // și fără Ad intents) + Ad Blocking Recovery sunt configurate în contul AdSense.
 
 export const ADSENSE_PUBLISHER = "pub-5894290637571256";

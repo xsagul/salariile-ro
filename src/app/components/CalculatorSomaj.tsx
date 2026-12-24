@@ -25,19 +25,19 @@ import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 
-function Row({ label, value, sub, bold, ultim, temei }: {
-  label: string; value: string | null; sub?: boolean; bold?: boolean; ultim?: boolean; temei?: string;
+function Row({ label, value, sub, bold, ultim }: {
+  label: string; value: string | null; sub?: boolean; bold?: boolean; ultim?: boolean;
 }) {
   const b = ultim ? "" : "border-b ";
   return (
     <tr>
-      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "pl-4 sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
+      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
         {label}
-        {temei ? <span className="mt-0.5 block text-xs text-stone-600">{temei}</span> : null}
       </td>
       <td className={`${b}border-stone-300 px-3 py-3 text-right tabular-nums whitespace-nowrap ${bold ? "font-bold text-stone-900" : ""}`}>
         {value === null ? "–" : value}
@@ -160,7 +160,7 @@ export default function CalculatorSomaj() {
           <h2 className={colHeader}>Rezultat calcul</h2>
 
           <div className="overflow-hidden rounded border border-stone-300">
-            <table className="w-full table-auto border-collapse text-sm text-stone-700 sm:table-fixed">
+            <table className={tabelRezultat}>
               <colgroup><col /><col className="w-32 sm:w-40" /></colgroup>
               <thead>
                 <tr>
@@ -174,40 +174,36 @@ export default function CalculatorSomaj() {
               </thead>
               <tbody>
                 <Row
-                  label="Durata acordării"
+                  label="Durata"
                   value={r ? `${r.luni} luni` : null}
-                  temei={r?.absolvent ? TEMEI.absolventi : TEMEI.durata}
                 />
                 <Row
-                  label={r?.absolvent ? `Sumă fixă — 50% din ISR (${fmt(ISR)} lei)` : `Partea fixă — indicatorul social de referință ${ISR_AN}`}
+                  label={r?.absolvent ? "Sumă fixă" : "Partea fixă"}
                   value={r ? `${fmt(r.parteFixa)} lei` : null}
-                  temei={r?.absolvent ? TEMEI.absolventi : TEMEI.parteFixa}
                 />
                 {!r?.absolvent && (
                   <Row
-                    label={r ? `Partea variabilă — ${Math.round(r.cota * 100)}% din media brută` : "Partea variabilă"}
+                    label="Partea variabilă"
                     value={r ? `${fmt(r.parteVariabila)} lei` : null}
                     sub
-                    temei={`${TEMEI.parteVariabila} · cote la ${TEMEI.cote}`}
                   />
                 )}
-                <Row label="Indemnizație lunară stabilită" value={r ? `${fmt(r.brut)} lei` : null} bold />
+                <Row label="Indemnizație brută" value={r ? `${fmt(r.brut)} lei` : null} bold />
                 <Row
-                  label="CASS 10%, reținută"
+                  label="CASS, sănătate (10%)"
                   value={r ? `− ${fmt(r.cass)} lei` : null}
                   sub
-                  temei={TEMEI.cass}
                 />
                 <tr className="bg-stone-900 font-bold text-white">
                   <th scope="row" className="border-b border-r border-b-stone-700 border-r-stone-600 px-3 py-3 text-left">
-                    Rămâne de încasat, lunar
+                    Primești pe lună
                   </th>
                   <td className="border-b border-b-stone-700 px-3 py-3 text-right tabular-nums whitespace-nowrap">
                     {r ? <span className="marcaj">{fmt(r.net)} lei</span> : "—"}
                   </td>
                 </tr>
                 <Row
-                  label={r ? `Total pe cele ${r.luni} luni` : "Total pe toată perioada"}
+                  label={r ? `Total pe ${r.luni} luni` : "Total"}
                   value={r ? `${fmt(r.totalNet)} lei` : null}
                   sub
                   ultim
@@ -215,6 +211,29 @@ export default function CalculatorSomaj() {
               </tbody>
             </table>
           </div>
+
+          {r ? (
+            <details className="mt-3 text-sm text-stone-600">
+              <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
+              {r.absolvent ? (
+                <p className="mb-2">
+                  Suma fixă e jumătate din indicatorul social de referință din {ISR_AN}, adică din {fmt(ISR)} lei, iar durata e cea pentru
+                  absolvenți ({TEMEI.absolventi}).
+                </p>
+              ) : (
+                <>
+                  <p className="mb-2">Durata depinde de stagiul de cotizare ({TEMEI.durata}).</p>
+                  <p className="mb-2">
+                    Partea fixă e indicatorul social de referință din {ISR_AN}, {fmt(ISR)} lei ({TEMEI.parteFixa}).
+                  </p>
+                  <p className="mb-2">
+                    Partea variabilă e {Math.round(r.cota * 100)}% din media salariului brut ({TEMEI.parteVariabila}; cotele sunt la {TEMEI.cote}).
+                  </p>
+                </>
+              )}
+              <p>Contribuția de sănătate de 10% se reține din indemnizație ({TEMEI.cass}).</p>
+            </details>
+          ) : null}
 
           {r ? (
             <p className="mt-4 rounded border border-stone-300 bg-canvas p-3 text-sm text-stone-700">

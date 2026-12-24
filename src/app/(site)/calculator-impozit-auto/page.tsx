@@ -2,14 +2,10 @@ import type { Metadata } from "next";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorImpozitAuto from "@/app/components/CalculatorImpozitAuto";
 import { ReclamaIntreSectiuni, ReclamaMultiplex, ReclamaSubCalculator } from "@/app/components/Reclama";
-import TabelArticol from "@/app/components/TabelArticol";
 import {
   IMPOZIT_ELECTRIC_AN,
   PRAG_PLATA_INTEGRALA_LEI,
   PRAG_TAXA_LUX_AUTO,
-  TARIFE_ALTE_VEHICULE,
-  TARIF_TRACTOR_200_CMC,
-  TRANSE_IMPOZIT_AUTO,
 } from "@/lib/impozit-auto";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
@@ -27,7 +23,8 @@ export const metadata: Metadata = {
   twitter: twPage({ title: TITLU, description: DESC }),
 };
 
-const tarif = (n: number) => n.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// Fără tabel de tarife: calculatorul dă suma exactă, iar în 90 de zile nimeni nu a căutat
+// „tabel” pe pagina asta (GSC; scos la cererea proprietarului, 24 decembrie 2026).
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 const FAQ = [
@@ -119,8 +116,8 @@ export default function Page() {
                 ["Termen rata I (și bonificație)", "31 martie"],
                 ["Termen rata II", "30 septembrie"],
                 ["Sume ≤ 50 lei", "integral până la 31 mar."],
-                ["Impozit 100% electric", `${IMPOZIT_ELECTRIC_AN} lei / an`],
-                ["Reducere locală hibrid ≤50 g", "până la 30%"],
+                ["Mașină electrică", `${IMPOZIT_ELECTRIC_AN} de lei pe an`],
+                ["Hibrid sub 50 g CO₂", "reducere până la 30%"],
                 ["Impozit special (> 375.000 lei)", "0,9% la ANAF (F216)"],
               ]}
             />
@@ -144,58 +141,11 @@ export default function Page() {
       </Section>
 
       <Section wide>
-        <h2>Tabel oficial impozit auto pe categorii și normă Euro</h2>
-        <p>
-          Tarifele minime în vigoare (lei pentru fiecare grupă de 200 cm³ sau fracțiune):
-        </p>
-        <TabelArticol numeric>
-          <thead>
-            <tr>
-              <th scope="col">Categorie / capacitate cilindrică</th>
-              <th scope="col">Euro 0–3</th>
-              <th scope="col">Euro 4</th>
-              <th scope="col">Euro 5</th>
-              <th scope="col">Euro 6</th>
-              <th scope="col">Hibrid</th>
-            </tr>
-          </thead>
-          <tbody>
-            {TRANSE_IMPOZIT_AUTO.map((t) => (
-              <tr key={t.id}>
-                <th scope="row">Autoturisme: {t.label}</th>
-                <td>{tarif(t.tarife.euro0_3)}</td>
-                <td>{tarif(t.tarife.euro4)}</td>
-                <td>{tarif(t.tarife.euro5)}</td>
-                <td>{tarif(t.tarife.euro6)}</td>
-                <td>{tarif(t.tarife.hibrid)}</td>
-              </tr>
-            ))}
-            {[
-              TARIFE_ALTE_VEHICULE.moto_peste_1600,
-              TARIFE_ALTE_VEHICULE.autobuz,
-              TARIFE_ALTE_VEHICULE.autoutilitara,
-            ].map((t) => (
-              <tr key={t.id}>
-                <th scope="row">{t.label}</th>
-                <td>{tarif(t.tarife.euro0_3)}</td>
-                <td>{tarif(t.tarife.euro4)}</td>
-                <td>{tarif(t.tarife.euro5)}</td>
-                <td>{tarif(t.tarife.euro6)}</td>
-                <td>{tarif(t.tarife.hibrid)}</td>
-              </tr>
-            ))}
-            <tr>
-              <th scope="row">Tractoare înmatriculate</th>
-              <td colSpan={5} className="text-right">{tarif(TARIF_TRACTOR_200_CMC)} lei / 200 cm³ (tarif unic)</td>
-            </tr>
-          </tbody>
-        </TabelArticol>
-
         <h2>Indexarea pentru 2027, plata și impozitul special</h2>
         <p>
           Impozitul local se achită la direcția de taxe locale sau online prin{" "}
-          <a href="https://www.ghiseul.ro" target="_blank" rel="noopener">Ghișeul.ro</a>. Sumele din tabel sunt
-          pragurile legale de bază; pentru anul fiscal 2027, consiliile locale ajustează impozitele prin hotărâre locală
+          <a href="https://www.ghiseul.ro" target="_blank" rel="noopener">Ghișeul.ro</a>. Calculatorul pornește de la
+          sumele minime din lege; pentru anul fiscal 2027, consiliile locale ajustează impozitele prin hotărâre locală
           cu rata inflației și pot stabili cote adiționale.
         </p>
         <p>

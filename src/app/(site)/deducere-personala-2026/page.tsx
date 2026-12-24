@@ -4,7 +4,7 @@ import { personSchema } from "@/lib/person";
 import { calculeazaDeducerePersonala, SALARIU_MINIM } from "@/lib/fiscal";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { Hero, Section, Breadcrumb, H1, Lead, Formula, PaginiConexe, CardCompanion, SUB_TITLU, LISTA_CARD } from "@/app/components/ui";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { Lat, Lei } from "@/app/components/TabelArticol";
 import { ReclamaSusContinut, ReclamaMultiplex } from "@/app/components/Reclama";
 
 // Titlul vechi („tabel și calcul pentru salariu") depășea 60 de caractere cu brandul și
@@ -106,21 +106,21 @@ export default function DeducerePersonalaPage() {
           primești tichete de masă, adună-le la brut: și ele intră în venitul după care se
           stabilește deducerea.
         </p>
-          <TabelArticol>
+          <TabelArticol numeric lei tableClassName="max-[350px]:[&_td]:px-1! max-[350px]:[&_th]:px-1!">
               <thead>
                 <tr>
-                  <th>Salariu brut</th>
+                  <th scope="col"><Lat>Salariu </Lat>brut</th>
                   {PERSOANE.map((p) => (
-                    <th key={p} className="text-right">{p === 4 ? "4+ persoane" : `${p} persoane`}</th>
+                    <th key={p} scope="col">{p === 4 ? "4+" : p}<Lat> persoane</Lat></th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {BRUTURI.map((brut) => (
                   <tr key={brut}>
-                    <td className="font-medium text-stone-900">{fmt(brut)}&nbsp;lei</td>
+                    <th scope="row">{fmt(brut)}<Lei /></th>
                     {PERSOANE.map((p) => (
-                      <td key={p} className="text-right tabular-nums">{fmt(calculeazaDeducerePersonala(brut, p))}&nbsp;lei</td>
+                      <td key={p}>{fmt(calculeazaDeducerePersonala(brut, p))}<Lei /></td>
                     ))}
                   </tr>
                 ))}

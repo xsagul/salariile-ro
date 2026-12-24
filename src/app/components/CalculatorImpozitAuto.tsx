@@ -4,6 +4,7 @@ import { useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   NORME_POLUARE,
   PRAG_PLATA_INTEGRALA_LEI,
@@ -24,9 +25,6 @@ const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 const controlBox =
   "w-full min-w-0 rounded border border-stone-300 bg-surface px-3 py-2 text-base text-stone-900 outline-none transition focus:border-stone-400 focus:shadow-[0_0_6px_rgba(28,25,23,0.12)] sm:text-sm";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 const CILINDREE_RAPIDA = [1199, 1461, 1598, 1968, 2497, 2993] as const;
 
@@ -341,38 +339,28 @@ export default function CalculatorImpozitAuto() {
                 </thead>
                 <tbody>
                   <RandRezultat
-                    eticheta={
-                      r
-                        ? r.norma === "electric"
-                          ? "Impozit fix (100% electric)"
-                          : `Impozit de bază (${r.grupe200} grupe × ${r.tarifPerGrupa.toLocaleString("ro-RO")} lei)`
-                        : "Impozit minim legal"
-                    }
+                    eticheta={r?.norma === "electric" ? "Impozit fix, electric" : "Impozit de bază"}
                     valoare={r?.impozitBaza}
                   />
                   {r && r.reducereHibridLei > 0 && (
-                    <RandRezultat eticheta="Reducere locală hibrid (≤50 g CO₂/km)" valoare={r.reducereHibridLei} semn="− " />
+                    <RandRezultat eticheta="Reducere hibrid" valoare={r.reducereHibridLei} semn="− " />
                   )}
                   {r && r.majorareLocalaLei > 0 && (
-                    <RandRezultat eticheta="Cotă adițională consiliu local" valoare={r.majorareLocalaLei} semn="+ " />
+                    <RandRezultat eticheta="Cotă adițională" valoare={r.majorareLocalaLei} semn="+ " />
                   )}
                   <RandRezultat
-                    eticheta={
-                      r?.plataIntegralaObligatorie
-                        ? `Plată integrală obligatorie până la 31 mar. (≤ ${PRAG_PLATA_INTEGRALA_LEI} lei)`
-                        : "Impozit plătit în 2 rate (31 mar. + 30 sept.)"
-                    }
+                    eticheta={r?.plataIntegralaObligatorie ? "O singură plată" : "Două rate de câte"}
                     valoare={r?.rataSemestriala}
                   />
-                  <RandRezultat eticheta="Plată integrală până la 31 martie (cu bonificație)" valoare={r?.impozitCuBonificatie} />
+                  <RandRezultat eticheta="Integral, cu reducere" valoare={r?.impozitCuBonificatie} />
                   {r && r.taxaLuxLei > 0 && (
                     <RandRezultat
-                      eticheta="Impozit special ANAF (0,9% peste 375.000 lei, Formular 216)"
+                      eticheta="Impozit special ANAF"
                       valoare={r.taxaLuxLei}
                     />
                   )}
                   <tr className="bg-stone-900 font-bold text-white">
-                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Impozit auto anual (primărie)</th>
+                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Impozit auto anual</th>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
                       {r ? <span className="marcaj">{suma(r.impozitAnual)}</span> : "—"}
                     </td>
@@ -380,6 +368,14 @@ export default function CalculatorImpozitAuto() {
                 </tbody>
               </table>
             </div>
+
+            {r && (
+              <p className="mt-3 text-sm text-stone-600">
+                {r.plataIntegralaObligatorie
+                  ? `Un impozit de cel mult ${PRAG_PLATA_INTEGRALA_LEI} lei se plătește o singură dată, până la 31 martie.`
+                  : "Ratele se plătesc până la 31 martie și 30 septembrie. Reducerea o primești dacă plătești tot până la 31 martie."}
+              </p>
+            )}
 
             {r && (
               <details className="mt-3 text-sm text-stone-600">

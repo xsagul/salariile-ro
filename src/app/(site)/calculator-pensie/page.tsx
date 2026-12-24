@@ -3,7 +3,7 @@ import Link from "@/app/components/Link";
 import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, Repere, Section } from "@/app/components/ui";
 import CalculatorPensie from "@/app/components/CalculatorPensie";
 import { ReclamaIntreSectiuni, ReclamaMultiplex, ReclamaSubCalculator } from "@/app/components/Reclama";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { Lat, Lei } from "@/app/components/TabelArticol";
 import {
   CASTIG_MEDIU_BASS_2026,
   PENSIE_MINIMA_2026,
@@ -186,13 +186,13 @@ export default function Page() {
           <strong>{lei(CASTIG_MEDIU_BASS_2026)} lei</strong>), cu punctele de stabilitate incluse peste 25 de ani și
           pragul pensiei minime de <strong>{lei(PENSIE_MINIMA_2026)} lei</strong>:
         </p>
-        <TabelArticol numeric>
+        <TabelArticol numeric lei>
           <thead>
             <tr>
               <th scope="col">Vechime</th>
-              <th scope="col">Salariu minim ({lei(SALARIU_MINIM)})</th>
-              <th scope="col">Salariu mediu ({lei(CASTIG_MEDIU_BASS_2026)})</th>
-              <th scope="col">1,5× mediu ({lei(SALARIU_15X)})</th>
+              <th scope="col"><Lat>Salariu </Lat>minim<Lat> ({lei(SALARIU_MINIM)})</Lat></th>
+              <th scope="col"><Lat>Salariu </Lat>mediu<Lat> ({lei(CASTIG_MEDIU_BASS_2026)})</Lat></th>
+              <th scope="col">1,5× mediu<Lat> ({lei(SALARIU_15X)})</Lat></th>
             </tr>
           </thead>
           <tbody>
@@ -200,11 +200,11 @@ export default function Page() {
               <tr key={r.ani}>
                 <th scope="row">{r.ani} ani</th>
                 <td>
-                  {lei(r.minim.net.pensieBruta)} lei
+                  {lei(r.minim.net.pensieBruta)}<Lei />
                   {r.minim.aplicaPensieMinima ? "*" : ""}
                 </td>
-                <td><strong>{lei(r.mediu.net.pensieBruta)} lei</strong></td>
-                <td>{lei(r.pesteMediu.net.pensieBruta)} lei</td>
+                <td><strong>{lei(r.mediu.net.pensieBruta)}<Lei /></strong></td>
+                <td>{lei(r.pesteMediu.net.pensieBruta)}<Lei /></td>
               </tr>
             ))}
           </tbody>
@@ -218,22 +218,22 @@ export default function Page() {
         <h2>Exemple pensie brută → pensie netă și pensia anticipată</h2>
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
-            <TabelArticol numeric>
+            <TabelArticol numeric lei>
               <thead>
                 <tr>
-                  <th scope="col">Pensie brută</th>
-                  <th scope="col">CASS 10%</th>
-                  <th scope="col">Impozit 10%</th>
-                  <th scope="col">Pensie netă</th>
+                  <th scope="col"><Lat>Pensie </Lat>brută</th>
+                  <th scope="col">CASS<Lat> 10%</Lat></th>
+                  <th scope="col">Impozit<Lat> 10%</Lat></th>
+                  <th scope="col"><Lat>Pensie </Lat>netă</th>
                 </tr>
               </thead>
               <tbody>
                 {TRANSE_NET.map((r) => (
                   <tr key={r.pensieBruta}>
-                    <th scope="row">{lei(r.pensieBruta)} lei</th>
-                    <td>{r.cass ? `${lei(r.cass)} lei` : "0 lei"}</td>
-                    <td>{r.impozit ? `${lei(r.impozit)} lei` : "0 lei"}</td>
-                    <td><strong>{lei(r.pensieNeta)} lei</strong></td>
+                    <th scope="row">{lei(r.pensieBruta)}<Lei /></th>
+                    <td>{lei(r.cass)}<Lei /></td>
+                    <td>{lei(r.impozit)}<Lei /></td>
+                    <td><strong>{lei(r.pensieNeta)}<Lei /></strong></td>
                   </tr>
                 ))}
               </tbody>
@@ -243,8 +243,8 @@ export default function Page() {
             <TabelArticol numeric>
               <thead>
                 <tr>
-                  <th scope="col">Stagiu peste stagiul complet (35 ani)</th>
-                  <th scope="col">Diminuare / lună</th>
+                  <th scope="col">Ani peste 35</th>
+                  <th scope="col">Minus pe lună</th>
                 </tr>
               </thead>
               <tbody>

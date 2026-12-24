@@ -31,6 +31,7 @@ import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { tabelRezultat } from "@/app/components/tabel-rezultat";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 const fmt2 = (n: number) =>
@@ -65,15 +66,14 @@ function Camp({ eticheta, ajutor, valoare, onChange, sufix, min = 0, pas = 1 }: 
   );
 }
 
-function Row({ label, value, sub, bold, ultim, temei }: {
-  label: string; value: string | null; sub?: boolean; bold?: boolean; ultim?: boolean; temei?: string;
+function Row({ label, value, sub, bold, ultim }: {
+  label: string; value: string | null; sub?: boolean; bold?: boolean; ultim?: boolean;
 }) {
   const b = ultim ? "" : "border-b ";
   return (
     <tr>
-      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "pl-4 sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
+      <td className={`${b}border-r border-stone-300 px-3 py-3 text-left ${sub ? "sm:pl-8" : ""} ${bold ? "font-bold text-stone-900" : ""}`}>
         {label}
-        {temei ? <span className="mt-0.5 block text-xs text-stone-600">{temei}</span> : null}
       </td>
       <td className={`${b}border-stone-300 px-3 py-3 text-right tabular-nums whitespace-nowrap ${bold ? "font-bold text-stone-900" : ""}`}>
         {value === null ? "–" : value}
@@ -218,7 +218,7 @@ export default function CalculatorOreSuplimentare() {
         <h2 className={colHeader}>Rezultatul</h2>
 
         <div className="overflow-hidden rounded border border-stone-300">
-          <table className="w-full table-auto border-collapse text-sm text-stone-700 sm:table-fixed">
+          <table className={tabelRezultat}>
             <colgroup><col /><col className="w-32 sm:w-40" /></colgroup>
             <thead>
               <tr>
@@ -232,32 +232,29 @@ export default function CalculatorOreSuplimentare() {
             </thead>
             <tbody>
               <Row
-                label={r ? `Program normal în ${LUNI[luna0]} (${r.zileLucratoare} zile lucrătoare)` : "Program normal în lună"}
+                label="Program normal"
                 value={r ? `${r.oreNormale} ore` : null}
-                temei={TEMEI.norma}
               />
               <Row
                 label="Tarif orar"
                 value={r ? `${fmt2(r.tarifOrar)} lei/oră` : null}
                 sub
-                temei="salariul de bază împărțit la orele lunii"
               />
-              <Row label="Salariu de bază brut" value={r ? `${fmt(Number(baza))} lei` : null} bold />
+              <Row label="Salariu de bază" value={r ? `${fmt(Number(baza))} lei` : null} bold />
 
               {(r?.linii ?? []).map((l) => (
                 <Row
                   key={l.eticheta}
-                  label={`${l.eticheta} — ${l.ore} ore × ${Math.round(l.cota * 100)}%`}
+                  label={l.eticheta}
                   value={`${fmt(l.suma)} lei`}
                   sub
-                  temei={`${l.temei}. ${l.detaliu ?? ""}`}
                 />
               ))}
 
               <Row label="Brut total" value={r ? `${fmt(r.brutTotal)} lei` : null} bold />
-              <Row label="CAS 25%" value={r ? `− ${fmt(r.fiscal.cas)} lei` : null} sub />
-              <Row label="CASS 10%" value={r ? `− ${fmt(r.fiscal.cass)} lei` : null} sub />
-              <Row label="Impozit 10%" value={r ? `− ${fmt(r.fiscal.impozit)} lei` : null} sub />
+              <Row label="CAS, pensie (25%)" value={r ? `− ${fmt(r.fiscal.cas)} lei` : null} sub />
+              <Row label="CASS, sănătate (10%)" value={r ? `− ${fmt(r.fiscal.cass)} lei` : null} sub />
+              <Row label="Impozit pe venit (10%)" value={r ? `− ${fmt(r.fiscal.impozit)} lei` : null} sub />
               <tr className="bg-stone-900 font-bold text-white">
                 <th scope="row" className="border-b border-r border-b-stone-700 border-r-stone-600 px-3 py-3 text-left">
                   Salariu net
@@ -267,15 +264,30 @@ export default function CalculatorOreSuplimentare() {
                 </td>
               </tr>
               <Row
-                label="Din care, net din ore în plus"
+                label="Net din ore în plus"
                 value={castig === null ? null : `${fmt(castig)} lei`}
                 sub
                 ultim
-                temei="diferența față de netul salariului de bază singur"
               />
             </tbody>
           </table>
         </div>
+
+        {r ? (
+          <details className="mt-3 text-sm text-stone-600">
+            <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
+            <p className="mb-2">
+              Programul normal are {r.zileLucratoare} {r.zileLucratoare >= 20 ? "de zile" : "zile"} lucrătoare × 8 ore = {r.oreNormale} ore ({TEMEI.norma}).
+              Tariful orar e salariul de bază împărțit la aceste ore.
+            </p>
+            {r.linii.map((l) => (
+              <p key={l.eticheta} className="mb-2">
+                {l.eticheta}: {l.ore} ore, cu spor de {Math.round(l.cota * 100)}%. {l.detaliu} Temei: {l.temei}.
+              </p>
+            ))}
+            <p>Netul din orele în plus e diferența față de netul salariului de bază singur.</p>
+          </details>
+        ) : null}
 
         {r?.avertismentNoapte ? (
           <p className="mt-4 rounded border border-stone-300 bg-canvas p-3 text-sm text-stone-700">

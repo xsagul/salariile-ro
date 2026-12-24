@@ -9,7 +9,7 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 import CalculatorPFA from "@/app/components/CalculatorPFA";
 import Reclama, { ReclamaMultiplex } from "@/app/components/Reclama";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { DOAR_INGUST, DOAR_LAT, Lat, Lei } from "@/app/components/TabelArticol";
 import {
   calculeazaPFA,
   calculeazaPfaNormaVenit,
@@ -265,25 +265,27 @@ export default function CalculatorPfaPage() {
                   Pentru un PFA fără alte venituri. Procentul luat de taxe nu crește lin: sare la pragurile de pensie și
                   scade când CASS ajunge la maxim.
                 </p>
-                <TabelArticol numeric>
+                <TabelArticol numeric lei>
                     <thead>
                       <tr>
-                        <th scope="col">Venit net anual</th>
-                        <th scope="col">CAS</th>
-                        <th scope="col">CASS</th>
-                        <th scope="col">Impozit</th>
-                        <th scope="col">Îți rămâne</th>
-                        <th scope="col">Rată efectivă</th>
+                        <th scope="col">Venit net<Lat> anual</Lat></th>
+                        <th scope="col" className={DOAR_LAT}>CAS</th>
+                        <th scope="col" className={DOAR_LAT}>CASS</th>
+                        <th scope="col" className={DOAR_LAT}>Impozit</th>
+                        <th scope="col" className={DOAR_INGUST}>Taxe</th>
+                        <th scope="col">Rămâne</th>
+                        <th scope="col">Rată<Lat> efectivă</Lat></th>
                       </tr>
                     </thead>
                     <tbody>
                       {TRANSE.map((t) => (
                         <tr key={t.venit}>
-                          <th scope="row">{lei(t.venit)} lei</th>
-                          <td>{t.cas ? `${lei(t.cas)} lei` : "—"}</td>
-                          <td>{lei(t.cass)} lei</td>
-                          <td>{lei(t.impozit)} lei</td>
-                          <td><strong>{lei(t.ramas)} lei</strong></td>
+                          <th scope="row">{lei(t.venit)}<Lei /></th>
+                          <td className={DOAR_LAT}>{t.cas ? `${lei(t.cas)} lei` : "—"}</td>
+                          <td className={DOAR_LAT}>{lei(t.cass)} lei</td>
+                          <td className={DOAR_LAT}>{lei(t.impozit)} lei</td>
+                          <td className={DOAR_INGUST}>{lei(t.cas + t.cass + t.impozit)}</td>
+                          <td><strong>{lei(t.ramas)}<Lei /></strong></td>
                           <td>{(t.rata * 100).toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
                         </tr>
                       ))}
@@ -320,22 +322,22 @@ export default function CalculatorPfaPage() {
                   Pentru ce încasezi din 1 ianuarie 2027, pragurile cresc, fiindcă se socotesc la salariul minim de{" "}
                   {lei(PRAG.salariuMinim)} de lei. Cotele rămân aceleași.
                 </p>
-                <TabelArticol numeric>
+                <TabelArticol numeric lei>
                     <thead>
                       <tr>
-                        <th scope="col">Venit net anual</th>
+                        <th scope="col">Venit net<Lat> anual</Lat></th>
                         <th scope="col">2027</th>
-                        <th scope="col">Plata pe an</th>
-                        <th scope="col">Prag 2026</th>
+                        <th scope="col">Plată<Lat> pe an</Lat></th>
+                        <th scope="col" className={DOAR_LAT}>Prag 2026</th>
                       </tr>
                     </thead>
                     <tbody>
                       {PRAGURI_2027.map((r) => (
                         <tr key={r.prag}>
                           <th scope="row">{r.prag}</th>
-                          <td><strong>{lei(r.la2027)} lei</strong></td>
-                          <td>{lei(r.la2027 * r.cota)} lei</td>
-                          <td>{lei(r.la2026)} lei</td>
+                          <td><strong>{lei(r.la2027)}<Lei /></strong></td>
+                          <td>{lei(r.la2027 * r.cota)}<Lei /></td>
+                          <td className={DOAR_LAT}>{lei(r.la2026)} lei</td>
                         </tr>
                       ))}
                     </tbody>

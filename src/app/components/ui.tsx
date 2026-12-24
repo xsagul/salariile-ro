@@ -99,6 +99,8 @@ const PROSE = [
   "[&_tbody_th]:border-b [&_tbody_th]:border-stone-300 [&_tbody_th]:px-3 [&_tbody_th]:py-3 [&_tbody_th]:font-medium [&_tbody_th]:text-stone-900",
   "[&_tbody_tr:last-child_td]:border-b-0",
   "[&_tbody_tr:last-child_th]:border-b-0",
+  "max-sm:[&_thead_th]:px-2 max-sm:[&_tbody_td]:px-2 max-sm:[&_tbody_th]:px-2",
+  "max-[350px]:[&_table]:text-xs max-[350px]:[&_thead_th]:tracking-normal max-[350px]:[&_thead_th]:px-1.5 max-[350px]:[&_tbody_td]:px-1.5 max-[350px]:[&_tbody_th]:px-1.5",
   // Blocul de cod din Markdown (```) devine cardul de formulă din articole, cu
   // același aspect ca <Formula>. Doar `div > pre`, ca să nu dubleze bordura
   // cardului <Formula>, al cărui <pre> stă într-un <figure>.

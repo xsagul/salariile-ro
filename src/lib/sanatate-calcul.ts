@@ -86,7 +86,7 @@ export function calculeazaPentruMeserie(
 
   if (input.doctorat) {
     linii.push({
-      eticheta: "Indemnizație titlu științific de doctor",
+      eticheta: "Titlu de doctor",
       suma: INDEMNIZATIE_DOCTORAT,
       temei: TEMEI_DOCTORAT,
     });

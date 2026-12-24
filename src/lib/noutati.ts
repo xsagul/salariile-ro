@@ -101,7 +101,7 @@ export function getArticle(slug: string): Article | null {
     // descrie rândul, deci devine antet de rând.
     .replace(/<th(?=[ >])/g, '<th scope="col"')
     .replace(/(<tr>\s*)<td([^>]*)>([\s\S]*?)<\/td>/g, '$1<th scope="row"$2>$3</th>')
-    .replace(/<table>/g, '<div class="table-wrap"><table>')
+    .replace(/<table>/g, '<div class="table-wrap @container/tabel"><table>')
     .replace(/<\/table>/g, "</table></div>");
   return { ...metaFrom(slug, data, content), html };
 }

@@ -237,6 +237,14 @@ Lungimea, golul și culoarea se reglează exclusiv în `@theme`.
   `tabular-nums`. **Rândul de total se inversează** (alb pe stone-900) — singurul
   fundal plin de rând din sistem, rezervat rezultatului final. Containere cu
   derulare proprie; pagina nu derulează niciodată lateral.
+- **Un rând, o linie** (proprietar, 24 decembrie 2026): în tabelul de rezultat al unui calculator niciun rând nu
+  trece pe a doua linie, pe niciun ecran. Eticheta are până la 20–22 de caractere și nu poartă explicații în
+  paranteză; formula, pragul și temeiul legal stau sub tabel, în „Detalii de calcul”. Stilul e în
+  `src/app/components/tabel-rezultat.ts`.
+- **Niciun tabel cu scroll stânga-dreapta pe telefon.** Coloanele care se deduc din celelalte sau sunt secundare se
+  ascund pe ecran îngust (`DOAR_LAT`, `<Lat>`, `<Lei />` din `TabelArticol.tsx`). Pe desktop, un tabel cu 2–3
+  coloane ține împărțirea 3/2 a secțiunilor vecine, nu se întinde pe toată lățimea.
+- După orice schimbare de tabel: `npm run build`, apoi `npm run test:randuri` (320–1280 px, cu rezultatul calculat).
 - **Card:** `surface`, bordură stone-200, rază 6 px, umbra unică. Cardurile nu se stivuiesc.
 - **FAQ:** `<details>` / `<summary>` nativ, grupate prin `name`, marker `+` / `−`. Zero JS.
 

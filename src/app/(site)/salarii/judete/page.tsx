@@ -12,7 +12,7 @@ import { AN_JUDETE, JUDETE, MATRICE_JUDETE, NATIONAL_JUDETE, INS_SURSA } from "@
 import { calculStandard } from "@/lib/fiscal";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
-import { TABEL_STANDARD } from "@/app/components/TabelArticol";
+import { CADRU_TABEL, DOAR_LAT, Lat, TABEL_STANDARD } from "@/app/components/TabelArticol";
 import Reclama, { ReclamaIntreSectiuni, ReclamaMultiplex } from "@/app/components/Reclama";
 
 const AN = AN_JUDETE.replace("Anul ", "");
@@ -166,26 +166,26 @@ export default function JudetePage() {
 
           <Reclama plasare="continut_sus" format="orizontal" className="mt-8" />
 
-          <div className="my-8 overflow-x-auto">
-            <table className={`${TABEL_STANDARD} min-w-[34rem]`}>
+          <div className={`my-8 ${CADRU_TABEL}`}>
+            <table className={TABEL_STANDARD}>
               <caption className="sr-only">
                 Câștigul salarial mediu brut lunar pe județe, media întregului an {AN}, ordonat descrescător
               </caption>
               <thead>
                 <tr>
-                  <th className="border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600">
+                  <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                     Loc
                   </th>
                   <th className="border-b border-stone-200 bg-antet px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-stone-600">
                     Județ
                   </th>
                   <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
-                    Brut lunar · media {AN}
+                    Brut<Lat> lunar · media {AN}</Lat>
                   </th>
                   <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
-                    Net orientativ
+                    Net<Lat> orientativ</Lat>
                   </th>
-                  <th className="border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600">
+                  <th className={`border-b border-stone-200 bg-antet px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-stone-600 ${DOAR_LAT}`}>
                     Față de media brută pe țară
                   </th>
                 </tr>
@@ -196,7 +196,7 @@ export default function JudetePage() {
                   const netEst = calculStandard(judet.brut)?.net ?? null;
                   return (
                     <tr key={judet.slug}>
-                      <td className="border-b border-stone-100 px-3 py-2 text-left text-stone-600">{index + 1}</td>
+                      <td className={`border-b border-stone-100 px-3 py-2 text-left text-stone-600 ${DOAR_LAT}`}>{index + 1}</td>
                       <th
                         scope="row"
                         className="relative border-b border-stone-100 px-3 py-2 text-left font-medium text-stone-900"
@@ -219,7 +219,7 @@ export default function JudetePage() {
                       <td className="border-b border-stone-100 px-3 py-2 text-right tabular-nums text-stone-700">
                         {netEst ? `≈ ${lei(netEst)} lei` : "—"}
                       </td>
-                      <td className="border-b border-stone-100 px-3 py-2 text-right text-stone-600">
+                      <td className={`border-b border-stone-100 px-3 py-2 text-right text-stone-600 ${DOAR_LAT}`}>
                         {abatere === null ? (
                           "—"
                         ) : (

@@ -4,6 +4,7 @@ import { useState } from "react";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
+import { celulaIndicator, celulaSuma, tabelRezultat } from "@/app/components/tabel-rezultat";
 import {
   PLAFON_CASS_6,
   PLAFON_CASS_12,
@@ -22,9 +23,6 @@ const suma = (n: number | undefined, semn = "") => (n === undefined ? "—" : `$
 
 const fieldLabel = "mb-2 block text-xs font-medium text-stone-600";
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
-const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
-const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
 type ModCalcul = "dividend" | "srl";
 
@@ -301,28 +299,18 @@ export default function CalculatorDividende() {
                     <>
                       <RandRezultat eticheta="Încasări SRL" valoare={rSrl.venituri} />
                       <RandRezultat
-                        eticheta={rSrl.regim === "micro" ? "Impozit micro (1%)" : "Impozit pe profit (16%)"}
+                        eticheta={rSrl.regim === "micro" ? "Impozit micro (1%)" : "Impozit profit (16%)"}
                         valoare={rSrl.impozitFirma}
                         retinere
                       />
                     </>
                   )}
-                  <RandRezultat eticheta="Dividende brute distribuite" valoare={rDiv?.dividendBrut} />
-                  <RandRezultat eticheta="Impozit pe dividende (16%, reținut de firmă)" valoare={rDiv?.impozitDividende} retinere />
-                  <RandRezultat eticheta="Dividende nete intrate în cont" valoare={rDiv?.dividendDupaImpozit} />
-                  <RandRezultat
-                    eticheta={
-                      rDiv
-                        ? rDiv.pragCass === 0
-                          ? "CASS 10% (sub plafonul de 6 salarii)"
-                          : `CASS 10% (plafon ${rDiv.pragCass} salarii · Declarația Unică)`
-                        : "CASS 10% (Declarația Unică)"
-                    }
-                    valoare={rDiv?.cassSuplimentar}
-                    retinere
-                  />
+                  <RandRezultat eticheta="Dividende brute" valoare={rDiv?.dividendBrut} />
+                  <RandRezultat eticheta="Impozit dividende" valoare={rDiv?.impozitDividende} retinere />
+                  <RandRezultat eticheta="Dividende nete" valoare={rDiv?.dividendDupaImpozit} />
+                  <RandRezultat eticheta="CASS, sănătate" valoare={rDiv?.cassSuplimentar} retinere />
                   <tr className="bg-stone-900 font-bold text-white">
-                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Îți rămân net în mână</th>
+                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Îți rămân în mână</th>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
                       {rDiv ? <span className="marcaj">{suma(rDiv.ramasInMana)}</span> : "—"}
                     </td>
@@ -337,12 +325,12 @@ export default function CalculatorDividende() {
                   <colgroup><col /><col className="w-32 sm:w-40" /></colgroup>
                   <tbody>
                     <RandRezultat
-                      eticheta={rSrl ? "Total taxe (firmă + dividende + CASS)" : "Total taxe (impozit + CASS)"}
+                      eticheta="Total taxe"
                       valoare={rSrl ? rSrl.totalTaxeFirmaSiAsociat : rDiv.totalTaxe}
                     />
                     <tr>
                       <th scope="row" className={`${celulaIndicator} border-b-0 font-normal`}>
-                        Rată efectivă de taxare
+                        Taxe din total
                       </th>
                       <td className={`${celulaSuma} border-b-0 font-medium text-stone-900`}>
                         {(rSrl ? rSrl.rataTotalaProcent : rDiv.rataEfectivaProcent).toLocaleString("ro-RO", { maximumFractionDigits: 1 })}%
@@ -356,6 +344,12 @@ export default function CalculatorDividende() {
             {rDiv && (
               <details className="mt-3 text-sm text-stone-600">
                 <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul și praguri CASS</summary>
+                <p className="mb-2">
+                  {rDiv.pragCass === 0
+                    ? "Ești sub plafonul de 6 salarii minime, deci nu datorezi CASS pentru dividende."
+                    : `CASS e 10% din plafonul de ${rDiv.pragCass} salarii minime, nu din dividende.`}{" "}
+                  {rSrl ? "Totalul adună impozitul firmei, impozitul pe dividende și CASS." : "Totalul adună impozitul pe dividende și CASS."}
+                </p>
                 <p className="mb-2">
                   Plafoanele CASS pentru dividendele încasate în 2026 sunt calculate la salariul minim de la 1 ianuarie (4.050 lei):{" "}
                   <strong>{fmt(PLAFON_CASS_6)} lei</strong> (6 salarii), <strong>{fmt(PLAFON_CASS_12)} lei</strong> (12 salarii) și{" "}

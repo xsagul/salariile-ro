@@ -13,7 +13,7 @@ import Link from "@/app/components/Link";
 import CalculatorSalariu from "@/app/components/CalculatorSalariu";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { CardCompanion, Faq, Formula, PaginiConexe, Section } from "@/app/components/ui";
-import TabelArticol from "@/app/components/TabelArticol";
+import TabelArticol, { Lat, Lei } from "@/app/components/TabelArticol";
 import {
   brutDinNetStandardCuRegim,
   calculStandardCuRegim,
@@ -171,20 +171,20 @@ export default function CalculatorSalariuConstructiiPage() {
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <h2 id="brut-in-net" className="scroll-mt-20">Salarii uzuale în construcții</h2>
-            <TabelArticol numeric>
+            <TabelArticol numeric lei>
               <thead>
                 <tr>
                   <th scope="col">Brut</th>
-                  <th scope="col">Net în mână</th>
+                  <th scope="col">Net<Lat> în mână</Lat></th>
                   <th scope="col">Cost firmă</th>
                 </tr>
               </thead>
               <tbody>
                 {BRUT_IN_NET.map((rand) => (
                   <tr key={rand.brut}>
-                    <th scope="row">{fmt(rand.brut)}&nbsp;lei</th>
-                    <td><strong>{fmt(rand.netBani)}&nbsp;lei</strong></td>
-                    <td>{fmt(rand.costTotal)}&nbsp;lei</td>
+                    <th scope="row">{fmt(rand.brut)}<Lei /></th>
+                    <td><strong>{fmt(rand.netBani)}<Lei /></strong></td>
+                    <td>{fmt(rand.costTotal)}<Lei /></td>
                   </tr>
                 ))}
               </tbody>
@@ -192,20 +192,20 @@ export default function CalculatorSalariuConstructiiPage() {
           </div>
           <div>
             <h2 id="net-in-brut" className="scroll-mt-20">Ce brut să ceri pentru netul promis</h2>
-            <TabelArticol numeric>
+            <TabelArticol numeric lei>
               <thead>
                 <tr>
                   <th scope="col">Net dorit</th>
-                  <th scope="col">Brut în contract</th>
+                  <th scope="col">Brut<Lat> în contract</Lat></th>
                   <th scope="col">Cost firmă</th>
                 </tr>
               </thead>
               <tbody>
                 {NET_IN_BRUT.map((rand) => (
                   <tr key={rand.netDorit}>
-                    <th scope="row">{fmt(rand.netDorit)}&nbsp;lei</th>
-                    <td><strong>{fmt(rand.brut)}&nbsp;lei</strong></td>
-                    <td>{fmt(rand.costTotal)}&nbsp;lei</td>
+                    <th scope="row">{fmt(rand.netDorit)}<Lei /></th>
+                    <td><strong>{fmt(rand.brut)}<Lei /></strong></td>
+                    <td>{fmt(rand.costTotal)}<Lei /></td>
                   </tr>
                 ))}
               </tbody>

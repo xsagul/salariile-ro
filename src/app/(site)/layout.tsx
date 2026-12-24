@@ -49,7 +49,7 @@ export default function SiteLayout({
       </div>
       {/* Scriptul AdSense (async nativ, pornit de preload scanner în paralel fără să blocheze
           randarea) publică CMP-ul Google și servește sloturile din src/lib/reclame.ts + Auto ads
-          overlay-only (ancoră jos, vinietă 5 min, laterale desktop). Layout-ul embed nu-l încarcă. */}
+          overlay-only (ancoră jos, vinietă 5 min; lateralele oprite pe 24 dec. 2026). Layout-ul embed nu-l încarcă. */}
       <script
         async
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
