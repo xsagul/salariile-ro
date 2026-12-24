@@ -6781,3 +6781,57 @@ din AdSense pe termen lung (reclame, SEO, design, conținut, pagini noi sau ște
 
 **De verificat pe la 7 ianuarie:** titlurile 2027 în GSC, poziția homepage-ului la „net” și „brut”, rata de calcule,
 RPM, „8 ianuarie”, plafonul micro la cursul BNR din 31 decembrie, luna curentă pe zile lucrătoare.
+
+## 24 decembrie 2026, seara — pagini scoase, calculatoare refăcute, articole programate și planul
+
+Proprietarul: munca de până atunci era numai corecturi. Ce s-a schimbat după mesajul lui.
+
+**Scos**
+- **`/calculator/*` (42 de pagini pe sume), `/saga`, `/smartbill`.** Paginile pe sume duc cu 301 la calculatorul gata
+  completat (`/?brut=N`, `/?net=N`); 4.325 → `/salariu-minim`, 4.582 → `/salariu-minim-constructii-2026`. În 90 de
+  zile aduseseră 253 de clicuri din 109.902 afișări (0,55% din clicurile site-ului): atât se poate pierde.
+  `/saga` prindea oameni care căutau autentificarea în program („saga web”: 9.270 de afișări, 3 clicuri). Notele mai
+  vechi despre trecerea paginilor pe sume la 2027 nu mai contează.
+
+**Calculatoare refăcute** (sesiuni GA4 cu un calcul, 26 nov.–23 dec., ca reper: pensie 19%, vechime 40,7%, concediu
+de odihnă 44,7%, concediu medical 51,9%, creștere copil 54,4%, part-time 55,9%, homepage 72,4%)
+- **Concediu medical:** se scriu datele de pe certificat, nu zilele numărate de mână. **Greșeală reparată:** firma
+  plătește zilele 2–6 din calendar (1–5 la internare), nu primele zile lucrătoare. Verificat pe două exemple lucrate
+  de la manager.ro (4–10 februarie; 19–26 iunie cu internare). Codul 09 nu e exceptat de la prima zi neplătită.
+- **Concediu de odihnă:** alegi luna, zilele lucrătoare vin din calendar.
+- **Vechime:** zilele de concediu fără plată se scad; rezultatul în cuvinte („mai ai 9 luni”).
+- **Pensie:** pornește de la „Pensia netă”, fiindcă aproape toate căutările paginii sunt „calculator pensie netă din
+  brut” (pozițiile 4–7), iar opțiunea era în al doilea tab.
+- **Cerere de demisie:** calculează ultima zi de preaviz (cerere: „calculator preaviz”).
+
+**Nou**
+- `/model-adeverinta-salariat` (Word și PDF, 3 variante; CNP-ul se scrie de mână). Cerere în SE Ranking: „adeverinta
+  salariat” 920, „model adeverinta salariat” 590 pe lună, dificultate 8–9. În subsol, nu în meniu, până arată GSC interes.
+- Articole: `concediu-fara-plata` (acum), `perioada-de-proba` (5 ianuarie), `program-de-lucru` (12 ianuarie),
+  `zile-libere-casatorie-nastere-deces` (19 ianuarie). Imaginile sunt făcute în Gemini.
+  HG 250/1992 și Legea 210/1999 au fost verificate numai în surse secundare (legislatie.just.ro răspunde 429).
+
+**Publicarea automată** (`.github/workflows/publicare-programata.yml`, zilnic la 04:20 UTC)
+- Un articol cu `date` în viitor stă ascuns până în ziua lui. Robotul îl pune în `llms.txt`, rulează testele și build-ul,
+  apoi face commit în `main`. La început de lună reface site-ul, ca să se mute luna curentă. Dacă pică ceva, GitHub
+  trimite email și nu se publică nimic.
+- Articol nou programat = un `.md` cu dată viitoare plus imaginea lui. Previzualizare: `ARTICOLE_PANA_LA=2099-12-31 npm run build`.
+- Simulat local cu data schimbată: 5 ianuarie (teste și build), 12 și 19 ianuarie, 1 februarie (teste). Toate au trecut.
+
+**Core update Google, 2–18 decembrie.** Clicuri, 18 nov.–1 dec. față de 8–21 dec.: homepage 3.678 → 5.712 (poziția
+4,26 → 4,02), `/salariu-minim` 143 → 682 (CTR 0,33% → 1,41%), `/calculator-salariu-invatamant` 259 → 345,
+`/zile-lucratoare-2027` 401 → 832. Prima perioadă prinde sărbătorile de la 30 noiembrie–1 decembrie, deci o parte e
+sezon. Titlul lui `/salariu-minim` rămâne neatins: s-a schimbat pe 17 și 24 decembrie, iar CTR-ul crește.
+
+**Planul**
+1. **5, 12 și 19 ianuarie:** ies articolele. A doua zi se verifică pagina și sitemap-ul.
+2. **Pe la 11 ianuarie, măsurat:** rata de calcule pe cele patru calculatoare refăcute; pozițiile pentru titlurile 2027;
+   RPM pe zile lucrătoare; tabelul net → brut de pe homepage, **ipoteză nedovedită**: dacă „salariu brut” nu crește în
+   GSC și nici rata de calcule, se scoate.
+3. **Următoarele pagini, după cerere și dificultate (SE Ranking, pe lună):** concediu de maternitate (810/6), coduri
+   concedii medicale (590/7, articolul există), calculator taxe PFA (360/3), spor de noapte (320/6), ore suplimentare
+   (260/3, pagina există), indemnizație creștere copil (220/5, pagina există). Înainte de fiecare: verificare query ×
+   pagină în GSC, ca să nu ia din traficul alteia.
+4. **Pagini scăzute după 9 octombrie:** `/calculator-pfa` (poziția 39 → 28) și `/zile-libere-2027` (în jur de 10).
+   „zile libere 2027” are 3.600 de căutări pe lună; merită întărită înainte de vara lui 2027.
+5. **Nu se adaugă reclame** cât timp LCP (2.493 ms) și INP (196 ms) sunt la limită pe homepage.
