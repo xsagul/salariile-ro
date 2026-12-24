@@ -57,7 +57,7 @@ export function twPage(opts: {
 }
 
 /** Ultima modificare de conținut fiscal / editorial (nu la fiecare deploy). */
-export const LAST_FISCAL_CONTENT_UPDATE = new Date("2026-11-19T00:00:00.000Z");
+export const LAST_FISCAL_CONTENT_UPDATE = new Date("2026-12-24T00:00:00.000Z");
 
 /** Pagini statice cu date de publicare cunoscute. */
 export const PAGE_LAST_MODIFIED: Record<string, Date> = {
@@ -99,11 +99,11 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/zile-libere-2025": new Date("2026-09-25T00:00:00.000Z"),
   "/zile-libere-2026": new Date("2026-11-06T00:00:00.000Z"),
   "/zile-lucratoare-2026": new Date("2026-12-17T00:00:00.000Z"),
-  "/zile-libere-2027": new Date("2026-12-17T00:00:00.000Z"),
+  "/zile-libere-2027": new Date("2026-12-24T00:00:00.000Z"),
   "/zile-libere-2028": new Date("2026-09-25T00:00:00.000Z"),
   "/zile-libere-2029": new Date("2026-09-25T00:00:00.000Z"),
   "/zile-libere-2030": new Date("2026-09-25T00:00:00.000Z"),
-  "/zile-lucratoare-2027": new Date("2026-11-19T00:00:00.000Z"),
+  "/zile-lucratoare-2027": new Date("2026-12-24T00:00:00.000Z"),
   "/vacante-scolare-2026-2027": new Date("2026-12-18T00:00:00.000Z"),
   "/model-cerere-demisie": new Date("2026-12-18T00:00:00.000Z"),
   "/model-cerere-concediu": new Date("2026-12-18T00:00:00.000Z"),

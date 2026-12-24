@@ -1,8 +1,8 @@
 ---
-title: "Tichete de masă 2026–2027: valoare și net"
-description: "Valoarea maximă a tichetului de masă rămâne 45 lei și în octombrie 2026–martie 2027. Calculul CASS și impozit, cât îți rămâne net și efectul pe fluturaș."
+title: "Tichete de masă 2027: valoare și cât rămâne net"
+description: "Tichetul de masă valorează cel mult 45 de lei până în martie 2027. Cât primești în ianuarie, februarie și martie, ce taxe se opresc și cât îți rămâne net."
 date: "2026-08-05"
-updated: "2026-11-19"
+updated: "2026-12-24"
 hero: "/noutati/tichete-de-masa-2026.webp"
 heroAlt: "Card de masă, bonuri și monede, ilustrație pentru tichetele de masă în 2026"
 ---
@@ -14,6 +14,18 @@ heroAlt: "Card de masă, bonuri și monede, ilustrație pentru tichetele de mas�
 Plafonul legal rămâne **45 de lei pe tichet** pentru semestrul II 2026 (începând cu octombrie 2026) și primele două luni ale semestrului I 2027 (februarie–martie 2027), potrivit Ordinului comun al Ministerului Finanțelor nr. 1.254/2026 și al Ministerului Muncii nr. 1.188/2026, publicat în Monitorul Oficial nr. 830 din 30 septembrie 2026.
 
 Este un maxim, nu o obligație: angajatorul poate acorda 25, 35, 40 sau 45 de lei pe zi lucrată, ori poate să nu acorde tichete. Următoarea actualizare a plafonului se face pentru perioada care începe în aprilie 2027.
+
+## Cât primești pe lună la începutul lui 2027
+
+Dacă lucrezi în toate zilele lucrătoare ale lunii și firma dă valoarea maximă de 45 de lei:
+
+| Luna | Tichete | Pe card | Îți rămân după taxe |
+|---|---|---|---|
+| Ianuarie 2027 | 18 | 810 lei | 656 lei |
+| Februarie 2027 | 20 | 900 lei | 729 lei |
+| Martie 2027 | 23 | 1.035 lei | 838 lei |
+
+Ianuarie are cele mai puține, pentru că Anul Nou, Boboteaza și Sfântul Ioan cad în timpul săptămânii. Pentru restul anului, vezi [zilele lucrătoare din 2027](/zile-lucratoare-2027).
 
 ## Cât rămâne din tichete
 
@@ -53,7 +65,7 @@ Câte unul pentru fiecare zi lucrată efectiv. Nu primești tichete pentru:
 - delegările sau detașările în altă localitate, plătite cu diurnă;
 - absențe.
 
-De aceea, două luni cu același salariu pot avea sume diferite pe card. Numărul de zile lucrătoare al fiecărei luni e în [calendarul pe 2026](/zile-lucratoare-2026).
+De aceea, două luni cu același salariu pot avea sume diferite pe card. Numărul de zile lucrătoare al fiecărei luni e în [calendarul pe 2027](/zile-lucratoare-2027).
 
 Bugetarii care primesc indemnizație de hrană nu primesc și tichete: cele două nu se cumulează.
 

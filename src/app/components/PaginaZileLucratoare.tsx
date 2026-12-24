@@ -25,7 +25,7 @@ const PUBLICAT: Partial<Record<AnZileLucratoare, string>> = { 2026: "2026-07-06"
 const LUNI = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
 
 // Anul și luna în fusul orar al României, la build. Pagina se reconstruiește la fiecare
-// publicare, iar colectarea zilnică publică în fiecare zi.
+// publicare, deci la început de lună e nevoie de una (nimic nu mai publică zilnic).
 function acumRo() {
   const acum = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Bucharest" }));
   return { an: acum.getFullYear(), luna: acum.getMonth() };
@@ -258,6 +258,13 @@ export default function PaginaZileLucratoare({ an }: { an: AnZileLucratoare }) {
                     </>
                   ) : null}
                 </p>
+                {an === 2027 ? (
+                  <p className="mt-3 text-sm text-stone-600">
+                    Bugetarii au liber și pe 8 ianuarie, 31 mai și 29 noiembrie, dar recuperează orele, așa că zilele
+                    rămân lucrătoare în tabel.{" "}
+                    <Link href="/zile-libere-2027#bugetari" className={linkCard}>Vezi cine primește zilele</Link>.
+                  </p>
+                ) : null}
               </div>
             </aside>
           </div>

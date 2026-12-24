@@ -27,6 +27,14 @@ const ZILE_LUCRATOARE = new Set<number>(ANI_CALENDAR);
 // Prima publicare a fiecărei pagini; anii noi au apărut odată cu șablonul.
 const PUBLICAT: Partial<Record<AnZileLibere, string>> = { 2026: "2026-05-19", 2027: "2026-09-07" };
 
+// Zilele lucrătoare date libere personalului bugetar prin HG nr. 1.060/2026, cu pauza
+// care iese împreună cu sărbătorile și weekendul alăturat.
+const ZILE_BUGETARI_2027 = [
+  { zi: "Vineri, 8 ianuarie", pauza: "6–10 ianuarie, 5 zile (Boboteaza și Sfântul Ioan)" },
+  { zi: "Luni, 31 mai", pauza: "29 mai – 1 iunie, 4 zile (Ziua Copilului)" },
+  { zi: "Luni, 29 noiembrie", pauza: "27 noiembrie – 1 decembrie, 5 zile (Sfântul Andrei și Ziua Națională)" },
+] as const;
+
 const LUNI_NUME = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
 const ZILE_LUNG = ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă", "duminică"];
 const NUMERE = ["Niciuna", "Una", "Două", "Trei", "Patru", "Cinci", "Șase", "Șapte", "Opt"];
@@ -52,7 +60,7 @@ export function metadataZileLibere(an: AnZileLibere): Metadata {
   const descriere = `Calendar ${an} cu datele sărbătorilor legale și zilele de concediu propuse pentru minivacanțe.`;
   const description =
     an === 2027
-      ? "Zile libere 2027 în România: cele 17 sărbători legale pe date și zile, calendarul pe luni și minivacanțele pe care le poți lega cu concediu."
+      ? "Zile libere 2027 în România: cele 17 sărbători legale pe date și zile, calendarul pe luni, minivacanțele și zilele date bugetarilor, inclusiv 8 ianuarie."
       : `Zile libere ${an} în România: sărbătorile legale pe date și zile ale săptămânii, calendarul pe luni și minivacanțele, cu zilele de concediu propuse.`;
   return {
     title: { absolute: `Zile libere ${an}: calendarul sărbătorilor legale` },
@@ -142,7 +150,7 @@ function dateAn(an: AnZileLibere) {
       q: "Sunt incluse zilele libere date de Guvern bugetarilor?",
       a:
         an === 2027
-          ? "Nu în tabelul sărbătorilor legale din Codul Muncii. Pentru 2027, Ministerul Muncii a pus în dezbatere proiectul de hotărâre cu trei zile-punte pentru bugetari — 8 ianuarie, 31 mai și 29 noiembrie — recuperabile prin prelungirea programului. Ele nu sunt obligatorii în mediul privat. Dacă aparții altui cult creștin, Vinerea Mare, Paștele și Rusaliile ți se acordă după calendarul cultului tău."
+          ? "Nu. Tabelul și calendarul arată doar sărbătorile din Codul Muncii, valabile pentru toți angajații. Zilele de 8 ianuarie, 31 mai și 29 noiembrie 2027 sunt libere numai în sectorul public și se recuperează, deci nu schimbă numărul zilelor lucrătoare. Dacă aparții altui cult creștin, Vinerea Mare, Paștele și Rusaliile ți se acordă după calendarul cultului tău."
           : "Nu. Calendarul arată doar sărbătorile din Codul Muncii. Zilele libere în plus pe care Guvernul le dă uneori în sectorul public le adăugăm abia după ce hotărârea e publicată. Dacă aparții altui cult creștin, Vinerea Mare, Paștele și Rusaliile ți se acordă după calendarul cultului tău.",
     },
     {
@@ -247,6 +255,14 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
             În {an} sunt <strong className="font-semibold text-stone-900">{lista.length} sărbători legale</strong>:{" "}
             <strong className="font-semibold text-stone-900">{inSaptamana} în timpul săptămânii</strong> și{" "}
             {lista.length - inSaptamana} în weekend.
+            {an === 2027 ? (
+              <>
+                {" "}Bugetarii mai au liber, cu recuperare, pe{" "}
+                <a href="#bugetari" className="font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">
+                  8 ianuarie, 31 mai și 29 noiembrie
+                </a>.
+              </>
+            ) : null}
           </p>
           <AniZileLibere an={an} />
           {/* Grila începe la tabel: titlul și fraza stau deasupra, pe toată lățimea,
@@ -309,6 +325,44 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
           </aside>
           </div>
 
+          {/* ZILELE LIBERE ALE BUGETARILOR ÎN 2027 — HG 1.060/2026, MO 1043 din 21 decembrie 2026.
+              Stă imediat după calendar: din 14 decembrie 2026, „8 ianuarie 2027 zi liberă” e
+              cea mai frecventă căutare care ajunge pe pagină, iar răspunsul diferă la stat și la privat. */}
+          {an === 2027 ? (
+            <div id="bugetari" className={`${SEPARATOR_SECTIUNE} max-w-3xl scroll-mt-24`}>
+              <h2 className={TITLU_SECTIUNE}>8 ianuarie 2027 e zi liberă doar pentru bugetari</h2>
+              <p className="mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
+                Dacă lucrezi la stat, vineri, 8 ianuarie, ai liber și faci cinci zile la rând, cu Boboteaza, Sfântul Ioan
+                și weekendul. Dacă lucrezi la privat, e o zi lucrătoare obișnuită, dacă firma nu hotărăște altfel.
+              </p>
+              <p className="mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
+                Guvernul a dat bugetarilor trei astfel de zile în 2027:
+              </p>
+              <ul className="mt-5 divide-y divide-stone-200 rounded-md border border-stone-200 bg-surface">
+                {ZILE_BUGETARI_2027.map((z) => (
+                  <li key={z.zi} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
+                    <span className="font-semibold text-stone-900">{z.zi}</span>
+                    <span className="text-stone-700 sm:text-right">{z.pauza}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
+                Orele se recuperează: fiecare instituție prelungește programul în alte zile, după propria planificare.
+                Rămân la lucru cei din locurile unde activitatea nu se poate opri, judecătorii și personalul
+                instanțelor cu procese în acele zile și o parte din angajații Ministerului Finanțelor.
+              </p>
+              <p className={`mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600 ${links}`}>
+                La privat, o singură zi de concediu pe 8 ianuarie îți dă aceeași pauză de cinci zile. Pentru ea ai aici un{" "}
+                <Link href="/model-cerere-concediu">model de cerere de concediu</Link>.
+              </p>
+              <p className={`mt-3 text-sm text-stone-600 ${links}`}>
+                Sursa:{" "}
+                <a href="https://legislatie.just.ro/Public/DetaliiDocument/317368" target="_blank" rel="noopener">HG nr. 1.060/2026</a>,
+                publicată în Monitorul Oficial nr. 1043 din 21 decembrie 2026.
+              </p>
+            </div>
+          ) : null}
+
           {/* ZILE LUCRĂTOARE — trimitere spre pagina dedicată, unde există */}
           {ZILE_LUCRATOARE.has(an) ? (
             <div className={`${SEPARATOR_SECTIUNE}`}>
@@ -361,37 +415,6 @@ export default function PaginaZileLibere({ an }: { an: AnZileLibere }) {
               ))}
             </div>
           </div>
-
-          {/* PUNȚI BUGETARI 2027 — proiect HG Ministerul Muncii, decembrie 2026 */}
-          {an === 2027 ? (
-            <div className={`${SEPARATOR_SECTIUNE} max-w-3xl`}>
-              <h2 className={TITLU_SECTIUNE}>Zile-punte propuse pentru bugetari în 2027</h2>
-              <p className="mt-3 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
-                Ministerul Muncii a pus în dezbatere în decembrie 2026 proiectul de hotărâre de Guvern prin care personalul
-                din sectorul public ar urma să primească trei zile libere suplimentare (recuperabile prin prelungirea
-                programului de lucru):
-              </p>
-              <ul className="mt-5 divide-y divide-stone-200 rounded-md border border-stone-200 bg-surface">
-                <li className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
-                  <span className="font-semibold text-stone-900">Vineri, 8 ianuarie 2027</span>
-                  <span className="text-stone-700 sm:text-right">Minivacanță 6–10 ianuarie (5 zile, după Bobotează și Sf. Ioan)</span>
-                </li>
-                <li className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
-                  <span className="font-semibold text-stone-900">Luni, 31 mai 2027</span>
-                  <span className="text-stone-700 sm:text-right">Minivacanță 29 mai – 1 iunie (4 zile, legat de Ziua Copilului)</span>
-                </li>
-                <li className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:justify-between sm:gap-6">
-                  <span className="font-semibold text-stone-900">Luni, 29 noiembrie 2027</span>
-                  <span className="text-stone-700 sm:text-right">Minivacanță 27 noiembrie – 1 decembrie (5 zile, Sf. Andrei și 1 Decembrie)</span>
-                </li>
-              </ul>
-              <p className="mt-3 text-sm text-stone-600 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2">
-                Măsura intră în vigoare abia după adoptarea de către Guvern și publicarea în Monitorul Oficial. În mediul
-                privat, aceste punți nu sunt obligatorii și rămân la decizia angajatorului. Sursa:{" "}
-                <a href="https://mmuncii.gov.ro" target="_blank" rel="noopener">Ministerul Muncii</a>.
-              </p>
-            </div>
-          ) : null}
 
           {/* VACANȚE ȘCOLARE — din ordinul publicat în Monitorul Oficial (src/lib/vacante-scolare.ts) */}
           {aniScolariPentru(an).map((s) => (

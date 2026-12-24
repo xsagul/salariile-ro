@@ -281,6 +281,8 @@ async function auditRenderedSite() {
     ["/calculator/calcul-salariu-brut-2574-net", "facilitate de 300 lei", "regimul istoric S1 pentru 2.574 net"],
     ["/calculator/calcul-salariu-net-4582-brut", "2.754", "netul curent pentru 4.582 brut"],
     ["/calculator-pfa", "25.950", "pragul salarial PFA"],
+    ["/", "7.692", "brutul pentru 4.500 lei net din tabelul net → brut"],
+    ["/zile-libere-2027", "1.060/2026", "hotărârea pentru zilele libere ale bugetarilor"],
     ["/calculator-salariu-part-time", "Diferența o pune firma", "explicația contribuțiilor suportate de firmă"],
     ["/calculator-salariu-part-time", "Minimul proporțional pentru 4 ore/zi", "indicația de sub câmpul de salariu brut"],
     ["/calculator-salariu-part-time", "Calculează", "butonul explicit de calcul part-time"],
@@ -489,9 +491,9 @@ async function auditRenderedSite() {
     if (!pathname.startsWith("/calculator/")) continue;
 
     // Formatul de titlu orientat spre CTR (fără zero-click în SERP):
-    // "5.000 lei brut în net 2026: taxe și cost firmă" sau "(ian.–iun. 2026): taxe".
+    // "5.000 lei brut în net 2027: taxe și cost firmă" sau "(ian.–iun. 2026): taxe".
     const titleMatch = title.match(
-      /^([\d.]+) lei (brut în net|net în brut) (?:\(ian\.–iun\. 2026\)|2026): taxe/,
+      /^([\d.]+) lei (brut în net|net în brut) (?:\(ian\.–iun\. 2026\)|2027): taxe/,
     );
     if (!titleMatch) {
       failures.push(`${pathname}: titlul nu respecta formatul asteptat ("${title}")`);

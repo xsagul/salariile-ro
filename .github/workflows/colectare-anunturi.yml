@@ -4,9 +4,12 @@ name: Colectare anunțuri
 # Fiecare rulare deschide doar anunțurile necitite încă și se oprește curat după buget, ca să
 # încapă în limita de șase ore a unui job. Primele zile citesc restanța, apoi doar anunțurile noi.
 # Cifrele de pe site se schimbă abia după o trecere completă prin fiecare sursă.
+#
+# OPRIT pe 24 decembrie 2026, după „nu mai colectăm” (proprietarul, 12 noiembrie). Picase oricum în
+# fiecare noapte din 14 noiembrie, la „Salariul-concluzie”: ofertele ANOFM citite pe 13 noiembrie fac
+# din minimul declarat cifra unor meserii private (zidar), iar test-concluzie.mjs refuză pe drept.
+# Programarea era zilnică, "17 21 * * *". Înainte de repornire se repară agregarea, nu testul.
 on:
-  schedule:
-    - cron: "17 21 * * *" # 00:17 ora României (vara)
   workflow_dispatch:
 
 permissions:

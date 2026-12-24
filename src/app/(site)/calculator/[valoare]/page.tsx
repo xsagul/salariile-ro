@@ -90,7 +90,7 @@ function titluSeo(date: CalculPagina) {
   if (esteCalculIstoricS1) {
     return `${fmt(cifraNum)} ${directie} (ian.–iun. 2026): taxe`;
   }
-  return `${fmt(cifraNum)} ${directie} 2026: taxe și cost firmă`;
+  return `${fmt(cifraNum)} ${directie} 2027: taxe și cost firmă`;
 }
 
 /** Titlul gata de pus în Metadata: cu brand prin template sau absolut dacă nu încape. */
@@ -112,8 +112,8 @@ function descriereSeo(date: CalculPagina) {
   }
 
   return isNetDinBrut
-    ? `Calcul complet pentru un salariu de ${fmt(cifraNum)} lei brut în 2026: netul în mână, CAS, CASS, impozit, deducere personală, tichete și costul firmei.`
-    : `Calcul complet pentru ${fmt(cifraNum)} lei net în 2026: brutul necesar în contract, CAS, CASS, impozit, persoane în întreținere și costul total al firmei.`;
+    ? `Calcul complet pentru un salariu de ${fmt(cifraNum)} lei brut în 2027: netul în mână, CAS, CASS, impozit, deducere personală, tichete și costul firmei.`
+    : `Calcul complet pentru ${fmt(cifraNum)} lei net în 2027: brutul necesar în contract, CAS, CASS, impozit, persoane în întreținere și costul total al firmei.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -306,7 +306,7 @@ export default async function CalculatorDinamic({ params }: Props) {
   // Paragraful-răspuns de deasupra calculatorului: cifra și taxele, într-o frază
   // care se poate cita singură (featured snippets, LLM-uri). E răspunsul la
   // căutare, deci singurul loc de pe pagină unde taxele apar în proză.
-  const perioadaFraza = esteCalculIstoricS1 ? "între 1 ianuarie și 30 iunie 2026" : "în 2026";
+  const perioadaFraza = esteCalculIstoricS1 ? "între 1 ianuarie și 30 iunie 2026" : "în 2027";
   const subtitluDinamic = rez ? (
     isNetDinBrut ? (
       <>
@@ -393,6 +393,12 @@ export default async function CalculatorDinamic({ params }: Props) {
               ? "Pentru ianuarie–iunie 2026, la locul de muncă de bază, fără tichete sau persoane în întreținere."
               : "La locul de muncă de bază, fără tichete sau persoane în întreținere. Pentru situația ta, folosește opțiunile avansate de sus."}
           </p>
+          {isNetDinBrut ? null : (
+            <p>
+              Pentru altă sumă, alege „Net → brut” în{" "}
+              <Link href="/">calculatorul de salariu</Link>.
+            </p>
+          )}
         </Section>
       ) : (
         <Section>

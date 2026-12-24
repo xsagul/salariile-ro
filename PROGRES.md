@@ -6746,3 +6746,36 @@ să preia titlurile.
   (`CURS_EUR_31_12_2025` e cel folosit acum, cu notă în rezultat).
 - **De actualizat dacă se publică minimul de 4.600 lei din iulie:** `COST_ANGAJATOR_MINIM_2027` și
   `NET_SALARIU_MINIM_2027`, socotite acum la 4.325 lei tot anul.
+
+## 24 decembrie 2026 — site-ul în administrarea lui Claude: reclame, 8 ianuarie, net → brut, tichete
+
+Mandatul proprietarului, azi: „folosești propria judecată, îți predau site-ul”, cu scopul unui venit constant
+din AdSense pe termen lung (reclame, SEO, design, conținut, pagini noi sau șterse, emailuri).
+
+- **AdSense:** oprit „Allow additional triggers for vignette ads” (reclama pe tot ecranul la inactivitate sau la
+  revenirea în filă). Restul e neschimbat: vinietele la clic pe linkuri, ancora, șinele laterale. Ancora pe desktop
+  e **pornită**, deși mai sus scrie că a fost oprită pe 17 decembrie. Venitul scade fiindcă scad vizitele de
+  sărbători: 18→23 decembrie, afișări −37%, RPM −5%. Reper: RPM ≈ 1,6 € din 18 decembrie, 0,44 € înainte.
+  Sesiunile cu un calcul, pe homepage: 73,45% (11–15 dec.) → 68,11% (18–22 dec.), cauză nedovedită.
+- **`/zile-libere-2027`:** 8 ianuarie, 31 mai și 29 noiembrie sunt libere pentru bugetari, cu recuperare
+  (HG 1.060/2026, Monitorul Oficial 1043 din 21 decembrie). Pagina spunea că e doar proiect. Mențiune și pe
+  `/zile-lucratoare-2027`. Reper GSC: „8 ianuarie 2027 zi libera”, 915 afișări în 14 zile, poziția 9,7.
+- **Net → brut, pe homepage, nu pe pagină proprie.** Am construit `/calculator-salariu-brut` și am renunțat înainte
+  de publicare: proprietarul a observat că ar împărți traficul homepage-ului. GSC, 26 nov.–24 dec.: la „calculator
+  salariu brut”, 5.669 din 5.670 de afișări sunt ale homepage-ului (poziția 3,5); la „calculator salariu net”, toate
+  53.251 (poziția 2,2). **Nu face pagină separată pentru brut sau net.** Homepage-ul are acum un tabel net → brut
+  (3.000–10.000 lei), cu cifrele din motor.
+- **Paginile pe sume `/calculator/*`** au trecut pe 2027 (titlu, descriere, text), în afara celor cu minimul din
+  semestrul I 2026. Erau 108.663 de afișări în 90 de zile, cu CTR 0,2%.
+- **`/noutati/tichete-de-masa-2026`:** titlu pe 2027 și tabel pe ianuarie–martie 2027 (18, 20 și 23 de zile × 45 lei).
+- **„Colectare anunțuri”, programarea oprită** (`colectare-anunturi.yml`), după „nu mai colectăm” din 12 noiembrie.
+  Picase în fiecare noapte din 14 noiembrie, după două ore de citit: cu ofertele ANOFM din 13 noiembrie, agregarea dă
+  la zidar minimul declarat drept cifră, iar `test-concluzie.mjs` refuză. Cifrele de pe meserii rămân cele din 13
+  noiembrie. Înainte de repornire se repară agregarea, nu testul.
+- **Fără colectare nu mai publică nimeni zilnic:** `/zile-lucratoare-*` marchează luna curentă la build, deci la
+  început de lună trebuie o publicare, altfel rămâne luna veche.
+- **Viteză (date reale, 28 de zile):** homepage LCP 2.493 ms (prag 2.500) și INP 196 ms (prag 200). Orice script sau
+  reclamă în plus pe homepage le poate trece peste prag.
+
+**De verificat pe la 7 ianuarie:** titlurile 2027 în GSC, poziția homepage-ului la „net” și „brut”, rata de calcule,
+RPM, „8 ianuarie”, plafonul micro la cursul BNR din 31 decembrie, luna curentă pe zile lucrătoare.
