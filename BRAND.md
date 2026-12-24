@@ -350,7 +350,7 @@ raza de colț la urmă, ca trecere unică.
 | Iconuri, culori PWA | `src/app/manifest.ts`, `src/app/icon.svg`, `src/app/layout.tsx` (`viewport.themeColor`) |
 | Wordmark | `src/app/components/Logo.tsx` |
 | Numele mărcii, metadate, OG, titluri | `src/lib/seo.ts` (`NUME_SITE`), `src/app/layout.tsx` |
-| Constante fiscale și context de proiect | `CLAUDE.md` |
+| Constante fiscale | `src/lib/fiscal.ts` |
 | Drepturi asupra mărcii și conținutului | `LICENSING.md` |
 
 - Un token se modifică **doar în `@theme`**. Suprascrierea locală a unei culori de

@@ -8,7 +8,7 @@ import { grilaEducatie } from "@/lib/repere-meserii";
  * salariul-concluzie: o cifră, brutul ei, vârful grilei și câteva trepte. Aici nu e nevoie de
  * anunțuri: salariul îl stabilește legea. Cifra e salariul de pornire, înainte de vechime și
  * sporuri; tabelul complet al grilei rămâne mai jos, pe pagină. Fără anul actului în primul
- * ecran (CLAUDE.md, „Niciun an vechi în prima parte a paginii”).
+ * ecran („Niciun an vechi în prima parte a paginii”).
  */
 
 type Treapta = { eticheta: string; brut: number; net: number };

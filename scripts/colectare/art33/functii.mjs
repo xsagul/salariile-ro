@@ -1,6 +1,6 @@
 // Legătura dintre denumirea unei funcții din listele art. 33 și meseria din catalog
 // (src/lib/meserii.ts). Reguli stricte, ca la anunțuri: o meserie nu se lărgește ca să
-// atingă un prag (CLAUDE.md).
+// atingă un prag.
 //
 // - Funcțiile de conducere (șef, coordonator, director, manager, adjunct) nu intră: sunt alt
 //   post, cu indemnizație de conducere.

@@ -2,8 +2,8 @@
 //
 // De ce ANOFM: angajatorii sunt obligați prin Legea 76/2002 să declare locurile vacante,
 // iar fiecare ofertă are cod COR, salariu minim și maxim, baza declarată (brut/net/fără),
-// normă, experiența cerută, studii, județ și CUI. Decizia de colectare continuă:
-// CLAUDE.md, 26 septembrie 2026; măsurătorile: research/meserii-2026-09-26/.
+// normă, experiența cerută, studii, județ și CUI. Colectare continuă,
+// decisă pe 26 septembrie 2026; măsurătorile: research/meserii-2026-09-26/.
 //
 //   node scripts/colectare/anofm.mjs [--dir=colectare/anofm] [--zi=AAAA-LL-ZZ]
 //

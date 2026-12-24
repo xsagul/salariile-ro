@@ -1,6 +1,6 @@
 // Vacanțele școlare, din ordinul ministrului educației privind structura anului școlar.
 // Proprietarul faptului: acest fișier. Se adaugă un an școlar nou numai după publicarea
-// ordinului în Monitorul Oficial (regula „numai legislație în vigoare”, CLAUDE.md).
+// ordinului în Monitorul Oficial (regula „numai legislație în vigoare”).
 // Adăugate pe 6 noiembrie 2026: primele rezultate la „zile libere 2027” le au, noi nu.
 
 export type Vacanta = { nume: string; perioada: string };
