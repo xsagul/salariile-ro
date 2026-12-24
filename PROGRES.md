@@ -6835,3 +6835,8 @@ sezon. Titlul lui `/salariu-minim` rămâne neatins: s-a schimbat pe 17 și 24 d
 4. **Pagini scăzute după 9 octombrie:** `/calculator-pfa` (poziția 39 → 28) și `/zile-libere-2027` (în jur de 10).
    „zile libere 2027” are 3.600 de căutări pe lună; merită întărită înainte de vara lui 2027.
 5. **Nu se adaugă reclame** cât timp LCP (2.493 ms) și INP (196 ms) sunt la limită pe homepage.
+
+**Emailuri trimise pe 24 decembrie** (din octombrie plecaseră peste 60, aproape fără linkuri; de acum numai cu motiv concret):
+corecturi cu cifre la Playtech (exemplul de concediu medical dă 600–660 lei; corect, circa 443 lei brut) și Puterea
+(prima zi neplătită e cea lucrătoare, nu cea calendaristică); refuz politicos la schimbul de linkuri cerut de ThetaServ
+și la widgetul cerut de InfoBuz. Nu se recontactează.
