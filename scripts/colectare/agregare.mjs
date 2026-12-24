@@ -1,5 +1,5 @@
 // Salariul-concluzie pe meserie: toate sursele, fiecare măsurată corect, apoi o concluzie
-// prin triangulare — nu prin medie ponderată între surse (CLAUDE.md: pilonii nu se topesc
+// prin triangulare — nu prin medie ponderată între surse (pilonii nu se topesc
 // într-o cifră fără sursă). Decizia proprietarului, 26 septembrie 2026.
 //
 //   npx tsx scripts/colectare/agregare.mjs [--out=colectare/agregat/meserii.json]

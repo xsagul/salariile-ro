@@ -1,6 +1,6 @@
 // Rezumatul ofertelor ANOFM pe meseriile din catalog (legătura: codul COR din
 // src/lib/meserii.ts). Cercetare, nu publicare: pragurile de afișare rămân în
-// scripts/crawler/policy.mjs, iar pilonii nu se topesc într-o cifră (CLAUDE.md).
+// scripts/crawler/policy.mjs, iar pilonii nu se topesc într-o cifră.
 //
 //   node scripts/colectare/anofm-rezumat.mjs [--dir=colectare/anofm] [--out=fisier.json]
 //

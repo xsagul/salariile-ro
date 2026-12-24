@@ -8,8 +8,8 @@
 //   - 14 aug 2026: AdSense scos, pagina rescrisă din nou.
 //
 // Din 17 septembrie 2026: CMP-ul Google din AdSense gestionează acordul pentru
-// GA4 prin Consent Mode. Din 15 octombrie 2026 (mandatul de venituri din
-// CLAUDE.md) site-ul afișează reclame AdSense, după aceeași alegere din CMP.
+// GA4 prin Consent Mode. Din 15 octombrie 2026
+// site-ul afișează reclame AdSense, după aceeași alegere din CMP.
 
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";

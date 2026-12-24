@@ -74,7 +74,7 @@ for (const m of agregat.meserii) {
       peJudet: Object.entries(P.peJudet).map(([k, v]) => ({ judet: JUDETE[k] ?? k, randuri: v.randuri, institutii: v.institutii, net: v.net.mediana }))
         .sort((a, b) => b.net - a.net),
     } : null,
-    // Sub praguri nu se arată nimic, nici ca verificare (CLAUDE.md): anunțurile numai peste
+    // Sub praguri nu se arată nimic, nici ca verificare: anunțurile numai peste
     // pragurile lor, ANOFM numai cu 20 de oferte și 10 angajatori pe un COR al meseriei singure,
     // salariile plătite numai peste pragurile de la agregare.
     oferit: m.oferit?.netCentral && m.oferit.trece ? { net: m.oferit.netCentral, anunturi: m.oferit.anunturi } : null,

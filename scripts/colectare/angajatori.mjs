@@ -2,8 +2,8 @@
 //
 // Kaufland și Lidl (grupul Schwarz) folosesc aceeași platformă, cu un API public de căutare
 // (/api/v1/search) care dă, pe fiecare anunț, salariul într-un câmp structurat
-// („5500 lei brut”), norma, orele și orașul cu coordonate. Decizia de colectare continuă:
-// CLAUDE.md, 26 septembrie 2026.
+// („5500 lei brut”), norma, orele și orașul cu coordonate. Colectare continuă,
+// decisă pe 26 septembrie 2026.
 //
 //   node scripts/colectare/angajatori.mjs [--dir=colectare/angajatori] [--zi=AAAA-LL-ZZ]
 //

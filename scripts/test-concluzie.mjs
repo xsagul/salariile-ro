@@ -1,5 +1,5 @@
 // Regulile de publicare ale salariului-concluzie (src/data/salariu-concluzie.json).
-// Sub praguri nu se arată nimic — nici cifră, nici interval, nici ca verificare (CLAUDE.md).
+// Sub praguri nu se arată nimic — nici cifră, nici interval, nici ca verificare.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 

@@ -6,7 +6,7 @@
 // pagina engleza trebuie sa fie exact acelasi calculator, nu o varianta
 // simplificata. O componenta duplicata ar diverge de la prima modificare a
 // regulilor fiscale — una dintre cele doua ar ramane in urma tacut, exact
-// tiparul pe care CLAUDE.md il interzice („un fapt viu are exact un
+// tiparul de evitat („un fapt viu are exact un
 // proprietar"). Aici textele au un proprietar, iar logica ramane in
 // `CalculatorSalariu.tsx`, in continuare una singura.
 //

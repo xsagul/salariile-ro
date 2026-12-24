@@ -1,7 +1,7 @@
 name: Colectare zilnică
 
-# Colectare continuă din mai multe surse (decizia proprietarului, 26 septembrie 2026;
-# CLAUDE.md). Zilnic: ofertele noi ANOFM, apoi salariul-concluzie recalculat și publicat numai
+# Colectare continuă din mai multe surse (decizia proprietarului, 26 septembrie 2026).
+# Zilnic: ofertele noi ANOFM, apoi salariul-concluzie recalculat și publicat numai
 # dacă trec testele. Commit-ul are [skip ci] când s-au schimbat doar datele brute; când se
 # schimbă cifrele publicate, rulează CI-ul, iar Cloudflare publică site-ul.
 #
