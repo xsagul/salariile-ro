@@ -7,6 +7,7 @@ import { masoaraCalcul, trimiteEveniment } from "@/lib/analytics";
 import {
   calculeazaCuRegim,
   calculeazaBrutDinNetCuRegim,
+  aceleasiReguliFiscale,
   REGIM_FISCAL_CURENT,
   REGIMURI_FISCALE_SALARIU,
   regimPentruLuna,
@@ -105,7 +106,7 @@ function buildResult(
 
 // ─── Luna salariului ────────────────────────────────────────────────────────
 // Cerută de proprietar pe 25 septembrie 2026, ca la impozitsalariu.ro și
-// calculator-salarii.ro: anii care încă se caută (2024–2026), cu regulile fiscale
+// calculator-salarii.ro: anii care încă se caută (din 2024), cu regulile fiscale
 // ale fiecărei luni (src/lib/fiscal.ts). Lunile se aleg din primul regim cunoscut
 // până la ultimul; valoarea e „AAAA-LL”.
 const REGIMURI = Object.values(REGIMURI_FISCALE_SALARIU);
@@ -541,7 +542,7 @@ async function generarePDFFluturas(opts: {
   // ─── Rețineri ─────────────────────────────────────────────────────────────
   sectiune(t.pdfRetineri);
   if (facilitateEf > 0) {
-    rand("Suma netaxabila salariu minim (OUG 89/2025)", lei(facilitateEf), { dim: true });
+    rand("Suma netaxabila salariu minim", lei(facilitateEf), { dim: true });
   }
   rand(`C.A.S. pensii 25% (baza: ${lei(bazaCas)})`, lei(rez.cas));
   rand(`C.A.S.S. sanatate 10% (baza: ${lei(bazaCass)})`, lei(rez.cass));
@@ -584,7 +585,7 @@ async function generarePDFFluturas(opts: {
   doc.setFontSize(7);
   doc.setTextColor(120);
   doc.text(
-    fixDiacritice("Document informativ generat pe salariile.ro, conform HG 146/2026 si OUG 89/2025."),
+    fixDiacritice("Document informativ generat pe salariile.ro, conform HG 146/2026, OUG 89/2025 si OUG 54/2026."),
     pageWidth / 2, y, { align: "center" }
   );
   y += 3.6;
@@ -834,7 +835,7 @@ export default function CalculatorSalariu({
         varianta: fluturas ? undefined : mod === "brut" ? "brut_in_net" : "net_in_brut",
         avansat,
         moneda,
-        perioada: cuPerioada ? (regimActiv === REGIM_FISCAL_CURENT ? "curenta" : regimActiv) : undefined,
+        perioada: cuPerioada ? (aceleasiReguliFiscale(regimActiv, REGIM_FISCAL_CURENT) ? "curenta" : regimActiv) : undefined,
       });
     }
 
@@ -998,7 +999,7 @@ export default function CalculatorSalariu({
     }
   };
   const pdfSus = fluturas && !embedded;
-  const pdfDisponibil = rezAfisat !== null && rezRegim === REGIM_FISCAL_CURENT;
+  const pdfDisponibil = rezAfisat !== null && aceleasiReguliFiscale(rezRegim, REGIM_FISCAL_CURENT);
   const pdfDezactivat = stale || pdfStatus === "generating";
   const butonPdf = pdfDisponibil && (
     <button
@@ -1183,7 +1184,9 @@ export default function CalculatorSalariu({
                       const an = e.target.value;
                       const luniAn = LUNI_CALCULATOR.filter((l) => l.startsWith(an));
                       const aceeasiLuna = `${an}-${perioada.slice(5, 7)}`;
-                      setPerioada(luniAn.includes(aceeasiLuna) ? aceeasiLuna : luniAn[luniAn.length - 1]);
+                      // Un an nou are reguli publicate doar pentru primele luni: din decembrie
+                      // 2026, alegerea lui 2027 duce la ianuarie, nu la ultima lună cunoscută.
+                      setPerioada(luniAn.includes(aceeasiLuna) ? aceeasiLuna : luniAn[0]);
                     }}
                     className={`${controlBox} min-h-11 cursor-pointer appearance-none pr-6 tabular-nums`}
                   >
@@ -1747,7 +1750,7 @@ export default function CalculatorSalariu({
             </p>
           )}
 
-          {rezAfisat && rezRegim !== REGIM_FISCAL_CURENT && (
+          {rezAfisat && !aceleasiReguliFiscale(rezRegim, REGIM_FISCAL_CURENT) && (
             <p className="mt-5 text-xs text-stone-600">
               {t.notaIstoric(cuPerioada ? numeLuna(perioada, t.luni) : numeRegim(rezRegim, t.luni))}
             </p>

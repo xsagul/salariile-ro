@@ -11,6 +11,16 @@ export const PLAFON_CAS_12_2026 = 12 * SALARIU_MINIM_PFA_2026;
 export const PLAFON_CAS_24_2026 = 24 * SALARIU_MINIM_PFA_2026;
 export const PLAFON_CASS_MAXIM_2026 = 72 * SALARIU_MINIM_PFA_2026;
 
+// Pragurile anului 2027, pentru tabelul informativ din /calculator-pfa. Minimul de la
+// 1 ianuarie 2027 e 4.325 lei (HG 146/2026, în vigoare; proiectul de 4.600 lei e pentru
+// 1 iulie și n-ar atinge pragurile anului). Motorul de mai jos calculează tot anul 2026:
+// pentru el se depune declarația până pe 25 mai 2027.
+export const SALARIU_MINIM_PFA_2027 = 4_325;
+export const PLAFON_CASS_MINIM_2027 = 6 * SALARIU_MINIM_PFA_2027;
+export const PLAFON_CAS_12_2027 = 12 * SALARIU_MINIM_PFA_2027;
+export const PLAFON_CAS_24_2027 = 24 * SALARIU_MINIM_PFA_2027;
+export const PLAFON_CASS_MAXIM_2027 = 72 * SALARIU_MINIM_PFA_2027;
+
 /**
  * Pragul care scoate un PFA de pe normă de venit: venit brut peste echivalentul
  * în lei a 25.000 euro într-un an duce, din anul fiscal următor, la obligația

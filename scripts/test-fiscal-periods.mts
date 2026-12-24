@@ -96,6 +96,8 @@ assert.deepEqual(minim(3300, "2024-S1"), { net: 2079, facilitate: 200, cam: 70, 
 assert.deepEqual(minim(3700, "2024-S2"), { net: 2363, facilitate: 300, cam: 77, deducere: 740 }, "Minimul din iulie–decembrie 2024");
 assert.deepEqual(minim(4050, "2025"), { net: 2574, facilitate: 300, cam: 84, deducere: 810 }, "Minimul din 2025");
 
+assert.deepEqual(minim(4325, "2027-S1"), { net: 2699, facilitate: 200, cam: 93, deducere: 865 }, "Minimul din ianuarie–iunie 2027 (OUG 54/2026 art. 60)");
+
 // Plafonul: 4.000 lei în 2024, 4.300 în 2025. Peste el, fără facilitate.
 const { calculeazaCuRegim, regimPentruLuna } = await import(fiscalModulePath);
 const intrare = (brut: number, tichete = 0) => ({
@@ -128,7 +130,7 @@ assert.equal(cuTichete(6000, 400, "2026-S2", { varstaSub26: true }).deducere, 0,
 // cădea sub țintă în 12.310 din 51.030 de cazuri (26 septembrie 2026).
 const { calculeazaBrutDinNetCuRegim } = await import(fiscalModulePath);
 const standard = { tichete: "", functieDeBAza: true, persoanePretretinere: 0, varstaSub26: false, copiiScolarizati: 0, scutitImpozit: false };
-for (const regim of ["2024-S1", "2024-S2", "2025", "2026-S1", "2026-S2"]) {
+for (const regim of ["2024-S1", "2024-S2", "2025", "2026-S1", "2026-S2", "2027-S1"]) {
   for (const tichete of ["", "945"]) {
     for (let net = 100; net <= 9000; net += 13) {
       const intrareNet = { ...standard, tichete };
@@ -142,10 +144,14 @@ assert.equal(brutDinNetStandardCuRegim(2500, "2026-S2"), 4127, "Netul 2.500: bru
 
 // Luna aleasă în calculator → perioada fiscală.
 assert.deepEqual(
-  [[2024, 1], [2024, 6], [2024, 7], [2024, 12], [2025, 1], [2025, 12], [2026, 1], [2026, 6], [2026, 7], [2026, 12], [2023, 12], [2027, 1]]
+  [[2024, 1], [2024, 6], [2024, 7], [2024, 12], [2025, 1], [2025, 12], [2026, 1], [2026, 6], [2026, 7], [2026, 12], [2023, 12], [2027, 1], [2027, 6], [2027, 7]]
     .map(([an, luna]) => regimPentruLuna(an, luna)),
-  ["2024-S1", "2024-S1", "2024-S2", "2024-S2", "2025", "2025", "2026-S1", "2026-S1", "2026-S2", "2026-S2", null, null],
-  "Fiecare lună 2024–2026 are exact o perioadă fiscală; în afara lor, niciuna",
+  ["2024-S1", "2024-S1", "2024-S2", "2024-S2", "2025", "2025", "2026-S1", "2026-S1", "2026-S2", "2026-S2", null, "2027-S1", "2027-S1", null],
+  "Fiecare lună din ianuarie 2024 până în iunie 2027 are exact o perioadă fiscală; în afara lor, niciuna",
 );
 
-console.log("OK: regresii fiscale 2024, 2025 și S1/S2 2026");
+const { aceleasiReguliFiscale } = await import(fiscalModulePath);
+assert.equal(aceleasiReguliFiscale("2026-S2", "2027-S1"), true, "Ianuarie–iunie 2027 păstrează regulile din iulie–decembrie 2026");
+assert.equal(aceleasiReguliFiscale("2026-S1", "2026-S2"), false, "Semestrele lui 2026 au reguli diferite");
+
+console.log("OK: regresii fiscale 2024, 2025, 2026 și ianuarie–iunie 2027");

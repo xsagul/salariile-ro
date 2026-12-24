@@ -112,7 +112,7 @@ const homepageJsonLd = {
       name: "Calculator Salariu Net România",
       url: "https://salariile.ro/",
       description:
-        "Calculator salariu net din brut pentru România. Actualizat conform legislației fiscale în vigoare: HG 146/2026, OUG 89/2025.",
+        "Calculator salariu net din brut pentru România. Actualizat conform legislației fiscale în vigoare: HG 146/2026, OUG 89/2025, OUG 54/2026.",
       applicationCategory: "FinanceApplication",
       operatingSystem: "All",
       // isAccessibleForFree în loc de offers – evităm cerința Google pentru
@@ -125,7 +125,7 @@ const homepageJsonLd = {
         "Calcul net din brut",
         "Calcul brut din net",
         "Deducere personală automată",
-        "Facilitate salariu minim (OUG 89/2025)",
+        "Facilitate salariu minim (OUG 89/2025, OUG 54/2026)",
         "Cost total angajator (CAM 2,25%)",
         "Tichete de masă",
       ],
@@ -251,7 +251,8 @@ export default function Page() {
                   <h3 className="mb-2 text-base font-bold tracking-[-0.01em] text-stone-900">Surse oficiale</h3>
                   <ul className={`${LISTA_CARD} [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-stone-600`}>
                     <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">HG 146/2026 – salariul minim</a></li>
-                    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener">OUG 89/2025 – facilitate salariu minim</a></li>
+                    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener">OUG 89/2025 – facilitate salariu minim în 2026</a></li>
+                    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/317336" target="_blank" rel="noopener">OUG 54/2026 – facilitate salariu minim în 2027</a></li>
                     <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024 – eliminare facilități IT/construcții</a></li>
                     <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/257144" target="_blank" rel="noopener">Codul Fiscal (Legea 227/2015) – contribuții, impozit, deduceri</a></li>
                     <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/75203" target="_blank" rel="noopener">Codul Muncii (Legea 53/2003) – salariul în contract</a></li>

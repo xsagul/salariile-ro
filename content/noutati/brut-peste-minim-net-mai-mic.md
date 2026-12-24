@@ -2,7 +2,7 @@
 title: "Un leu peste minim scade netul cu 85 lei"
 description: "O mărire de un leu peste salariul minim te poate lăsa cu mai puțini bani în mână. De ce se întâmplă, cine e afectat și ce să ceri ca să nu pierzi."
 date: "2026-11-06"
-updated: "2026-11-19"
+updated: "2026-12-24"
 hero: "/noutati/brut-peste-minim-net-mai-mic-v2.webp"
 heroAlt: "Ilustrație editorială: o capcană de șoareci din lemn, cu o monedă de aur pusă drept momeală, și un plic de salariu albastru lângă ea."
 ---
@@ -57,15 +57,16 @@ Multe calculatoare de salariu primesc doar brutul și presupun că salariul de b
 
 **Dacă primești sporuri sau faci ore suplimentare**, uită-te pe fluturaș în lunile în care brutul trece de 4.600 de lei. Dacă rândul cu scutirea dispare, acolo e explicația.
 
-**Dacă nu primești nicio mărire**, rămâi cel puțin cu scutirea, până la sfârșitul anului.
+**Dacă nu primești nicio mărire**, rămâi cel puțin cu scutirea: 200 de lei până în iunie 2027, apoi 100 de lei.
 
 ## Ce se întâmplă de la 1 ianuarie
 
-Scutirea e scrisă în lege doar până la 31 decembrie 2026. Dacă nu o prelungește nimeni, dispare pentru toată lumea, iar odată cu ea dispare și capcana: toți cei plătiți la minim vor primi puțin mai puțin în mână. Detalii în articolul despre [salariul minim în 2027](/noutati/salariul-minim-2027).
+Nimic nou pentru jumătate de an: scutirea de 200 de lei a fost prelungită până la 30 iunie 2027, cu același plafon de 4.600 de lei, deci capcana rămâne. Din iulie, scutirea scade la 100 de lei, iar plafonul urcă la 4.800 de lei. Detalii în articolul despre [salariul minim în 2027](/noutati/salariul-minim-2027).
 
 ## Surse
 
 - [OUG nr. 89/2025 – suma de 200 lei netaxată, condițiile și plafonul de 4.600 lei](https://legislatie.just.ro/Public/DetaliiDocumentAfis/305817)
+- [OUG nr. 54/2026, art. 60 – prelungirea scutirii în 2027](https://legislatie.just.ro/Public/DetaliiDocument/317336)
 - [HG nr. 146/2026 – salariul minim de 4.325 lei din 1 iulie 2026](https://legislatie.just.ro/Public/DetaliiDocument/308231)
 
 Sumele sunt calculate cu [calculatorul salariile.ro](/), pentru un salariat cu normă întreagă, la funcția de bază, fără persoane în întreținere și fără tichete.

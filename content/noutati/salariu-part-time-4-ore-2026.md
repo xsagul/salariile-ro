@@ -2,7 +2,7 @@
 title: "Salariu part-time 4 ore 2026: net și fluturaș"
 description: "Cât iei în mână la 2, 4 sau 6 ore pe zi în 2026, cum verifici reținerile pe fluturaș și de ce contractul part-time costă mai mult angajatorul."
 date: "2026-11-06"
-updated: "2026-11-19"
+updated: "2026-12-24"
 hero: "/noutati/salariu-part-time-4-ore-2026-v2.webp"
 heroAlt: "Ilustrație editorială: un ceas de perete servit pe farfurie ca o prăjitură, cu o felie tăiată, și o paletă de tort lângă el."
 ---
@@ -21,7 +21,7 @@ Pe oră, salariul minim înseamnă cam 26 de lei brut, indiferent dacă lucrezi 
 
 ## De ce angajarea part-time costă mult firma
 
-Din 2023 se aplică o regulă care face contractele part-time scumpe pentru angajatori: **pensia și sănătatea se plătesc cel puțin ca pentru salariul minim**, chiar dacă salariatul câștigă mult mai puțin. Până la 31 decembrie 2026, pragul e puțin mai mic decât salariul minim, de 4.125 de lei.
+Din 2023 se aplică o regulă care face contractele part-time scumpe pentru angajatori: **pensia și sănătatea se plătesc cel puțin ca pentru salariul minim**, chiar dacă salariatul câștigă mult mai puțin. Pragul e puțin mai mic decât salariul minim, de 4.125 de lei, și rămâne așa până la 30 iunie 2027.
 
 Tu plătești contribuțiile din salariul tău, ca toată lumea. Diferența până la prag o pune firma din buzunarul ei. La 4 ore pe zi, asta înseamnă pentru angajator aproape 700 de lei în plus în fiecare lună, peste salariul tău.
 
@@ -63,7 +63,7 @@ Tot la part-time, scutirea de 200 de lei care există la salariul minim nu se ap
 
 ## Se schimbă ceva?
 
-În Parlament există de câțiva ani proiecte care ar elimina regula, dar niciunul n-a devenit lege. Ce se aplică acum și ce ar trebui să se întâmple ca regula să dispară explicăm în articolul despre [suprataxarea part-time](/noutati/suprataxare-part-time).
+Parlamentul a votat în decembrie 2026 o lege care elimină regula, dar ea a fost contestată la Curtea Constituțională și nu se aplică. Ce e în vigoare acum și ce ar trebui să se întâmple ca regula să dispară explicăm în articolul despre [suprataxarea part-time](/noutati/suprataxare-part-time).
 
 Pentru orele tale și situația ta, [calculatorul de salariu part-time](/calculator-salariu-part-time) arată netul și cât plătește firma, cu sau fără excepție.
 
@@ -71,6 +71,7 @@ Pentru orele tale și situația ta, [calculatorul de salariu part-time](/calcula
 
 - [Codul fiscal – Legea nr. 227/2015, forma actualizată: art. 146 (baza minimă și excepțiile pentru pensie) și art. 168 (sănătate)](https://legislatie.just.ro/Public/DetaliiDocument/171282)
 - [OUG nr. 89/2025 – pragul de 4.125 lei pentru iulie–decembrie 2026](https://legislatie.just.ro/Public/DetaliiDocumentAfis/305817)
+- [OUG nr. 54/2026, art. 60 alin. (5) – același prag pentru ianuarie–iunie 2027](https://legislatie.just.ro/Public/DetaliiDocument/317336)
 - [HG nr. 146/2026 – salariul minim de 4.325 lei din 1 iulie 2026](https://legislatie.just.ro/Public/DetaliiDocument/308231)
 - [Codul Muncii, art. 260 – amenda pentru depășirea programului la part-time](https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646)
 

@@ -1,17 +1,17 @@
 ---
 title: "Suprataxarea part-time 2026: ce se aplică"
-description: "Nu, suprataxarea part-time se aplică și acum: nicio lege nu a eliminat-o. Ce înseamnă, de ce a apărut, cine scapă de ea și ce ar trebui să se schimbe."
+description: "Nu, suprataxarea part-time se aplică și în ianuarie 2027: legea care o elimină e contestată la CCR. Ce înseamnă, cine scapă și ce urmează."
 date: "2026-11-06"
-updated: "2026-12-18"
+updated: "2026-12-24"
 hero: "/noutati/suprataxare-part-time-v2.webp"
 heroAlt: "Ilustrație editorială: o servietă mică, cu un ceas pe jumătate colorat, legată cu un lanț de o bilă grea de fier."
 ---
 
-**Nu, suprataxarea contractelor part-time nu s-a eliminat: regula se aplică în continuare și la final de 2026.** De câțiva ani apar periodic titluri care anunță că „se elimină”, iar în Parlament stau mai multe proiecte în acest sens. Niciunul nu a fost însă votat definitiv. Până când o lege nouă apare în Monitorul Oficial, firmele plătesc în continuare pentru un angajat part-time contribuții aproape ca pentru unul cu normă întreagă.
+**Nu, suprataxarea contractelor part-time nu s-a eliminat: regula se aplică și în ianuarie 2027.** Parlamentul a votat în decembrie 2026 o lege care o elimină, dar legea a fost contestată la Curtea Constituțională înainte să intre în vigoare. Până când apare în Monitorul Oficial, firmele plătesc în continuare pentru un angajat part-time contribuții aproape ca pentru unul cu normă întreagă.
 
 ## Ce înseamnă „suprataxarea”
 
-Pentru un contract part-time, pensia și sănătatea nu se plătesc doar din salariul real al angajatului, ci **cel puțin ca pentru [salariul minim pe economie](/salariu-minim)**. Până la 31 decembrie 2026, pragul e ceva mai mic decât salariul minim, de 4.125 de lei.
+Pentru un contract part-time, pensia și sănătatea nu se plătesc doar din salariul real al angajatului, ci **cel puțin ca pentru [salariul minim pe economie](/salariu-minim)**. Pragul e ceva mai mic decât salariul minim: 4.125 de lei, până la 30 iunie 2027.
 
 Angajatul plătește contribuțiile din salariul lui, ca oricine. Diferența până la prag o pune firma. Cu cât programul e mai scurt, cu atât diferența e mai mare. La un contract de 2 ore pe zi, firma plătește în contribuții suplimentare aproape cât îi dă omului ca salariu brut.
 
@@ -35,23 +35,23 @@ Diferența nu se plătește pentru:
 
 Pentru ei, part-time-ul costă firma cât e normal. Excepția trebuie dovedită cu acte, păstrate de angajator. Detalii și exemple găsești în articolul despre [salariul part-time la 4 ore](/noutati/salariu-part-time-4-ore-2026).
 
-## Ce se discută
+## Legea votată în decembrie 2026
 
-Ideea eliminării regulii revine aproape în fiecare an. Proiectele depuse în Parlament merg, în linii mari, în aceeași direcție: contribuțiile pentru part-time să se plătească doar din salariul real, proporțional cu orele lucrate.
+Pe 9 decembrie 2026, Camera Deputaților a dat votul final pe un proiect care elimină regula: contribuțiile pentru part-time s-ar plăti doar din salariul real. Textul votat prevede aplicarea din 1 ianuarie 2027.
 
-Până în decembrie 2026, niciun proiect nu a trecut de votul final. În septembrie 2026, un vot programat în Camera Deputaților a fost amânat înainte de plen.
+Pe 17 decembrie, grupul PSD a contestat legea la Curtea Constituțională. Potrivit presei de specialitate, dezbaterea e programată pe **17 februarie 2027**. Până la o decizie și până la publicarea în Monitorul Oficial, legea nu se aplică.
 
 Argumentele se repetă de fiecare dată. Susținătorii spun că regula descurajează munca legală cu program redus și îi împinge pe oameni spre munca la negru. Cei care se opun spun că, fără ea, s-ar întoarce contractele fictive de 2 ore și că bugetul ar pierde bani.
 
 ## Ce trebuie să se întâmple ca regula să dispară
 
-Un proiect de lege trece prin Senat și prin Camera Deputaților, apoi e promulgat de președinte și publicat în Monitorul Oficial. Abia atunci se schimbă ceva, și doar de la data scrisă în lege. Adesea, data de aplicare e la câteva luni după publicare, pentru ca firmele să-și poată adapta calculele.
+Votul din Parlament a trecut. Urmează decizia Curții Constituționale. Dacă legea e găsită în regulă, o promulgă președintele și apare în Monitorul Oficial. Abia atunci se schimbă ceva.
 
 Așadar, un vot în Parlament, oricât de mediatizat, nu schimbă încă nimic pe fluturașul din luna respectivă.
 
-## Ce se schimbă oricum de la 1 ianuarie
+## Ce se aplică de la 1 ianuarie
 
-Pragul redus, de 4.125 de lei, e scris în lege doar pentru iulie–decembrie 2026. Dacă nu e prelungit, de la 1 ianuarie 2027 pragul revine la nivelul întreg al salariului minim. Pentru firme, asta înseamnă o diferență ceva mai mare de plătit pentru fiecare angajat part-time fără excepție, cam 70 de lei în plus pe lună.
+Pragul rămâne 4.125 de lei între ianuarie și iunie 2027, deci firmele plătesc la fel ca până acum. Din iulie, din salariul minim se scad doar 100 de lei în loc de 200, așa că pragul crește: la salariul minim de acum, ar fi 4.225 de lei.
 
 ## Ce faci până atunci
 
@@ -67,5 +67,7 @@ Dacă regula se schimbă, actualizăm articolul și [calculatorul de salariu par
 
 - [Codul fiscal – Legea nr. 227/2015, forma actualizată: art. 146 (baza minimă la part-time și excepțiile)](https://legislatie.just.ro/Public/DetaliiDocument/171282)
 - [OUG nr. 89/2025 – pragul de 4.125 lei pentru iulie–decembrie 2026](https://legislatie.just.ro/Public/DetaliiDocumentAfis/305817)
-- [Camera Deputaților – ordinea de zi a plenului](https://www.cdep.ro/ords/pls/caseta/ecaseta2015.OrdineZi), verificată pe 6 noiembrie 2026
-- [DC Business – eliminarea taxării contractelor part-time, amânată în ultima clipă](https://www.dcbusiness.ro/eliminarea-taxarii-contractelor-part-time-amanata-in-ultima-clipa_698337.html)
+- [OUG nr. 54/2026, art. 60 alin. (5) – pragul pentru 2027](https://legislatie.just.ro/Public/DetaliiDocument/317336)
+- [Senatul României – fișa legii (L170/2023), cu sesizarea de neconstituționalitate din 17 decembrie 2026](https://www.senat.ro/legis/lista.aspx?an_cls=2023&nr_cls=L170)
+- [CabinetExpert – termenul din 17 februarie 2027 la Curtea Constituțională](https://www.cabinetexpert.ro/2026-12-22/contracte-part-time-2027-eliminarea-suprataxarii-ccr-termen-17-februarie.html)
+- [DC Business – votul final din 9 decembrie 2026](https://www.dcbusiness.ro/contributii-cas-si-cass-pentru-contractele-part-time-ce-se-schimba-din-2027_703485.html)

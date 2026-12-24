@@ -13,6 +13,7 @@ const R: Record<string, { min: number; fac: number; plafon: number; cuTichete: b
   "2025":    { min: 4050, fac: 300, plafon: 4300, cuTichete: false }, // HG 1506/2024; OUG 156/2024 art. LXVI
   "2026-S1": { min: 4050, fac: 300, plafon: 4300, cuTichete: false }, // OUG 89/2025 art. III
   "2026-S2": { min: 4325, fac: 200, plafon: 4600, cuTichete: false }, // HG 146/2026; OUG 89/2025 art. III
+  "2027-S1": { min: 4325, fac: 200, plafon: 4600, cuTichete: false }, // HG 146/2026; OUG 54/2026 art. 60 alin. (1)
 };
 const PROC = [[200, 250, 300, 350, 450]]; // rândul „până la salariul minim”, în zecimi de procent
 for (let r = 1; r <= 40; r++) PROC.push(PROC[0].map((p) => p - 5 * r));
@@ -59,4 +60,4 @@ for (const regim of Object.keys(R) as (keyof typeof R)[]) {
   }
 }
 assert.equal(dif, 0, `Motorul diferă de lege în ${dif} din ${n} combinații:\n${exemple.join("\n")}`);
-console.log(`OK: referința din lege — ${n} combinații, 5 perioade, zero diferențe`);
+console.log(`OK: referința din lege — ${n} combinații, ${Object.keys(R).length} perioade, zero diferențe`);

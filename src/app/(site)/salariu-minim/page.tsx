@@ -370,10 +370,10 @@ function CardUrmatoareaCrestere() {
     <div className={`${card} ${strong} ${links}`}>
       <h3 className={titluCard}>Ce se știe despre 2027</h3>
       <p className={textCard}>
-        În Consiliul Național Tripartit din decembrie 2026, Guvernul a propus un compromis de{" "}
-        <strong>4.600 lei brut</strong> și reducerea sumei netaxate la <strong>100 lei</strong>, dar nicio hotărâre
-        nu a fost încă publicată în Monitorul Oficial. Până atunci rămân în vigoare 4.325 lei brut, iar actuala
-        scutire de 200 lei expiră pe 31 decembrie 2026 dacă nu este prelungită.
+        La 1 ianuarie nu se schimbă nimic: minimul rămâne {fmt(SALARIU_MINIM)} lei brut, iar cei{" "}
+        {fmt(DEDUCERE_MINIM)} de lei netaxați sunt prelungiți până la 30 iunie, deci netul rămâne{" "}
+        <strong>{fmt(ACUM.netBani)} lei</strong>. Din iulie, suma netaxată scade la 100 de lei. Creșterea la 4.600 lei
+        brut din 1 iulie e deocamdată doar un proiect.
       </p>
       <p className="mt-auto pt-4 text-xs text-stone-600">
         <Link href="/noutati/salariul-minim-2027">Salariul minim 2027: ce e sigur și ce se discută</Link>
@@ -418,7 +418,8 @@ function CardSurse() {
       <ul className={`flex flex-col gap-2 text-sm text-stone-600 ${links}`}>
         <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">HG 146/2026</a>: salariul minim din 1 iulie 2026</li>
         <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/291450" target="_blank" rel="noopener">HG 1506/2024</a>: salariul minim din 1 ianuarie 2025</li>
-        <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener">OUG 89/2025</a>: suma netaxată de 300 și 200 lei</li>
+        <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener">OUG 89/2025</a>: suma netaxată de 300 și 200 lei, în 2026</li>
+        <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/317336" target="_blank" rel="noopener">OUG 54/2026</a>: suma netaxată în 2027</li>
         <li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/309674" target="_blank" rel="noopener">OUG 29/2026</a>: agricultura și industria alimentară, aliniate la minimul general</li>
         <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024</a>: eliminarea scutirilor pe sectoare</li>
         <li><a href="https://www.inspectiamuncii.ro/documents/66402/268210/Comunicat%2B1%2Biulie.pdf/c0655b8a-b9d1-4ec7-b641-b470c7bab969" target="_blank" rel="noopener">Inspecția Muncii</a>: actele individuale și raportarea în REGES</li>

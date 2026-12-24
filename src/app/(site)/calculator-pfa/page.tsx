@@ -14,11 +14,16 @@ import {
   calculeazaPFA,
   calculeazaPfaNormaVenit,
   PLAFON_CAS_12_2026,
+  PLAFON_CAS_12_2027,
   PLAFON_CAS_24_2026,
+  PLAFON_CAS_24_2027,
   PLAFON_CASS_MAXIM_2026,
+  PLAFON_CASS_MAXIM_2027,
   PLAFON_CASS_MINIM_2026,
+  PLAFON_CASS_MINIM_2027,
   PLAFON_NORMA_VENIT_LEI,
   SALARIU_MINIM_PFA_2026,
+  SALARIU_MINIM_PFA_2027,
 } from "@/lib/pfa";
 import { PLAFON_MICRO_LEI } from "@/lib/forme-juridice";
 
@@ -112,6 +117,15 @@ const PRAGURI: { efect: string; rest: string }[] = [
     efect: "Sănătatea se plafonează",
     rest: ` peste ${lei(PLAFON_CASS_MAXIM_2026)} lei: cel mult ${lei(PLAFON_CASS_MAXIM_2026 * 0.1)} lei pe an.`,
   },
+];
+
+// Aceleași praguri pe cei doi ani, cu suma de plată la fiecare. Doar informativ:
+// calculatorul de sus rămâne pe 2026, anul pentru care se depune declarația.
+const PRAGURI_2027 = [
+  { prag: "CASS minim, sub", la2026: PLAFON_CASS_MINIM_2026, la2027: PLAFON_CASS_MINIM_2027, cota: 0.1 },
+  { prag: "CAS, de la", la2026: PLAFON_CAS_12_2026, la2027: PLAFON_CAS_12_2027, cota: 0.25 },
+  { prag: "CAS dublu, de la", la2026: PLAFON_CAS_24_2026, la2027: PLAFON_CAS_24_2027, cota: 0.25 },
+  { prag: "CASS maxim, peste", la2026: PLAFON_CASS_MAXIM_2026, la2027: PLAFON_CASS_MAXIM_2027, cota: 0.1 },
 ];
 
 // Data vizibila iese din ACEEASI sursa ca lastmod-ul din sitemap si ca
@@ -292,6 +306,50 @@ export default function CalculatorPfaPage() {
                   <p className="mt-3 text-xs text-stone-600">
                     Dacă ești aproape de prag la final de an, momentul încasării unei facturi poate conta mai mult decât
                     valoarea ei.
+                  </p>
+                </div>
+              </aside>
+            </div>
+
+            {/* Rândul 1b' — Pragurile anului 2027 */}
+            <div className="md:grid md:grid-cols-5 md:gap-6">
+              <div className={`md:col-span-3 ${proseLinks}`}>
+                <h2 className={`${SUB_TITLU_SECTIUNE} ${TITLU_SECTIUNE}`}>Pragurile PFA pentru 2027</h2>
+                <p className={p}>
+                  Pentru ce încasezi din 1 ianuarie 2027, pragurile cresc, fiindcă se socotesc la salariul minim de{" "}
+                  {lei(SALARIU_MINIM_PFA_2027)} de lei. Cotele rămân aceleași.
+                </p>
+                <TabelArticol numeric>
+                    <thead>
+                      <tr>
+                        <th scope="col">Venit net anual</th>
+                        <th scope="col">2027</th>
+                        <th scope="col">Plata pe an</th>
+                        <th scope="col">Prag 2026</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PRAGURI_2027.map((r) => (
+                        <tr key={r.prag}>
+                          <th scope="row">{r.prag}</th>
+                          <td><strong>{lei(r.la2027)} lei</strong></td>
+                          <td>{lei(r.la2027 * r.cota)} lei</td>
+                          <td>{lei(r.la2026)} lei</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                </TabelArticol>
+                <p className="mt-3 text-xs text-stone-600">
+                  O creștere a salariului minim în cursul anului nu schimbă pragurile lui 2027.
+                </p>
+              </div>
+
+              <aside className="mt-8 md:col-span-2 md:mt-0 md:self-start">
+                <div className="flex h-full flex-col rounded-md border border-stone-200 bg-surface p-4 shadow-soft sm:p-6">
+                  <h3 className={CARD_TITLU}>Care an se aplică</h3>
+                  <p className="text-sm text-stone-700">
+                    Contează anul în care ai încasat banii. Veniturile din 2026 se declară până pe 25 mai 2027, cu
+                    pragurile din 2026, și pe ele calculează și instrumentul de sus.
                   </p>
                 </div>
               </aside>

@@ -63,11 +63,11 @@ export const LAST_FISCAL_CONTENT_UPDATE = new Date("2026-11-19T00:00:00.000Z");
 export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   // Date editoriale reale, schimbate numai când conținutul paginii este revizuit.
   // Data intrării în vigoare a unui regim fiscal rămâne descrisă separat în pagină.
-  "/": new Date("2026-11-19T00:00:00.000Z"),
-  "/salariu-minim": new Date("2026-12-17T00:00:00.000Z"),
+  "/": new Date("2026-12-24T00:00:00.000Z"),
+  "/salariu-minim": new Date("2026-12-24T00:00:00.000Z"),
   "/salariu-minim-constructii-2026": new Date("2026-11-19T00:00:00.000Z"),
-  "/calculator-pfa": new Date("2026-11-19T00:00:00.000Z"),
-  "/calculator-salariu-part-time": new Date("2026-11-18T00:00:00.000Z"),
+  "/calculator-pfa": new Date("2026-12-24T00:00:00.000Z"),
+  "/calculator-salariu-part-time": new Date("2026-12-24T00:00:00.000Z"),
   "/calculator-salariu-constructii": new Date("2026-09-24T00:00:00.000Z"),
   "/calculator-salariu-invatamant": new Date("2026-11-19T00:00:00.000Z"),
   "/calculator-salariu-sanatate": new Date("2026-11-19T00:00:00.000Z"),
@@ -94,7 +94,7 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/salarii/locuri-vacante": new Date("2026-08-25T00:00:00.000Z"),
   "/compara": new Date("2026-11-19T00:00:00.000Z"),
   "/adauga-anunt-angajare": new Date("2026-11-15T00:00:00.000Z"),
-  "/metodologie": new Date("2026-09-24T00:00:00.000Z"),
+  "/metodologie": new Date("2026-12-24T00:00:00.000Z"),
   "/deducere-personala-2026": new Date("2026-09-24T00:00:00.000Z"),
   "/zile-libere-2025": new Date("2026-09-25T00:00:00.000Z"),
   "/zile-libere-2026": new Date("2026-11-06T00:00:00.000Z"),

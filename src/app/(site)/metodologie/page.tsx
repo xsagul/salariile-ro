@@ -156,7 +156,7 @@ export default function MetodologiePage() {
           </tbody>
         </table></div>
         <p className="source-note">
-          „rotund” înseamnă rotunjire la cel mai apropiat leu. Suma netaxabilă F este 0 când facilitatea nu se aplică. Pentru salariul minim brut eligibil în 2026, OUG 89/2025 stabilește 300 lei (ianuarie – iunie) și 200 lei (iulie – decembrie). Tabelul descrie cazul standard fără tichete; când există tichete, ele intră în baza CASS și a impozitului, dar nu în baza CAS sau CAM.
+          „rotund” înseamnă rotunjire la cel mai apropiat leu. Suma netaxabilă F este 0 când facilitatea nu se aplică. Pentru salariul minim brut eligibil în 2026, OUG 89/2025 stabilește 300 lei (ianuarie – iunie) și 200 lei (iulie – decembrie). Pentru ianuarie – iunie 2027, OUG 54/2026 păstrează 200 lei, cu același plafon de 4.600 lei. Tabelul descrie cazul standard fără tichete; când există tichete, ele intră în baza CASS și a impozitului, dar nu în baza CAS sau CAM.
         </p>
       </Section>
 
@@ -293,7 +293,8 @@ export default function MetodologiePage() {
           <li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/128646" target="_blank" rel="noopener"><strong>Codul Muncii</strong>, Legea 53/2003</a>, cu modificările ulterioare</li>
           <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><strong>HG 146/2026</strong></a>: salariu minim de la 1 iulie 2026 (MO nr. 196 din 13 martie 2026)</li>
           <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/291450" target="_blank" rel="noopener"><strong>HG 1506/2024</strong></a>: salariu minim de la 1 ianuarie 2025 (MO nr. 1185 din 28 noiembrie 2024)</li>
-          <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener"><strong>OUG 89/2025</strong></a>: facilitate fiscală 300/200 lei pentru salariul minim</li>
+          <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener"><strong>OUG 89/2025</strong></a>: facilitate fiscală 300/200 lei pentru salariul minim, în 2026</li>
+          <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/317336" target="_blank" rel="noopener"><strong>OUG 54/2026</strong></a>, art. 60: facilitate fiscală 200/100 lei pentru salariul minim, în 2027 (MO nr. 1038 din 19 decembrie 2026)</li>
           <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener"><strong>OUG 156/2024</strong></a>: eliminarea scutirilor sectoriale IT, construcții, agroalimentar</li>
           <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/294600" target="_blank" rel="noopener"><strong>HG 35/2025</strong></a>: mecanismul tehnic de stabilire a salariului minim</li>
           <li><strong>Legea 44/2026</strong>: bugetul asigurărilor sociale, valoarea salariului mediu</li>

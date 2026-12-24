@@ -54,10 +54,10 @@ Datele publice, rezultatele calculelor și explicațiile scurte pot fi citate cu
 - [PFA sau SRL? Răspunsul se schimbă de 4 ori](https://salariile.ro/noutati/pfa-sau-srl-2026): comparație calculată la aceleași încasări, pe șase praguri de venit; câștigătorul se inversează de patru ori, iar la 200.000 lei diferența e de 34 de lei pe an
 - [Legea salarizării 2026 a picat. Ce urmează](https://salariile.ro/noutati/legea-salarizarii-2026): negocierile au eșuat pe 26 august 2026 și România pierde 770 mil. euro din PNRR; Legea 153/2017 rămâne în vigoare, cu cifrele reale pe grila didactică
 - [Tinerii din România, tot mai departe de școală și piața muncii](https://salariile.ro/noutati/tineri-neet-romania-2026): aproape unul din cinci tineri din România nu e nici la școală, nici la muncă; primii în Europa, fără mișcare de ani buni
-- [Salariul minim 2027: ce e sigur și ce se discută](https://salariile.ro/noutati/salariul-minim-2027): de la 1 ianuarie rămân 4.325 lei brut, netul scade la 2.616 lei fără prelungirea sumei netaxate, iar creșterea e încă în discuție
+- [Salariul minim 2027: ce e sigur și ce se discută](https://salariile.ro/noutati/salariul-minim-2027): din 1 ianuarie rămân 4.325 lei brut și 2.699 lei net (200 lei netaxați până la 30 iunie, 100 lei din iulie, OUG 54/2026); creșterea la 4.600 lei brut din 1 iulie 2027 e încă proiect
 - [Impozit pe salariu 2026: toate taxele și cât ia statul](https://salariile.ro/noutati/impozit-salariu-2026): 10% impozit, 25% CAS, 10% CASS și 2,25% CAM, calculul pas cu pas și cât ajunge la stat pe trepte de salariu
 - [Salariu part-time 4 ore în 2026](https://salariile.ro/noutati/salariu-part-time-4-ore-2026): 2.163 lei brut și 1.352 lei net la 4 ore, de ce firma plătește 2.899 lei și cine e exceptat de la baza minimă
-- [Se elimină suprataxarea part-time?](https://salariile.ro/noutati/suprataxare-part-time): nu, regula se aplică și acum; cât plătește firma în plus la 2, 4 și 6 ore și ce trebuie să se întâmple ca regula să dispară
+- [Se elimină suprataxarea part-time?](https://salariile.ro/noutati/suprataxare-part-time): nu, regula se aplică și în ianuarie 2027 (legea care o elimină e contestată la CCR); cât plătește firma în plus la 2, 4 și 6 ore și ce trebuie să se întâmple ca regula să dispară
 - [De ce un leu peste salariul minim îți scade netul cu 85 de lei](https://salariile.ro/noutati/brut-peste-minim-net-mai-mic): cum se pierd 85 lei la net când salariul de bază trece cu un leu de minim, și plafonul de 4.600 lei
 - [Interval salarial brut: cât înseamnă în net](https://salariile.ro/noutati/interval-salarial-brut-net): cum transformi o ofertă de tip 6.000–8.000 lei brut în net și ce clarifici înainte să compari
 - [REGES Online: cum intri și îți vezi contractul](https://salariile.ro/noutati/reges-online): registrul electronic al contractelor de muncă, administrat de Inspecția Muncii; cum intră salariatul (ROeID, e-mail și parolă, eIDAS), ce vede în cont, extrasul individual și cel centralizator, termenele angajatorului din HG 295/2025 și starea procesului de anulare
@@ -106,6 +106,8 @@ Datele publice, rezultatele calculelor și explicațiile scurte pot fi citate cu
 
 - Salariu minim brut: 4.050 lei (S1, ian–iun) → 4.325 lei (S2, din 1 iulie), HG 146/2026
 - Salariu minim net: 2.574 lei (S1) → 2.699 lei (S2), cu facilitate OUG 89/2025 de 300/200 lei netaxabili
+- Ianuarie–iunie 2027: tot 4.325 lei brut și 2.699 lei net, cu 200 lei netaxabili (OUG 54/2026, art. 60)
+- Praguri PFA 2027: 25.950 / 51.900 / 103.800 / 311.400 lei (6, 12, 24, 72 de salarii minime de 4.325 lei)
 - Indicator BASS 2026: 9.192 lei brut (Legea 44/2026), ~5.377 lei net standard estimat
 - Ultimul câștig salarial mediu publicat de INS: septembrie 2026, 9.532 lei brut și 5.717 lei net
 - Salariu minim în construcții: 4.582 lei brut, 27,714 lei/oră; fără facilitățile sectoriale eliminate din 2025

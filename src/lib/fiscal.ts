@@ -120,10 +120,37 @@ export const REGIMURI_FISCALE_SALARIU = {
     // chiar dacă în 2026 cele două reduceri au aceeași valoare.
     reducereBazaMinimaContributii: DEDUCERE_MINIM,
   },
+  "2027-S1": {
+    validFrom: "2027-01-01",
+    validTo: "2027-06-30",
+    // HG 146/2026 rămâne în vigoare. OUG 54/2026 art. 60 (MO 1038 din 19 decembrie 2026,
+    // citit integral): 200 lei netaxați, plafon 4.600 lei fără tichete; alin. (5) scade cu
+    // aceeași sumă reperul minim CAS/CASS. Iulie–decembrie 2027 are deja 100 lei și plafon
+    // 4.800 lei, dar perioada se adaugă abia după hotărârea despre salariul minim din iulie:
+    // până atunci cei 4.600 lei brut sunt doar proiect.
+    salariuMinim: 4325,
+    facilitate: 200,
+    plafonFacilitate: 4600,
+    plafonCuTichete: false,
+    reducereBazaMinimaContributii: 200,
+  },
 } as const;
 
 export type RegimFiscalSalariu = keyof typeof REGIMURI_FISCALE_SALARIU;
 export const REGIM_FISCAL_CURENT: RegimFiscalSalariu = "2026-S2";
+
+/** Două perioade cu exact aceleași reguli de calcul, chiar dacă au temeiuri diferite:
+ * iulie–decembrie 2026 și ianuarie–iunie 2027. Pentru ele calculul e același, deci
+ * calculatorul nu tratează una drept „istorică” față de cealaltă. */
+export function aceleasiReguliFiscale(a: RegimFiscalSalariu, b: RegimFiscalSalariu): boolean {
+  const x = REGIMURI_FISCALE_SALARIU[a];
+  const y = REGIMURI_FISCALE_SALARIU[b];
+  return x.salariuMinim === y.salariuMinim
+    && x.facilitate === y.facilitate
+    && x.plafonFacilitate === y.plafonFacilitate
+    && x.plafonCuTichete === y.plafonCuTichete
+    && x.reducereBazaMinimaContributii === y.reducereBazaMinimaContributii;
+}
 
 /** Regimul aplicabil veniturilor unei luni (luna 1–12), sau null în afara perioadelor cunoscute. */
 export function regimPentruLuna(an: number, luna: number): RegimFiscalSalariu | null {

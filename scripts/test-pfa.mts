@@ -173,4 +173,14 @@ assert.equal(
   "Studentul plateste impozit, persoana cu handicap grav sau accentuat nu",
 );
 
-console.log("PFA 2026: 58 aserțiuni fiscale trecute (sistem real + normă + art. 60 + art. 154).");
+// Pragurile 2027 pornesc de la minimul în vigoare la 1 ianuarie 2027, din fiscal.ts.
+const pfa2027 = await import("../src/lib/pfa.ts" as string);
+const { regimPentruLuna: regimLuna, REGIMURI_FISCALE_SALARIU: regimuri } = await import("../src/lib/fiscal.ts" as string);
+assert.equal(pfa2027.SALARIU_MINIM_PFA_2027, regimuri[regimLuna(2027, 1)].salariuMinim, "Reperul PFA 2027 = minimul de la 1 ianuarie 2027");
+assert.deepEqual(
+  [pfa2027.PLAFON_CASS_MINIM_2027, pfa2027.PLAFON_CAS_12_2027, pfa2027.PLAFON_CAS_24_2027, pfa2027.PLAFON_CASS_MAXIM_2027],
+  [25_950, 51_900, 103_800, 311_400],
+  "Pragurile PFA 2027: 6, 12, 24 și 72 de salarii minime",
+);
+
+console.log("PFA 2026: 60 aserțiuni fiscale trecute (sistem real + normă + art. 60 + art. 154).");

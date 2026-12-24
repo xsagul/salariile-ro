@@ -2,7 +2,7 @@
 title: "Impozit pe salariu 2026: taxe și calcul"
 description: "Impozitul pe salariu e 10%, dar din brut mai pleacă pensia și sănătatea. Ce înseamnă fiecare taxă și de ce netul e mult sub brut."
 date: "2026-11-06"
-updated: "2026-11-19"
+updated: "2026-12-24"
 hero: "/noutati/impozit-salariu-2026.webp"
 heroAlt: "Ilustrație editorială: un fluturaș de salariu, un teanc mare de monede din care curg monede spre patru teancuri mici, în fața unei clădiri cu coloane."
 ---
@@ -55,7 +55,7 @@ Toate pragurile sunt explicate pe pagina despre [deducerea personală](/deducere
 
 **Persoanele cu handicap grav sau accentuat** nu plătesc deloc impozit pe salariu. Pensia și sănătatea se plătesc totuși, ca la toată lumea.
 
-**Cei plătiți la salariul minim**, cu normă întreagă, au până la 31 decembrie 2026 o parte din salariu, 200 de lei, scutită de orice taxă. Regula are o capcană: dacă salariul de bază e chiar și cu un leu peste minim, scutirea se pierde și netul scade. Am explicat-o în articolul despre [leul peste salariul minim](/noutati/brut-peste-minim-net-mai-mic). Ce se întâmplă cu scutirea de la 1 ianuarie găsești în articolul despre [salariul minim în 2027](/noutati/salariul-minim-2027).
+**Cei plătiți la salariul minim**, cu normă întreagă, au o parte din salariu, 200 de lei, scutită de orice taxă. Regula a fost prelungită până la 30 iunie 2027. Are însă o capcană: dacă salariul de bază e chiar și cu un leu peste minim, scutirea se pierde și netul scade. Am explicat-o în articolul despre [leul peste salariul minim](/noutati/brut-peste-minim-net-mai-mic). Ce se întâmplă cu scutirea din iulie 2027 găsești în articolul despre [salariul minim în 2027](/noutati/salariul-minim-2027).
 
 ## Ce s-a schimbat față de anii trecuți
 
@@ -85,5 +85,6 @@ Ghidul despre [cum citești fluturașul](/noutati/cum-citesti-fluturasul-de-sala
 
 - [Codul fiscal – Legea nr. 227/2015, forma actualizată: art. 76–78 (impozit și deducere), art. 138, 156 și 220^3 (CAS, CASS, CAM)](https://legislatie.just.ro/Public/DetaliiDocument/171282)
 - [OUG nr. 89/2025 – suma de 200 lei netaxată la salariul minim, iulie–decembrie 2026](https://legislatie.just.ro/Public/DetaliiDocumentAfis/305817)
+- [OUG nr. 54/2026, art. 60 – prelungirea scutirii în 2027](https://legislatie.just.ro/Public/DetaliiDocument/317336)
 
 Exemplele sunt calculate cu [calculatorul salariile.ro](/), pentru un salariat cu normă întreagă, la funcția de bază, fără persoane în întreținere și fără tichete.

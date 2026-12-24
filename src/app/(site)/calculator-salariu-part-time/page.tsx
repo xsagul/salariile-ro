@@ -206,7 +206,8 @@ export default function Page() {
           <CardCompanion titlu="Surse oficiale">
             <ul className={`${LISTA_CARD} text-stone-600 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2`}>
               <li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/308231" target="_blank" rel="noopener noreferrer">HG 146/2026</a>: salariul minim și media de ore</li>
-              <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener noreferrer">OUG 89/2025</a>: suma scăzută din baza minimă</li>
+              <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener noreferrer">OUG 89/2025</a>: suma scăzută din baza minimă în 2026</li>
+              <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/317336" target="_blank" rel="noopener noreferrer">OUG 54/2026</a>: suma scăzută din baza minimă în 2027</li>
               <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/291539" target="_blank" rel="noopener noreferrer">Codul fiscal</a>, art. 146 și 168: baza minimă și cine plătește diferența</li>
               <li><a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_605_2026.pdf" target="_blank" rel="noopener noreferrer">Instrucțiunile D112 din 2026</a>: diferențele plătite de firmă</li>
               <li><a href="https://legislatie.just.ro/public/DetaliiDocument/258471" target="_blank" rel="noopener noreferrer">Ordinul MF 1.855/2022</a>: procedura pentru mai multe contracte</li>

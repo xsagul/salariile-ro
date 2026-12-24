@@ -6693,3 +6693,27 @@ Audit 360° GSC + GA4 + Cloudflare + SE Ranking (proiect creat pe 40 de cuvinte-
 - **Pachet A (Titluri, Lead-uri, Metadata & Articole):** eliminat „lux” din titlul/lead-ul `/calculator-impozit-auto` și scoase codurile brute de ordine/legi din primele rânduri pe paginile pilon & instrumente; reparată trunchierea la mijloc de cuvânt și scos brandul competitor „eJobs” din meta description-urile `/salarii/[meserie]`; scurtate/dinamizate meta description-urile la `<= 150` caractere (`/calculator-inflatie`, `/rata-inflatiei`, `/calculator-tva`, `/salariu-minim`, `/calculator-indemnizatie-crestere-copil`, `/calculator-indemnizatie-somaj`, `/zile-libere-2027`); actualizate/curățate 8 articole din `/noutati/*` (`zile-libere-ramase-2026-minivacante`, `transparenta-salariala-2026`, `suprataxare-part-time`, `prima-de-craciun-2026`, `impozit-salariu-2026`, `salariul-minim-1-iulie-2026`, `cosul-minim-de-consum`, `concediu-medical-2026`) și linkurile conexe off-intent.
 - **Pachet B (Footer 4 coloane, Grile & Aliniere, Ținte tactile):** redesenat `Footer.tsx` pe 4 coloane tematice echilibrate (`9|9|9|8 = 35` linkuri, fără linkuri pierdute, ~59% mai compact pe desktop); reparat `<Section><Prose>` dublu pe toate cele 9 calculatoare; eliminate golurile din coloana dreaptă (`>450 px`) prin `<Section wide>` și împărțirea secțiunilor lungi (`/calculator-impozit-auto`, `/calculator-pensie`, `/rata-inflatiei`, `/calculator-dividende`, `/calculator-salariu-constructii`, `/calculator-ore-suplimentare`, `/calculator-salariu-invatamant`, `/calculator-inflatie`, `/calculator-tva`, `/calculator-salariu-part-time`, `/smartbill`); prevenit wrap-ul în antetul tabelelor numerice (`TabelArticol.tsx`); mărite țintele tactile la `min-h-11` / `min-h-10` pe `CalculatorVechimeMunca.tsx`, `CalculatorImpozitAuto.tsx`, `GeneratorCerere.tsx` și reparat `<select data-cauta>` în `worker/pagini.ts`.
 - **Pachet C (Imagini WebP, Fix-uri cod & Cache Cloudflare):** convertite ultimele 6 ilustrații `.jpg` din `public/noutati/` în `.webp` (−74% greutate sursă) și șterse cele 2 imagini orfane (`reges-online.webp`, `locuri-de-munca-anofm-18-noiembrie-2026.webp`); reparat `className="LINK"` în `/despre`, linkul `/calculator-concediu-medical` în `/metodologie`, dublura `Pagini conexe` din `/salariu-mediu` și completat `ARTICOLE_CONEXE` pentru toate cele 25 de articole; adăugat `Cache-Control: public, max-age=0, must-revalidate` pe `/*` (cu `! Cache-Control` pe regulile de asseturi statice și hash-uite) în `scripts/genereaza-cloudflare.mts` pentru a elimina `ChunkLoadError` 404 imediat după deploy.
+
+## 24 decembrie 2026 — regulile ianuarie–iunie 2027 și corectarea textelor despre scutire
+
+Cerut de proprietar („Fă-le și publică”), după întrebarea dacă trecem site-ul pe 2027.
+
+- **Sursa:** OUG 54/2026, art. 60 (Monitorul Oficial 1038 din 19 decembrie 2026), citit integral din
+  PDF-ul Monitorului publicat de StartupCafe. 200 lei netaxați și plafon 4.600 lei în ianuarie–iunie 2027;
+  100 lei și 4.800 lei în iulie–decembrie; aceeași sumă scade reperul minim CAS/CASS (alin. 5).
+  Linkul `legislatie.just.ro/Public/DetaliiDocument/317336` e luat din kontto.ro și n-a putut fi deschis
+  de aici (429/403): de verificat în browser.
+- **Calculator:** regimul `2027-S1` în `fiscal.ts`, deci anul 2027 cu ianuarie–iunie în selector. Regulile
+  sunt identice cu cele din iulie–decembrie 2026: `aceleasiReguliFiscale` ține PDF-ul și evită nota de
+  „perioadă trecută”. `REGIM_FISCAL_CURENT` rămâne `2026-S2`. Iulie–decembrie 2027 se adaugă după
+  publicarea hotărârii despre salariul minim (proiect: 4.600 lei din 1 iulie).
+- **PFA:** pragurile 2027 (25.950 / 51.900 / 103.800 / 311.400 lei) în tabel separat; motorul rămâne pe 2026.
+- **Texte corectate** (spuneau că scutirea expiră pe 31 decembrie și netul scade la 2.616 lei): articolul
+  „Salariul minim 2027”, `/salariu-minim`, brutul peste minim, impozitul, part-time, suprataxarea, `llms.txt`.
+- **Part-time:** legea votată pe 9 decembrie (PL-x 352/2023) e contestată la CCR (fișa Senatului, L170/2023,
+  17 decembrie); termen 17 februarie 2027, după CabinetExpert. Regula actuală rămâne în calculator.
+
+**Rămas pentru 1 ianuarie:** anul din titluri și descrieri (homepage, salariu minim, PFA, part-time,
+construcții, pagina în engleză). Nu mai devreme: „calculator salariu net 2026” a adus 140 de clicuri în
+14–24 decembrie, varianta cu 2027 doar 2 în 28 de zile. De decis de proprietar: `/deducere-personala-2026` și
+`/salariu-minim-constructii-2026`, cu redirect pe adrese fără an.
