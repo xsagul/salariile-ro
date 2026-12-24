@@ -14,7 +14,7 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
 const PATH = "/calculator-salariu-part-time";
-const TITLU = "Calculator salariu part-time 2026 - Vezi net și ore";
+const TITLU = "Calculator salariu part-time 2027 - Vezi net și ore";
 const DESC =
   "Calculează salariul net și costul firmei pentru un contract part-time de 2, 4 sau 6 ore, inclusiv diferența CAS/CASS și excepțiile legale.";
 const BAZA_MINIMA = SALARIU_MINIM - DEDUCERE_MINIM;
@@ -51,7 +51,7 @@ const scenariu4h = SCENARII.find((scenariu) => scenariu.ore === 4)!;
 
 const FAQ = [
   {
-    q: "Cât este salariul net la 4 ore în 2026?",
+    q: "Cât este salariul net la 4 ore în 2027?",
     a: `${fmt(scenariu4h.faraExceptie.netBani)} lei net, din ${fmt(scenariu4h.brut)} lei brut, cât e minimul pentru 4 ore pe zi. Calculul presupune că e locul de muncă de bază și că nu ai persoane în întreținere.`,
   },
   {
@@ -109,7 +109,7 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator salariu part-time" }]} />
-        <H1>Calculator salariu part-time 2026</H1>
+        <H1>Calculator salariu part-time 2027</H1>
         <Lead>
           Alege câte ore pe zi scrie în contract și vezi cât primești în mână și cât plătește firma.
         </Lead>
@@ -219,7 +219,7 @@ export default function Page() {
       <PaginiConexe
         linkuri={[
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu, cu tichete și fluturaș PDF." },
-          { href: "/salariu-minim", label: "Salariul minim 2026", descriere: "Cât e minimul, pe lună și pe oră." },
+          { href: "/salariu-minim", label: "Salariul minim 2027", descriere: "Cât e minimul, pe lună și pe oră." },
           { href: "/deducere-personala-2026", label: "Deducerea personală", descriere: "Cât îți mărește netul fiecare persoană în întreținere." },
           { href: "/metodologie", label: "Metodologia de calcul", descriere: "Formulele complete și cum le verificăm." },
         ]}

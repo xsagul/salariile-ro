@@ -20,13 +20,13 @@ const PLAFON_DEDUCERE = SALARIU_MINIM + 2000;
 // plus head terms „salariu brut" / „brut în net".
 export const metadata: Metadata = {
   title: {
-    absolute: "Calculator salariu net 2026 - Brut în net și invers",
+    absolute: "Calculator salariu net 2027 - Brut în net și invers",
   },
   // Descrierea aleasă de proprietar. Pe 26 septembrie 2026 Google o înlocuia cu
   // eticheta formulei, rândurile CAS/CASS și linkul spre pagina engleză; acelea
   // au acum data-nosnippet, descrierea rămâne.
   description:
-    "Calculează salariul net din brut sau brutul din net pentru 2026. Vezi taxele plătite de angajat și angajator în România.",
+    "Calculează salariul net din brut sau brutul din net pentru 2027. Vezi taxele plătite de angajat și angajator în România.",
   alternates: {
     canonical: "https://salariile.ro",
     languages: {
@@ -98,7 +98,7 @@ const homepageJsonLd = {
       "@type": "WebPage",
       "@id": "https://salariile.ro/#webpage",
       url: "https://salariile.ro/",
-      name: "Calculator salariu net 2026: brut în net",
+      name: "Calculator salariu net 2027: brut în net",
       inLanguage: "ro",
       // Aceeași dată ca lastModified din sitemap și ca „Ultima actualizare" vizibilă —
       // consistența între bylineDate / sitemap / schema e un semnal de încredere.

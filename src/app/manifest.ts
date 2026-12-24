@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Salariile",
     short_name: "Salariile",
     description:
-      "Calculator salariu net din brut 2026, salariu minim, salariu mediu, informații fiscale România.",
+      "Calculator salariu net din brut 2027, salariu minim, salariu mediu, informații fiscale România.",
     start_url: "/",
     display: "standalone",
     // Fundalul de splash rămâne canvas-ul site-ului, ca prima pagină să nu

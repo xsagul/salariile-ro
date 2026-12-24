@@ -8,7 +8,7 @@ export default function WidgetFluturasContinut({ initialBrut }: { initialBrut?: 
   return (
     <main className="bg-canvas">
       <EmbedAutoResize />
-      <h1 className="sr-only">Generator fluturaș de salariu 2026</h1>
+      <h1 className="sr-only">Generator fluturaș de salariu 2027</h1>
       <CalculatorSalariu
         brutInitial={initialBrut}
         modInitial="brut"

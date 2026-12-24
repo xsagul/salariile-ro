@@ -6713,7 +6713,20 @@ Cerut de proprietar („Fă-le și publică”), după întrebarea dacă trecem 
 - **Part-time:** legea votată pe 9 decembrie (PL-x 352/2023) e contestată la CCR (fișa Senatului, L170/2023,
   17 decembrie); termen 17 februarie 2027, după CabinetExpert. Regula actuală rămâne în calculator.
 
-**Rămas pentru 1 ianuarie:** anul din titluri și descrieri (homepage, salariu minim, PFA, part-time,
-construcții, pagina în engleză). Nu mai devreme: „calculator salariu net 2026” a adus 140 de clicuri în
-14–24 decembrie, varianta cu 2027 doar 2 în 28 de zile. De decis de proprietar: `/deducere-personala-2026` și
-`/salariu-minim-constructii-2026`, cu redirect pe adrese fără an.
+**De decis de proprietar:** `/deducere-personala-2026` și `/salariu-minim-constructii-2026`, cu redirect pe
+adrese fără an.
+
+## 24 decembrie 2026 — titlurile trec pe 2027
+
+Hotărârea proprietarului: „Pune doar 2027”, acum, nu la 1 ianuarie și nu „2026–2027”, ca Google să aibă timp
+să preia titlurile.
+
+- **Trecute pe 2027** (titlu, H1, descriere, JSON-LD): homepage, `/salariu-minim`,
+  `/calculator-salariu-part-time`, `/calculator-salariu-constructii`, `/en/salary-calculator`; plus etichetele
+  linkurilor, titlul implicit, manifestul, `llms.txt` și `og-image` („2027”, OUG 54/2026).
+- **Calculatorul de pe homepage** pornește de la ianuarie 2027 (`PRIMA_LUNA_IMPLICITA`); regulile și sumele sunt
+  aceleași ca în decembrie 2026, care rămâne în selector.
+- **Rămân pe 2026:** PFA (motorul calculează doar 2026), salariul mediu (fără cifre 2027), paginile pe sume
+  `/calculator/*`, învățământ și sănătate (grilele 2027 neverificate), paginile cu anul în adresă.
+- **Reper GSC, 10–24 decembrie:** „calculator salariu net 2026” 183 de clicuri, poziția 2,3; „calculator salariu
+  net 2027” 2 clicuri, poziția 15,6. De comparat pe la 7 ianuarie.

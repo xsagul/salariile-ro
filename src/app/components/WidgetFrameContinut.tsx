@@ -11,7 +11,7 @@ export default function WidgetFrameContinut({ initialBrut, isComplete }: { initi
       {isComplete ? (
         <>
           <EmbedAutoResize />
-          <h1 className="sr-only">Calculator complet de salarii 2026</h1>
+          <h1 className="sr-only">Calculator complet de salarii 2027</h1>
           <CalculatorSalariu brutInitial={initialBrut} embedded />
         </>
       ) : (

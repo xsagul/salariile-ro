@@ -195,7 +195,7 @@ const RO: TexteCalculator = {
   acasa: "Acasă",
   breadcrumbFluturas: "Fluturaș de salariu",
   breadcrumbCalculator: "Calculator salariu",
-  titlu: "Calculator salariu net 2026",
+  titlu: "Calculator salariu net 2027",
   subtitlu: "Vezi netul din brut sau brutul din net, cu taxele reținute și costul total pentru angajator.",
 
   dateSalariale: "Date salariale",
@@ -340,7 +340,7 @@ const EN: TexteCalculator = {
   acasa: "Home",
   breadcrumbFluturas: "Payslip",
   breadcrumbCalculator: "Salary calculator",
-  titlu: "Romanian Salary Calculator 2026",
+  titlu: "Romanian Salary Calculator 2027",
   subtitlu: "See take-home pay from a gross salary, or the gross behind a net figure, with every deduction and the total employer cost.",
 
   dateSalariale: "Salary details",

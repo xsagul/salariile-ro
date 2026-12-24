@@ -39,23 +39,23 @@ const NET_PE_ZI = Math.round(ACUM.netBani / (166.667 / 8));
 
 // ─── Metadata SEO ────────────────────────────────────────────────────────────
 
-const DESC = `Salariul minim 2026: ${fmt(SALARIU_MINIM)} lei brut și ${fmt(ACUM.netBani)} lei net (cu ${fmt(DEDUCERE_MINIM)} lei netaxați), calcul part-time, costul firmei, drepturi ITM și 2027.`;
-const DESC_SOCIAL = `Din 1 iulie 2026, minimul brut e ${fmt(SALARIU_MINIM)} lei (${fmt(ACUM.netBani)} lei net). Scutirea de ${fmt(DEDUCERE_MINIM)} lei, tichetele și costul firmei.`;
+const DESC = `Salariul minim 2027: ${fmt(SALARIU_MINIM)} lei brut și ${fmt(ACUM.netBani)} lei net (cu ${fmt(DEDUCERE_MINIM)} lei netaxați), calcul part-time, costul firmei, drepturi ITM și ce urmează în iulie.`;
+const DESC_SOCIAL = `La 1 ianuarie 2027, minimul brut rămâne ${fmt(SALARIU_MINIM)} lei (${fmt(ACUM.netBani)} lei net). Scutirea de ${fmt(DEDUCERE_MINIM)} lei, tichetele și costul firmei.`;
 
 export const metadata: Metadata = {
   // Titlu absolut: cu sufixul de brand ajungea la 70 de caractere și se trunchia
   // în SERP exact peste cifre.
-  title: { absolute: "Salariul minim pe economie 2026 - Brut, net și taxe" },
+  title: { absolute: "Salariul minim pe economie 2027 - Brut, net și taxe" },
   description: DESC,
   alternates: { canonical: "https://salariile.ro/salariu-minim" },
   openGraph: ogPage({
-    title: "Salariul minim pe economie 2026: cât rămâne net la tine",
+    title: "Salariul minim pe economie 2027: cât rămâne net la tine",
     description: DESC_SOCIAL,
     path: "/salariu-minim",
     image: OG_SALARIU_MINIM,
   }),
   twitter: twPage({
-    title: "Salariul minim pe economie 2026: cât rămâne net la tine",
+    title: "Salariul minim pe economie 2027: cât rămâne net la tine",
     description: DESC_SOCIAL,
     image: OG_SALARIU_MINIM,
   }),
@@ -149,14 +149,14 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Acasă", item: "https://salariile.ro" },
-        { "@type": "ListItem", position: 2, name: "Salariul minim 2026", item: "https://salariile.ro/salariu-minim" },
+        { "@type": "ListItem", position: 2, name: "Salariul minim 2027", item: "https://salariile.ro/salariu-minim" },
       ],
     },
     {
       "@type": "Article",
-      headline: "Salariul minim pe economie 2026: cât rămâne net la tine",
+      headline: "Salariul minim pe economie 2027: cât rămâne net la tine",
       description:
-        "Salariul minim în 2026: cât e brut și net, cum se calculează, ce plătește firma, drepturile angajatului și istoricul creșterilor.",
+        "Salariul minim în 2027: cât e brut și net, cum se calculează, ce plătește firma, drepturile angajatului și istoricul creșterilor.",
       author: personSchema,
       publisher: {
         "@type": "Organization",
@@ -461,16 +461,17 @@ export default function SalariuMinimPage() {
           {/* HERO — răspunsul, o singură dată */}
           <div className={`${row} md:items-start`}>
             <div className="md:col-span-3">
-              <h1 className={TITLU_PAGINA}>Salariul minim pe economie 2026: brut și net</h1>
+              <h1 className={TITLU_PAGINA}>Salariul minim pe economie 2027: brut și net</h1>
               <p className={`${SUB_TITLU} text-xs text-stone-600 [&_a]:font-medium [&_a]:text-stone-700 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-stone-900`}>
                 Scris de <Link href="/despre">Știuriuc Sorin-Marian</Link> · Actualizat {dataActualizare}
               </p>
               <p className={`mt-5 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600 ${strong}`}>
-                De la 1 iulie 2026, salariul minim brut este <strong>{fmt(SALARIU_MINIM)} lei</strong> pe lună. În mână
-                ajung <strong>{fmt(ACUM.netBani)} lei</strong>. Până la 30 iunie, minimul a fost {fmt(MINIM_S1)} lei brut.
+                La 1 ianuarie 2027, salariul minim brut rămâne <strong>{fmt(SALARIU_MINIM)} lei</strong> pe lună, cât e din
+                iulie 2026. În mână ajung <strong>{fmt(ACUM.netBani)} lei</strong>. Înainte de iulie, minimul era{" "}
+                {fmt(MINIM_S1)} lei brut.
               </p>
               <p className="mt-2.5 max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600">
-                Creșterea din iulie costă firma {fmt(CRESTERE_COST)} de lei în plus pe lună pentru fiecare om plătit la
+                Creșterea din iulie 2026 costă firma {fmt(CRESTERE_COST)} de lei în plus pe lună pentru fiecare om plătit la
                 minim. În buzunarul lui ajung doar {fmt(CRESTERE_NET)}.
               </p>
             </div>
@@ -646,7 +647,7 @@ export default function SalariuMinimPage() {
                   <p>
                     Minimul mai servește și ca unitate de măsură pentru contribuțiile unui PFA. Acolo contează valoarea
                     de la 1 ianuarie, deci pentru tot anul fiscal 2026 se calculează cu {fmt(MINIM_S1)} lei, nu cu{" "}
-                    {fmt(SALARIU_MINIM)}. Pragurile sunt în <Link href="/calculator-pfa">calculatorul PFA</Link>.
+                    {fmt(SALARIU_MINIM)}. Pentru veniturile din 2027 se trece la {fmt(SALARIU_MINIM)} lei. Pragurile sunt în <Link href="/calculator-pfa">calculatorul PFA</Link>.
                   </p>
                 </div>
               </div>

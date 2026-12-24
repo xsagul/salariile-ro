@@ -182,7 +182,7 @@ assert.doesNotMatch(cfHeaders + workerIndex, /browsing-topics=\(\)/, "Permission
 // Paginile legale descriu reclamele care rulează, nu starea dinainte de 15 octombrie 2026.
 assert.match(await read("src/app/(site)/politica-confidentialitate/page.tsx"), /id="reclame"[\s\S]*reclame limitate/, "Politica de confidențialitate trebuie să descrie reclamele și alegerea din CMP");
 assert.doesNotMatch(await read("src/app/(site)/cookies/page.tsx"), /nu afișează reclame|reclamele sunt oprite/, "Pagina de cookies nu mai poate spune că reclamele sunt oprite");
-assert.match(home, /Calculator salariu net 2026 - Brut în net și invers/);
+assert.match(home, /Calculator salariu net 2027 - Brut în net și invers/);
 
 // Widgeturile sunt acum cod HTML copiat explicit de publisher, fără vechiul
 // public/widget.js. Creditul extern rămâne vizibil și la alegerea publisherului.

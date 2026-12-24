@@ -33,9 +33,9 @@ import { ogPage, twPage } from "@/lib/seo";
 import { CAM_PROCENT, CASS_PROCENT, CAS_PROCENT, IMPOZIT_PROCENT, SALARIU_MINIM, calculStandard } from "@/lib/fiscal";
 import { CURS_DATA, EUR_RON } from "@/lib/curs";
 
-const TITLE = "Romanian Salary Calculator 2026: gross to net & tax";
+const TITLE = "Romanian Salary Calculator 2027: gross to net & tax";
 const DESCRIPTION =
-  "Net pay from a gross salary in Romania for 2026: pension and health contributions, the 10% flat income tax, the personal deduction and total employer cost.";
+  "Net pay from a gross salary in Romania for 2027: pension and health contributions, the 10% flat income tax, the personal deduction and total employer cost.";
 const PATH = "/en/salary-calculator";
 
 export const metadata: Metadata = {
@@ -71,9 +71,9 @@ const FAQ = [
       : "",
   },
   {
-    q: "What is the minimum wage in Romania in 2026?",
+    q: "What is the minimum wage in Romania in 2027?",
     a: MINIM
-      ? `${money(SALARIU_MINIM)} RON gross per month from 1 July 2026, which comes to about ${money(MINIM.netBani)} RON net. Employees paid exactly the minimum benefit from a tax-free allowance introduced by OUG 89/2025, which is why their net is higher than a plain percentage of the gross would suggest.`
+      ? `${money(SALARIU_MINIM)} RON gross per month, unchanged since 1 July 2026, which comes to about ${money(MINIM.netBani)} RON net. Employees paid exactly the minimum benefit from a tax-free allowance, extended to 30 June 2027 by OUG 54/2026, which is why their net is higher than a plain percentage of the gross would suggest.`
       : "",
   },
   {
@@ -139,11 +139,11 @@ export default function Page() {
         limba="en"
         monedaInitiala="EUR"
         cuMoneda
-        titluCustom={<>Romanian Salary Calculator 2026</>}
+        titluCustom={<>Romanian Salary Calculator 2027</>}
         subtitluCustom={
           <>
             Enter a gross or net salary in euro or lei to see take-home pay, CAS, CASS, 10% income tax and total
-            employer cost under 2026 Romanian rules. Same engine as the{" "}
+            employer cost under 2027 Romanian rules. Same engine as the{" "}
             <Link href="/">Romanian version</Link>.
           </>
         }
@@ -217,7 +217,7 @@ export default function Page() {
             <>
               At the minimum wage of {money(SALARIU_MINIM)} RON gross, an employee receives about{" "}
               {money(MINIM.netBani)} RON net. Employees paid exactly the minimum also benefit from a
-              tax-free allowance introduced by OUG 89/2025, which lifts their net above what a plain
+              tax-free allowance, extended to 30 June 2027 by OUG 54/2026, which lifts their net above what a plain
               percentage would give.
             </>
           ) : null}{" "}
@@ -258,7 +258,7 @@ export default function Page() {
         titlu="Further reading"
         linkuri={[
           { href: "/", label: "Romanian Salary Calculator (RO)", descriere: "The same calculator, in Romanian." },
-          { href: "/salariu-minim", label: "Minimum Wage in Romania 2026 (RO)", descriere: "Minimum wage figures and rules." },
+          { href: "/salariu-minim", label: "Minimum Wage in Romania 2027 (RO)", descriere: "Minimum wage figures and rules." },
           { href: "/calculator-pfa", label: "Self-Employed / PFA Tax Calculator (RO)", descriere: "Taxes for self-employed work in Romania." },
           { href: "/fluturas-salariu", label: "Payslip PDF Generator (RO)", descriere: "Generate a payslip PDF from a gross salary." },
           { href: "/salariu-mediu", label: "Average Salary in Romania (RO)", descriere: "Average earnings from the statistics institute." },

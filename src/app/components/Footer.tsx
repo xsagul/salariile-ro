@@ -76,7 +76,7 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
         { href: "/calculator-salariu-invatamant", label: "Salariu învățământ" },
         { href: "/calculator-salariu-sanatate", label: "Salariu sănătate" },
         { href: "/fluturas-salariu", label: "Fluturaș de salariu" },
-        { href: "/salariu-minim", label: "Salariu minim 2026" },
+        { href: "/salariu-minim", label: "Salariu minim 2027" },
         { href: "/salariu-minim-constructii-2026", label: "Minim construcții" },
         { href: "/salariu-mediu", label: "Salariu mediu 2026" },
       ],

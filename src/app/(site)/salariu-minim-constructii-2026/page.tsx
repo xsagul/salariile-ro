@@ -57,7 +57,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Acasă", item: "https://salariile.ro" },
-        { "@type": "ListItem", position: 2, name: "Salariul minim 2026", item: "https://salariile.ro/salariu-minim" },
+        { "@type": "ListItem", position: 2, name: "Salariul minim 2027", item: "https://salariile.ro/salariu-minim" },
         { "@type": "ListItem", position: 3, name: "Salariul minim în construcții 2026", item: `https://salariile.ro${PATH}` },
       ],
     },
@@ -98,7 +98,7 @@ export default function SalariuMinimConstructii2026Page() {
         <Breadcrumb
           items={[
             { href: "/", label: "Acasă" },
-            { href: "/salariu-minim", label: "Salariul minim 2026" },
+            { href: "/salariu-minim", label: "Salariul minim 2027" },
             { label: "Construcții" },
           ]}
         />

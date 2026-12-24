@@ -119,9 +119,11 @@ for (let [an, luna] = PRIMA_LUNA.split("-").map(Number); `${an}-${String(luna).p
 const ANI_CALCULATOR = [...new Set(LUNI_CALCULATOR.map((l) => l.slice(0, 4)))].reverse();
 // Luna din România a unui moment, adusă în intervalul cunoscut: după ultima lună cu
 // reguli publicate, calculatorul rămâne pe ultima, ca înainte de alegerea lunii.
+// Pornirea nu coboară sub anul din titlu: titlul a trecut pe 2027 din 24 decembrie 2026.
+const PRIMA_LUNA_IMPLICITA = "2027-01";
 function lunaCalculator(d: Date) {
   const l = new Date(ziRo(d)).toISOString().slice(0, 7);
-  return l < PRIMA_LUNA ? PRIMA_LUNA : l > ULTIMA_LUNA ? ULTIMA_LUNA : l;
+  return l < PRIMA_LUNA_IMPLICITA ? PRIMA_LUNA_IMPLICITA : l > ULTIMA_LUNA ? ULTIMA_LUNA : l;
 }
 // Lunile unui an, grupate pe regimul fiscal: „Reguli fiscale: ianuarie–iunie”. Până pe
 // 26 septembrie 2026 titlul arăta salariul minim, dar la schimbarea regimului se schimbă și

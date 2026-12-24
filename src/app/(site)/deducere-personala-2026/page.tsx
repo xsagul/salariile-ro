@@ -175,7 +175,7 @@ export default function DeducerePersonalaPage() {
       <PaginiConexe
         linkuri={[
           { href: "/salarii", label: "Salarii pe meserii", descriere: "Cât se câștigă în fiecare meserie." },
-          { href: "/salariu-minim", label: "Salariul minim 2026", descriere: "Unde deducerea e cea mai mare." },
+          { href: "/salariu-minim", label: "Salariul minim 2027", descriere: "Unde deducerea e cea mai mare." },
           { href: "/fluturas-salariu", label: "Generator de fluturaș", descriere: "Fluturaș PDF cu deducerea inclusă." },
           { href: "/metodologie", label: "Metodologia de calcul", descriere: "Toate formulele, cu sursele lor." },
         ]}

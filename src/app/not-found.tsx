@@ -26,10 +26,10 @@ export default function NotFound() {
             <h2>Pagini frecvent accesate</h2>
             <ul>
               <li>
-                <Link href="/"><strong>Calculator salariu net</strong></Link>: calculează brut → net sau net → brut pentru orice sumă, conform legislației 2026.
+                <Link href="/"><strong>Calculator salariu net</strong></Link>: calculează brut → net sau net → brut pentru orice sumă, conform legislației 2027.
               </li>
               <li>
-                <Link href="/salariu-minim"><strong>Salariul minim 2026</strong></Link>: valorile semestriale (4.050 → 4.325 lei), calcul net detaliat, plafoane fiscale.
+                <Link href="/salariu-minim"><strong>Salariul minim 2027</strong></Link>: 4.325 lei brut, calcul net detaliat, plafoane fiscale.
               </li>
               <li>
                 <Link href="/salariu-mediu"><strong>Salariul mediu pe economie 2026</strong></Link>: datele lunare INS și indicatorul BASS de 9.192 lei din Legea 44/2026.

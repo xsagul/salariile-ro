@@ -49,8 +49,8 @@ const NET_IN_BRUT = [3000, 3500, 4000, 4500, 5000, 6000].map((net) => {
 });
 const PENTRU_4000_NET = NET_IN_BRUT.find((rand) => rand.netDorit === 4000)!;
 
-const TITLU = "Calculator Salariu Construcții 2026 - Brut în net și invers";
-const DESC = `În construcții netul se calculează ca în restul economiei: la ${fmt(SALARIU_MINIM_CONSTRUCTII)} lei brut rămân ${fmt(LA_MINIM.netBani)} lei net, la 5.000 lei, ${fmt(LA_5000.netBani)} lei. Calcul brut-net și invers, 2026.`;
+const TITLU = "Calculator Salariu Construcții 2027 - Brut în net și invers";
+const DESC = `În construcții netul se calculează ca în restul economiei: la ${fmt(SALARIU_MINIM_CONSTRUCTII)} lei brut rămân ${fmt(LA_MINIM.netBani)} lei net, la 5.000 lei, ${fmt(LA_5000.netBani)} lei. Calcul brut-net și invers, 2027.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -87,7 +87,7 @@ const jsonLd = {
     },
     {
       "@type": "WebApplication",
-      name: "Calculator salariu construcții 2026",
+      name: "Calculator salariu construcții 2027",
       url: `https://salariile.ro${PATH}`,
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
@@ -121,7 +121,7 @@ export default function CalculatorSalariuConstructiiPage() {
       <div className="bg-canvas">
         <CalculatorSalariu
           brutInitial={String(SALARIU_MINIM_CONSTRUCTII)}
-          titluCustom={<>Calculator salariu construcții 2026</>}
+          titluCustom={<>Calculator salariu construcții 2027</>}
           subtitluCustom={
             <>
               Scrie brutul și vezi cât primești în mână, sau pornește de la net și află ce brut să ceri.

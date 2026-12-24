@@ -40,11 +40,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://salariile.ro"),
   title: {
-    default: "Calculator Salariu Net 2026: Brut în Net | Salariile",
+    default: "Calculator Salariu Net 2027: Brut în Net | Salariile",
     template: "%s | Salariile",
   },
   description:
-    "Calculează salariul net din brut sau brutul din net în 2026: CAS, CASS, impozit, deduceri și costul total al angajatorului în România.",
+    "Calculează salariul net din brut sau brutul din net în 2027: CAS, CASS, impozit, deduceri și costul total al angajatorului în România.",
   authors: [{ name: "Știuriuc Sorin-Marian", url: "https://salariile.ro/despre" }],
   creator: "Știuriuc Sorin-Marian",
   publisher: NUME_SITE,
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
     locale: "ro_RO",
     url: "https://salariile.ro",
     siteName: NUME_SITE,
-    title: "Calculator Salariu Net 2026 | Salariile",
+    title: "Calculator Salariu Net 2027 | Salariile",
     description:
-      "Calculează salariul net din brut sau brutul din net, cu regulile fiscale 2026.",
+      "Calculează salariul net din brut sau brutul din net, cu regulile fiscale 2027.",
     images: [
       {
         url: "/og-image.png",
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Calculator Salariu Net 2026 | Salariile",
-    description: "Calculează salariul net din brut sau brutul din net, cu regulile fiscale 2026.",
+    title: "Calculator Salariu Net 2027 | Salariile",
+    description: "Calculează salariul net din brut sau brutul din net, cu regulile fiscale 2027.",
     images: ["/og-image.png"],
   },
   // Index/follow sunt comportamentul implicit. Păstrăm doar controalele de

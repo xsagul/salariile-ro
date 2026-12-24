@@ -23,7 +23,7 @@
   <text x="555" y="428"
         font-family="Inter, Arial, sans-serif"
         font-size="61" font-weight="800"
-        fill="#f8f5ef" letter-spacing="-2.1">2026</text>
+        fill="#f8f5ef" letter-spacing="-2.1">2027</text>
 
   <line x1="555" y1="466" x2="1120" y2="466" stroke="#3C3C3C" stroke-width="1"/>
 
@@ -40,5 +40,5 @@
   <text x="1120" y="590" text-anchor="end"
         font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
         font-size="12.5"
-        fill="#7F7F7F" letter-spacing="1.0">HG 146/2026 · OUG 89/2025</text>
+        fill="#7F7F7F" letter-spacing="1.0">HG 146/2026 · OUG 54/2026</text>
 </svg>

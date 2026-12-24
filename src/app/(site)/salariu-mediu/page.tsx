@@ -519,7 +519,7 @@ export default function SalariuMediuPage() {
           { href: "/salarii/locuri-vacante", label: "Locuri de muncă vacante", descriere: "Cât se caută în economie: posturi vacante și rata pe grupe de ocupații." },
           { href: "/salarii/judete", label: "Salarii pe județe", descriere: "Unde se câștigă mai mult: toate cele 42 de județe." },
           { href: "/salarii/clasament", label: "Cele mai bine plătite meserii", descriere: "Clasamentul meseriilor după salariul net." },
-          { href: "/salariu-minim", label: "Salariul minim 2026", descriere: "Cât e minimul și cum se calculează netul." },
+          { href: "/salariu-minim", label: "Salariul minim 2027", descriere: "Cât e minimul și cum se calculează netul." },
         ]}
       />
       <ReclamaMultiplex />

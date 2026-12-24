@@ -202,7 +202,7 @@ export default function Page() {
       <PaginiConexe
         linkuri={[
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu." },
-          { href: "/salariu-minim", label: "Salariul minim 2026", descriere: "Reperul de la care pornesc contribuțiile." },
+          { href: "/salariu-minim", label: "Salariul minim 2027", descriere: "Reperul de la care pornesc contribuțiile." },
           { href: "/calculator-ore-suplimentare", label: "Calculator ore suplimentare", descriere: "Sporuri de 75%, noapte și sărbători." },
           { href: "/fluturas-salariu", label: "Generator de fluturaș", descriere: "Vezi defalcarea salariului, ca pe hârtie." },
           { href: "/salariu-mediu", label: "Salariul mediu pe economie", descriere: "Cifrele INS, actualizate lunar." },
