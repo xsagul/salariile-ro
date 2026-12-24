@@ -4,7 +4,7 @@ description: "Din 1 ianuarie 2027, salariul minim rămâne 4.325 lei brut și 2.
 date: "2026-11-06"
 updated: "2026-12-24"
 hero: "/noutati/salariul-minim-2027.webp"
-heroAlt: "Ilustrație editorială: un calendar de birou deschis la „Ianuarie 2027”, un teanc de monede și, alături, un teanc mai înalt desenat doar cu linie punctată, sub un semn de întrebare terracotta."
+heroAlt: "Fotografie documentară din interiorul unei brutării de cartier: pâini pe tejghea, lădițe stivuite și o tavă simplă de rest în lumină naturală"
 ---
 
 **De la 1 ianuarie 2027, salariul minim rămâne 4.325 de lei brut, adică 2.699 de lei net.** Cei 200 de lei netaxați au fost prelungiți până la 30 iunie, așa că netul nu scade. O creștere la 4.600 de lei brut e propusă pentru 1 iulie 2027, dar e încă proiect.

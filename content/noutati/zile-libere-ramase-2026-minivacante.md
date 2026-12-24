@@ -4,7 +4,7 @@ description: "Ce zile libere legale mai rămân la final de 2026 (Crăciunul), c
 date: "2026-07-02"
 updated: "2026-12-18"
 hero: "/noutati/zile-libere-minivacante.webp"
-heroAlt: "Ilustrație editorială minimalistă, stil flat: o siluetă relaxată sprijinită de un palmier stilizat pe o plajă, în tonuri mate de salvie-gri și terracotta pe fundal ovăz, sugerând o minivacanță."
+heroAlt: "Fotografie documentară din interiorul unui tren de iarnă, privind prin geamul aburit spre o pădure de brazi acoperită de zăpadă"
 ---
 
 **La final de 2026 mai rămâne o singură sărbătoare legală care pică în timpul săptămânii: Crăciunul (vineri, 25 decembrie).** A doua zi de Crăciun cade sâmbătă, iar Sfântul Andrei (30 noiembrie) și Ziua Națională (1 decembrie) au trecut deja. Cu 4 zile de concediu între Crăciun și Revelion poți lega 10 zile libere până pe 3 ianuarie 2027.

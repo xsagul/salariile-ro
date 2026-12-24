@@ -3,7 +3,7 @@ title: "Zile libere la căsătorie, naștere și deces"
 description: "Bugetarii au 5 zile la căsătoria lor și 3 la naștere sau deces. La privat decide regulamentul intern. Vezi ce acte aduci și cât e concediul paternal."
 date: "2027-01-19"
 hero: "/noutati/zile-libere-casatorie-nastere-deces.webp"
-heroAlt: "Ilustrație: un calendar de birou cu zile marcate cu galben, două verighete pe o pernă mică, o pereche de botoșei și un buchet de flori."
+heroAlt: "Fotografie editorială de sus pe in verde salvie: o verighetă din aur, un botoșel tricotat din lână crem și o floare de crin alb, simbolizând zilele libere pentru evenimente de familie"
 ---
 
 **Dacă lucrezi la stat, ai 5 zile libere plătite la căsătoria ta și 3 zile la nașterea sau căsătoria unui copil ori la decesul unei rude apropiate. La privat, legea îți dă dreptul la zile, dar numărul e în regulamentul intern sau în contractul colectiv.** Zilele se plătesc și nu se scad din concediul de odihnă.

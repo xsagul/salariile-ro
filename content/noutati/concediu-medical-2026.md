@@ -4,7 +4,7 @@ description: "Tabel complet cu codurile de concediu medical (01–17), cele mai 
 date: "2026-08-05"
 updated: "2026-12-24"
 hero: "/noutati/concediu-medical-2026.webp"
-heroAlt: "Calendar, certificat medical, termometru și monede, ilustrație pentru concediul medical 2026"
+heroAlt: "Fotografie editorială de sus pe fundal albastru-gheață: un stetoscop, un termometru clinic din sticlă și un dosar alb prins cu o clemă metalică"
 ---
 
 **Pe certificatul de concediu medical apar două coduri diferite: „Cod indemnizație” (01–17, care decide procentul de plată și taxele) și „Cod diagnostic” (001–999 din Lista OMS, care identifică boala).** Pentru boala obișnuită (cod 01), plata este 55%, 65% sau 75% în funcție de durata episodului, iar între 1 februarie 2026 și 31 decembrie 2027 prima zi lucrătoare este neplătită. Pentru suma ta, folosește [calculatorul de concediu medical](/calculator-concediu-medical).

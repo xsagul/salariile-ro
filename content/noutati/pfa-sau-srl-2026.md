@@ -4,7 +4,7 @@ description: "Am calculat, la aceleași încasări. La 60.000 lei câștigă PFA
 date: "2026-09-02"
 updated: "2026-12-24"
 hero: "/noutati/pfa-sau-srl-2026.webp"
-heroAlt: "Ilustrație editorială: o balanță în echilibru perfect, cu un dosar „PFA” pe un taler și unul „SRL” pe celălalt, între teancuri de monede, un calculator și un grafic."
+heroAlt: "Ilustrație în tuș sepia și acuarelă: două poteci șerpuite care traversează și își schimbă locul de patru ori pe podețe de lemn peste un pârâu"
 ---
 
 **Nu există un prag unic de la care SRL devine automat mai avantajos decât PFA.** Am comparat cele trei regimuri fiscale în 2026 folosind [calculatorul de taxe PFA](/calculator-pfa), la aceleași încasări și fără cheltuieli deductibile. Forma mai avantajoasă fiscal se schimbă de patru ori între 60.000 și 500.000 de lei pe an.

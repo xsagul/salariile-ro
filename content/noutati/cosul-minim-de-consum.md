@@ -4,7 +4,7 @@ description: "Ultimele valori publicate ale coșului minim pentru un trai decent
 date: "2026-06-08"
 updated: "2026-09-24"
 hero: "/noutati/cos-minim.webp"
-heroAlt: "Coș de cumpărături cu produse de bază, pe fundal neutru."
+heroAlt: "Fotografie documentară dintr-o piață agroalimentară: un coș metalic pe tejghea cu pâine, mere, cartofi și o sticlă simplă de lapte"
 ---
 
 **Un adult care trăiește singur are nevoie de 4.322 de lei pe lună pentru un trai decent**, arată ultima actualizare a coșului minim de consum, publicată de Fundația Friedrich Ebert România și Syndex în septembrie 2025. Salariul minim net de azi, 2.699 de lei, acoperă cam 62% din această sumă.

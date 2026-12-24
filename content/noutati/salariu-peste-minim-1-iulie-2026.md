@@ -4,7 +4,7 @@ description: "Dacă ai salariul puțin peste minim, majorarea de la 1 iulie te p
 date: "2026-06-17"
 updated: "2026-11-19"
 hero: "/noutati/salariu-peste-minim.webp"
-heroAlt: "Ilustrație editorială minimalistă: două siluete pe trepte, treapta de jos împinsă în sus de o săgeată, ridicând silueta scundă aproape la nivelul celei de lângă ea, sugerând restrângerea diferenței dintre salarii."
+heroAlt: "Linogravură editorială în două culori, teracotă și negru: siluete urcând trepte abrupte foarte aproape una în călcâiele celeilalte"
 ---
 
 **Dacă salariul tău era puțin peste minim, creșterea de la 1 iulie 2026 te-a afectat chiar dacă brutul tău a rămas neschimbat.** Diferența dintre tine și colegii plătiți la minim s-a micșorat, uneori aproape de zero. Mai jos găsești pe cine obligă legea la majorare și ce poți face când te prinde tasarea salarială.

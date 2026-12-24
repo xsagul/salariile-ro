@@ -37,7 +37,7 @@ const OG_SALARIU_MEDIU = {
   url: "/og-salariu-mediu.jpg",
   width: 1200,
   height: 630,
-  alt: "Ilustrație: siluete de înălțimi diferite lângă o linie orizontală, reprezentând diferența dintre valori individuale și medie",
+  alt: "Ilustrație editorială în tuș și gravură: o frânghie întinsă peste zeci de siluete mici adunate jos în stânga, trasă brusc în sus de doi uriași în dreapta, simbolizând diferența dintre medie și mediană",
 } as const;
 
 // ─── Metadata SEO ────────────────────────────────────────────────────────────
@@ -225,7 +225,7 @@ export default function SalariuMediuPage() {
           <figure className={aside}>
             <Image
               src="/hero-salariu-mediu.png"
-              alt="Ilustrație: siluete de înălțimi diferite lângă o linie orizontală, reprezentând diferența dintre valori individuale și medie"
+              alt="Ilustrație editorială în tuș și gravură: o frânghie întinsă peste zeci de siluete mici adunate jos în stânga, trasă brusc în sus de doi uriași în dreapta, simbolizând diferența dintre medie și mediană"
               width={1200}
               height={896}
               priority

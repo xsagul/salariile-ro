@@ -3,7 +3,7 @@ title: "ANOFM raportează 31.312 locuri de muncă vacante"
 description: "Peste jumătate din posturi sunt pentru persoane fără studii sau cu școală primară ori gimnazială. Șoferii de transport rutier au cele mai multe oferte."
 date: "2026-11-18"
 hero: "/noutati/locuri-de-munca-anofm-18-noiembrie-2026-flat.webp"
-heroAlt: "Ilustrație cu un candidat care ține un CV și caută locuri de muncă pe laptop."
+heroAlt: "Fotografie documentară cu ușile din spate deschise ale unei dube de curierat încărcate cu cutii și un cărucior de marfă pe o stradă de cartier"
 ---
 
 Agenția Națională pentru Ocuparea Forței de Muncă (ANOFM) a raportat **31.312 locuri de muncă vacante în România** pe 18 noiembrie 2026. Cele mai multe oferte erau pentru șoferi de transport rutier, manipulanți de mărfuri și curieri. Prin EURES România erau disponibile alte **184 de posturi** în Spațiul Economic European. [Comunicatul ANOFM din 18 noiembrie](https://www.anofm.ro/locuri-de-munca-vacante-la-nivel-national-si-in-reteaua-eures-18-noiembrie-2026/)

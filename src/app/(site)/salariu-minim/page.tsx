@@ -20,7 +20,7 @@ const OG_SALARIU_MINIM = {
   url: "/og-salariu-minim.jpg",
   width: 1200,
   height: 630,
-  alt: "Ilustrație: o mână deschisă care susține o căsuță și o siluetă mică, salariul minim ca o podea ce asigură un trai demn",
+  alt: "Pictură în ulei pe pânză: un pod monumental de piatră peste o apă indigo în lumina dimineții, pe care traversează siluete de oameni, simbolizând salariul minim ca temelie",
 } as const;
 
 // ─── Cifre ───────────────────────────────────────────────────────────────────
@@ -478,7 +478,7 @@ export default function SalariuMinimPage() {
             <div className={aside}>
               <Image
                 src="/hero-salariu-minim.png"
-                alt="Ilustrație: o mână deschisă care susține o căsuță și o siluetă mică, salariul minim ca o podea ce asigură un trai demn"
+                alt="Pictură în ulei pe pânză: un pod monumental de piatră peste o apă indigo în lumina dimineții, pe care traversează siluete de oameni, simbolizând salariul minim ca temelie"
                 width={1200}
                 height={896}
                 priority

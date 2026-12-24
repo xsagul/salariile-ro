@@ -4,7 +4,7 @@ description: "Ai primit o mărire, dar banii par mai puțini? Vezi cum se calcul
 date: "2026-09-11"
 updated: "2026-11-19"
 hero: "/noutati/indexarea-salariului-inflatie-2026.webp"
-heroAlt: "Plic de salariu și monede lângă un coș cu alimente, legate de un bon de cumpărături, într-o ilustrație în tonuri calde."
+heroAlt: "Colaj editorial pe carton bej: un bon fiscal alb mototolit urcând abrupt în diagonală peste fragmente de ziar alb-negru, o fâșie portocalie și bandă neagră"
 ---
 
 **Indexarea salariului cu inflația înseamnă ajustarea lui pentru a ține pasul cu scumpirile.** O mărire care doar acoperă inflația îți păstrează puterea de cumpărare. Ca să simți un câștig, netul trebuie să crească mai repede decât prețurile.

@@ -4,7 +4,7 @@ description: "România nu a adoptat încă legea transparenței salariale. Ce dr
 date: "2026-08-05"
 updated: "2026-12-18"
 hero: "/noutati/transparenta-salariala-2026.webp"
-heroAlt: "Două oferte salariale comparate transparent, ilustrație pentru transparența salarială în România"
+heroAlt: "Fotografie editorială de sus pe in verde pădure: două plicuri albe identice, unul legat opac cu sfoară roșie și celălalt luminat din spate lăsând să se întrevadă conținutul"
 ---
 
 **România nu are încă legea transparenței salariale în vigoare.** Directiva europeană avea termen de transpunere 7 iunie 2026, dar proiectul românesc nu a ajuns la forma finală publicată în Monitorul Oficial. Așa că afirmația „de acum toate firmele trebuie să scrie salariul în anunț” nu e adevărată, cel puțin deocamdată.

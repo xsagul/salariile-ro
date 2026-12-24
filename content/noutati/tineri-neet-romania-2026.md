@@ -5,7 +5,7 @@ date: "2026-08-09"
 updated: "2026-11-19"
 tip: "opinie"
 hero: "/noutati/tineri-neet-romania.webp"
-heroAlt: "Ilustrație editorială: un tânăr stă nehotărât la o bifurcație de drum, cu mâna la bărbie. Pe o parte, o școală și o carte deschisă; pe cealaltă, o clădire de birouri și o servietă. Tonuri de terracotta și salvie pe fundal nisipiu."
+heroAlt: "Fotografie documentară urbană: trepte de beton uzate și o bancă metalică verde scorojită lângă peretele unui bloc de cartier în lumină de toamnă"
 ---
 
 **19,2% dintre tinerii din România nu sunt încadrați profesional și nu urmează niciun program educațional sau de formare.** Categoria este măsurată de Eurostat sub acronimul NEET, iar acest procentaj plasează România pe primul loc în Uniunea Europeană.

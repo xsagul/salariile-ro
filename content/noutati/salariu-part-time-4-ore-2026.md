@@ -4,7 +4,7 @@ description: "Cât iei în mână la 2, 4 sau 6 ore pe zi în 2026, cum verifici
 date: "2026-11-06"
 updated: "2026-12-24"
 hero: "/noutati/salariu-part-time-4-ore-2026-v2.webp"
-heroAlt: "Ilustrație editorială: un ceas de perete servit pe farfurie ca o prăjitură, cu o felie tăiată, și o paletă de tort lângă el."
+heroAlt: "Fotografie editorială de sus pe hârtie galben muștar: un ceas deșteptător împărțit exact în două de o umbră diagonală, lângă un plic alb și un pix de alamă"
 ---
 
 **La 4 ore pe zi, pe salariul minim, primești în mână 1.352 de lei pe lună.** Jumătate de program înseamnă jumătate de salariu brut și aproximativ jumătate de net. Pentru angajator însă, costul trece de două treimi din cel al unei norme întregi, din cauza bazei minime de contribuții.

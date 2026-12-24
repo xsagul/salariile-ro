@@ -4,7 +4,7 @@ description: "Tichetul de masă valorează cel mult 45 de lei până în martie 
 date: "2026-08-05"
 updated: "2026-12-24"
 hero: "/noutati/tichete-de-masa-2026.webp"
-heroAlt: "Card de masă, bonuri și monede, ilustrație pentru tichetele de masă în 2026"
+heroAlt: "Sculptură editorială în relief din hârtie tăiată colorată pe fundal coral: un bol de supă, o pâine, o lingură și un card verde mat"
 ---
 
 **Un tichet de masă poate valora cel mult 45 de lei până în martie 2027, iar din el îți rămân aproximativ 36,50 lei net.** Pe tichete nu se plătește contribuția la pensie (CAS), dar se rețin contribuția de sănătate (10%) și impozitul pe venit (10%), aproximativ 19% în total. Taxele se opresc din salariul în bani, nu de pe cardul de masă.

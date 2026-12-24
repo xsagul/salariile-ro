@@ -4,7 +4,7 @@ description: "După 1 iulie, salariul minim brut este 4.325 lei, circa 825 euro.
 date: "2026-06-24"
 updated: "2026-11-19"
 hero: "/noutati/salariu-minim-ue.webp"
-heroAlt: "Ilustrație conceptuală flat: un șir de coloane de înălțimi diferite, ca un clasament, în tonuri mate de salvie-gri și nisip pe fundal ovăz. Una dintre cele mai scunde coloane, în față, e colorată în terracotta, sugerând poziția joasă a României în clasamentul salariilor minime din UE. Deasupra, un arc subtil de stele."
+heroAlt: "Pictură editorială în guașă: o scară monumentală curbă din piatră urcând spre orizont, cu o siluetă solitară în palton roșu pe a treia treaptă de jos"
 ---
 
 **Creșterea salariului minim de la 1 iulie 2026 nu a mutat România nicio poziție mai sus în Uniunea Europeană.** Toate cifrele pentru România sunt pe pagina despre [salariul minim pe economie](/salariu-minim). Cu 4.325 de lei brut, adică vreo 825 de euro, rămânem pe locul trei de la coadă, după Bulgaria și Letonia. Vinovat e cursul: din cei 275 de lei în plus, în euro au rămas doar vreo 30, pentru că leul s-a depreciat.

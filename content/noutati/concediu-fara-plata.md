@@ -3,7 +3,7 @@ title: "Concediu fără plată: cât poate dura și ce pierzi"
 description: "Legea nu pune o limită de zile la privat. Vezi cât scade salariul, ce se întâmplă cu vechimea, concediul de odihnă și asigurarea de sănătate."
 date: "2026-12-24"
 hero: "/noutati/concediu-fara-plata.webp"
-heroAlt: "Ilustrație: un birou gol cu o haină pe spătarul scaunului, o valiză lângă el și un calendar de perete cu câteva zile tăiate."
+heroAlt: "Ilustrație risograph în albastru cobalt: o grilă de calendar din mijlocul căreia a fost ruptă fizic o fâșie verticală de zile"
 ---
 
 **La privat, Codul Muncii nu spune câte zile de concediu fără plată poți lua. Numărul e în regulamentul intern sau în contractul colectiv, iar dacă nu scrie nicăieri, îl stabilești cu firma.** Cât lipsești nu primești salariu, zilele nu intră la vechime și îți scade și concediul de odihnă.

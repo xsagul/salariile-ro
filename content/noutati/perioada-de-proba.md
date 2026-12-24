@@ -3,7 +3,7 @@ title: "Perioada de probă: cât durează și cum pleci"
 description: "Cel mult 90 de zile la un post obișnuit și 120 la conducere. Ce drepturi ai în probă, cum se termină contractul și ce se schimbă la contractul pe durată determinată."
 date: "2027-01-05"
 hero: "/noutati/perioada-de-proba.webp"
-heroAlt: "Ilustrație: un birou nou cu o cutie de lucruri personale abia așezată, un ecuson cu șnur galben pe scaun și o clepsidră lângă tastatură."
+heroAlt: "Fotografie editorială conceptuală pe fond gri-ardezie: o urmă de talpă din cretă pe colțul unei foi albe lângă un set de chei cu etichetă albă"
 ---
 
 **La un contract fără termen, proba durează cel mult 90 de zile pentru un post obișnuit și 120 de zile pentru unul de conducere. Se numără în calendar, cu tot cu weekend.** În timpul ei poți pleca fără preaviz, printr-o notificare scrisă. La fel poate face și firma.

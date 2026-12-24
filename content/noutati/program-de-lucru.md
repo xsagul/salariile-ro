@@ -3,7 +3,7 @@ title: "Programul de lucru: ore, pauze, ture și nopți"
 description: "8 ore pe zi și 40 pe săptămână, cel mult 48 cu ore suplimentare. Când ai pauză de masă, cât te odihnești între ture și ce primești noaptea."
 date: "2027-01-12"
 hero: "/noutati/program-de-lucru.webp"
-heroAlt: "Ilustrație: trei ceasuri de perete la ore diferite, trei veste de lucru în cuier, una galbenă, și un termos cu o cutie de prânz pe o bancă."
+heroAlt: "Fotografie documentară din holul unui atelier la prima oră: o geacă de lucru, un fular și o sacoșă de pânză agățate în cuier pe un perete industrial"
 ---
 
 **Programul normal e de 8 ore pe zi și 40 pe săptămână. Cu tot cu ore suplimentare, nu poți trece de 48 de ore pe săptămână, în medie.** Între două zile de lucru ai 12 ore libere, iar săptămânal 48 de ore legate, de obicei sâmbăta și duminica.

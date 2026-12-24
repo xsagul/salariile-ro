@@ -4,7 +4,7 @@ description: "Negocierile din 26 august au eșuat și România a pierdut 770 mil
 date: "2026-08-28"
 updated: "2026-12-24"
 hero: "/noutati/legea-salarizarii-2026.webp"
-heroAlt: "Ilustrație editorială: un dosar intitulat „Legea salarizării” alături de o balanță a justiției, un fluturaș de salariu, teancuri de monede și un grafic cu bare."
+heroAlt: "Colaj fotografic suprarealist: o fațadă neoclasică de minister sub nori grei, cu frontonul rupt și înlocuit de hârtie milimetrică albastră și schele neterminate"
 ---
 
 Pe 26 august 2026, negocierile pentru noua lege a salarizării au eșuat. Nu s-a depus un proiect în Parlament și termenul PNRR din 31 august a fost ratat, cu pierderea a 770 de milioane de euro.

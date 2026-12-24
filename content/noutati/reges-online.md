@@ -3,7 +3,7 @@ title: "REGES Online: cum intri și îți vezi contractul"
 description: "REGES Online e registrul în care firmele trec contractele de muncă. Cum intri ca salariat sau angajator, ce vezi în cont și cum scoți un extras oficial."
 date: "2026-11-15"
 hero: "/noutati/reges-online-v2.webp"
-heroAlt: "Un registru verde, un contract de muncă bifat și o cheie cu o carte de identitate drept mâner."
+heroAlt: "Colaj editorial din hârtie ruptă: fotografie alb-negru cu dulapuri metalice de arhivă lipită cu bandă albastră lângă silueta unui telefon și o agrafă metalică"
 ---
 
 **REGES Online este registrul electronic în care angajatorul îți trece contractul de muncă, iar tu îl poți vedea gratuit, din contul tău.** Platforma e a Inspecției Muncii și a luat locul vechiului Revisal. Intră în ea două feluri de oameni: salariații, ca să vadă ce au declarat firmele despre ei, și angajatorii, ca să trimită contractele și schimbările lor.

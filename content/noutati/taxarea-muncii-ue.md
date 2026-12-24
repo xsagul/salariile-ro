@@ -4,7 +4,7 @@ description: "Nu cele mai mari, dar printre ele: pentru salariile mici, România
 date: "2026-11-06"
 updated: "2026-11-19"
 hero: "/noutati/taxarea-muncii-ue-v2.webp"
-heroAlt: "Ilustrație editorială: un plic de salariu albastru cu cercul de stele al Uniunii Europene, din care lipsește o bucată mare, mușcată."
+heroAlt: "Fotografie editorială de sus pe fond albastru cobalt: o pâine țărănească tăiată în zece felii, cu patru felii separate deoparte cu un cuțit"
 ---
 
 **Nu, România nu are cele mai mari taxe pe muncă din Uniunea Europeană, dar se află foarte aproape de vârf.** Pentru un salariat cu un venit sub media țării, România este pe locul 4 din 27, după Germania, Slovenia și Slovacia: statul reține 42,8% din costul total al muncii, față de media UE de 39,5%.

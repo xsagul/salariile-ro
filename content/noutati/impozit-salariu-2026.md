@@ -4,7 +4,7 @@ description: "Impozitul pe salariu e 10%, dar din brut mai pleacă pensia și s�
 date: "2026-11-06"
 updated: "2026-12-24"
 hero: "/noutati/impozit-salariu-2026.webp"
-heroAlt: "Ilustrație editorială: un fluturaș de salariu, un teanc mare de monede din care curg monede spre patru teancuri mici, în fața unei clădiri cu coloane."
+heroAlt: "Fotografie editorială de sus pe fundal burgundy mat: zece bilete crem împărțite în șase prinse cu o clemă de alamă, trei separate și unul singur în dreapta"
 ---
 
 **Impozitul pe salariu este 10%, dar reținerile totale din salariul brut ajung la aproximativ 41%.** Diferența o reprezintă contribuțiile sociale obligatorii pentru pensie (CAS 25%) și sănătate (CASS 10%), motiv pentru care suma din contract diferă semnificativ de cea care ajunge pe card.

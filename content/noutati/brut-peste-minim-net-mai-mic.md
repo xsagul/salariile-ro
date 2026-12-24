@@ -4,7 +4,7 @@ description: "O mărire de un leu peste salariul minim te poate lăsa cu mai pu�
 date: "2026-11-06"
 updated: "2026-12-24"
 hero: "/noutati/brut-peste-minim-net-mai-mic-v2.webp"
-heroAlt: "Ilustrație editorială: o capcană de șoareci din lemn, cu o monedă de aur pusă drept momeală, și un plic de salariu albastru lângă ea."
+heroAlt: "Ilustrație în tuș și acuarelă: un turn înalt de blocuri de piatră pe marginea unei stânci care începe să se prăbușească de la o singură pietricică roșie pusă în vârf"
 ---
 
 **Dacă salariul tău de bază urcă cu un singur leu peste minimul pe economie, primești în mână cu 85 de lei mai puțin.** Explicația ține de scutirea de 200 de lei fără taxe, care se aplică exclusiv contractelor cu salariul de bază egal cu salariul minim. O mărire mică de brut duce astfel la un net mai mic.

@@ -4,7 +4,7 @@ description: "O ofertă de 6.000–8.000 de lei brut înseamnă în mână mult 
 date: "2026-11-06"
 updated: "2026-11-19"
 hero: "/noutati/interval-salarial-brut-net-v2.webp"
-heroAlt: "Ilustrație editorială: o lupă care face o ofertă de muncă să pară mare, lângă același plic, mic, în mărimea lui reală."
+heroAlt: "Artă tipografică risograph pe hârtie crem: o bandă orizontală teracotă a cărei jumătate dreaptă este pliată fizic în acordeon, comprimând vizual lățimea"
 ---
 
 **Când o firmă îți spune că salariul e „între 6.000 și 8.000 de lei brut”, în mână vei primi între 3.500 și 4.700 de lei.** Iar diferența de 2.000 de lei dintre capete se strânge, la net, la aproape jumătate. Intervalele brute arată mereu mai generos decât sunt. Înainte să te bucuri de o ofertă sau să o compari cu alta, merită să o traduci în banii care îți intră efectiv pe card.

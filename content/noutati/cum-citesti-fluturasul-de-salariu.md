@@ -4,7 +4,7 @@ description: "Explicăm fiecare rând din fluturașul de salariu: brut, CAS, CAS
 date: "2026-06-15"
 updated: "2026-11-19"
 hero: "/noutati/fluturas-salariu.webp"
-heroAlt: "Un fluturaș de salariu pe o masă cu față de in, lângă câteva monede, un pix și o cană de cafea, în lumină naturală."
+heroAlt: "Fotografie editorială de sus pe hârtie antracit: o coală albă împăturită ținută cu o lupă din alamă lângă un creion galben ascuțit"
 ---
 
 **Orice fluturaș de salariu are trei părți: cât ai câștigat, ce ți se reține și ce rămâne.** Prescurtările și rândurile multe îl fac să pară complicat, dar odată ce recunoști cele trei părți, îl poți verifica în câteva minute.

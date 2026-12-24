@@ -4,7 +4,7 @@ description: "Ce s-a schimbat de la 1 iulie 2026: salariul minim brut de 4.325 l
 date: "2026-06-12"
 updated: "2026-11-19"
 hero: "/noutati/salariu-minim-iulie.webp"
-heroAlt: "Trei teancuri de monede aranjate crescător, de la mic la înalt, pe o masă de lemn lângă câteva bancnote, în lumină naturală, sugerând creșterea salariului minim."
+heroAlt: "Artă risograph pe hârtie gri: un bloc verde smarald rupt diagonal în două, cu jumătatea mai mică prinsă în dreapta cu o agrafă din alamă"
 ---
 
 **De la 1 iulie 2026, salariul minim brut a crescut de la 4.050 la 4.325 de lei.** În mână, oamenii plătiți la minim primesc 2.699 de lei, cu doar 125 mai mult decât înainte, deși brutul a urcat cu 275. Pentru firme, fiecare salariat la minim costă acum cu 284 de lei mai mult pe lună.

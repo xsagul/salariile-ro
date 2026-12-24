@@ -4,7 +4,7 @@ description: "Nu, suprataxarea part-time se aplică și în ianuarie 2027: legea
 date: "2026-11-06"
 updated: "2026-12-24"
 hero: "/noutati/suprataxare-part-time-v2.webp"
-heroAlt: "Ilustrație editorială: o servietă mică, cu un ceas pe jumătate colorat, legată cu un lanț de o bilă grea de fier."
+heroAlt: "Colaj editorial pe carton gri: o balanță veche alb-negru dezechilibrată între un petic mic de hârtie albă și o greutate masivă fixată cu bandă roșie"
 ---
 
 **Nu, suprataxarea contractelor part-time nu s-a eliminat: regula se aplică și în ianuarie 2027.** Parlamentul a votat în decembrie 2026 o lege care o elimină, dar legea a fost contestată la Curtea Constituțională înainte să intre în vigoare. Până când apare în Monitorul Oficial, firmele plătesc în continuare pentru un angajat part-time contribuții aproape ca pentru unul cu normă întreagă.
