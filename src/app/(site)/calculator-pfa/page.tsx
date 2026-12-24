@@ -1,5 +1,5 @@
 // app/calculator-pfa/page.tsx
-// Pagină calculator taxe PFA 2026 — structură oglindă a paginii principale
+// Pagină calculator taxe PFA 2027 — structură oglindă a paginii principale
 // (hero pe grilă + calculator + zonă-articol 3+2 cu carduri-companion).
 
 import type { Metadata } from "next";
@@ -13,19 +13,19 @@ import TabelArticol from "@/app/components/TabelArticol";
 import {
   calculeazaPFA,
   calculeazaPfaNormaVenit,
-  PLAFON_CAS_12_2026,
-  PLAFON_CAS_12_2027,
-  PLAFON_CAS_24_2026,
-  PLAFON_CAS_24_2027,
-  PLAFON_CASS_MAXIM_2026,
-  PLAFON_CASS_MAXIM_2027,
-  PLAFON_CASS_MINIM_2026,
-  PLAFON_CASS_MINIM_2027,
   PLAFON_NORMA_VENIT_LEI,
-  SALARIU_MINIM_PFA_2026,
-  SALARIU_MINIM_PFA_2027,
+  PRAGURI_PFA,
 } from "@/lib/pfa";
-import { PLAFON_MICRO_LEI } from "@/lib/forme-juridice";
+import { calculeazaSrl, PLAFON_MICRO_LEI } from "@/lib/forme-juridice";
+
+// Anul din titlu. Toate cifrele din text ies din motor, cu pragurile lui.
+const AN = 2027;
+const PRAG = PRAGURI_PFA[AN];
+const PRAG_2026 = PRAGURI_PFA[2026];
+const lei = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
+
+// Cazul de referință al tabelelor: PFA fără alte venituri, nepensionar.
+const CAZ_STANDARD = { salariatPestePlafonCASS: false, pensionar: false };
 
 // Titlul și descrierea urmează intenția reală din SERP, nu doar cuvântul-cheie.
 // Descrierea veche se termina cu „salariul minim de 4.050 lei" și arăta depășită
@@ -36,23 +36,30 @@ import { PLAFON_MICRO_LEI } from "@/lib/forme-juridice";
 // cuvânt. Din 9–10 octombrie pagina a căzut de pe locul 8 pe pagina a doua, iar pe 12 noiembrie
 // lipsea din primele 100 de rezultate chiar și la „calculator taxe pfa salariile.ro”. Formularea
 // de mai jos e cea cu care pagina urcase de pe locul 30 pe 4–7 (2–16 septembrie).
-const PFA_TITLU = "Calculator taxe PFA 2026 - Compară cu SRL micro și profit";
+const PFA_TITLU = "Calculator taxe PFA 2027 - Compară cu SRL micro și profit";
 const PFA_DESC =
-  "Vezi ce plătește un PFA în 2026 și cât ar rămâne, la aceleași cifre, cu un SRL micro sau SRL pe impozit pe profit.";
+  "Vezi ce plătește un PFA în 2027 și cât ar rămâne, la aceleași cifre, cu un SRL micro sau SRL pe impozit pe profit.";
+
+const LA_60_DE_MII = calculeazaPFA(60_000, CAZ_STANDARD, AN);
 
 export const metadata: Metadata = {
   title: { absolute: PFA_TITLU },
   description:
-    "Compară pe loc PFA cu SRL micro și SRL pe impozit pe profit. La 60.000 lei venit net, un PFA plătește 22.335 lei taxe și rămâne cu 37.665 lei.",
+    `Compară pe loc PFA cu SRL micro și SRL pe impozit pe profit. În ${AN}, la 60.000 lei venit net, un PFA plătește ${lei(LA_60_DE_MII.totalTaxe)} lei taxe și rămâne cu ${lei(LA_60_DE_MII.ramas)} lei.`,
   alternates: { canonical: "https://salariile.ro/calculator-pfa" },
   openGraph: ogPage({ title: PFA_TITLU, description: PFA_DESC, path: "/calculator-pfa" }),
   twitter: twPage({ title: PFA_TITLU, description: PFA_DESC }),
 };
 
+// Aceleași cifre ca în calculator: 200.000 lei încasări, 20.000 lei cheltuieli, fără contabilitate.
+const MICRO_PESTE_PFA =
+  calculeazaSrl(200_000, 20_000, { an: AN, tip: "micro", cheltuialaContabilitate: 0 }).ramas -
+  calculeazaPFA(180_000, CAZ_STANDARD, AN).ramas;
+
 const FAQ = [
   {
     q: "Sunt și salariat. Mai plătesc CAS și CASS la PFA?",
-    a: "Da, pe venitul din PFA. Salariul te scutește doar de minimul CASS, dacă ai câștigat din salarii cel puțin 24.300 de lei în an. CAS rămâne obligatoriu de la pragul de 48.600 de lei.",
+    a: `Da, pe venitul din PFA. Salariul te scutește doar de minimul CASS, dacă în ${AN} câștigi din salarii cel puțin ${lei(PRAG.cassMinim)} de lei. CAS rămâne obligatoriu de la pragul de ${lei(PRAG.cas12)} de lei.`,
   },
   {
     q: "Ce plătește un pensionar cu PFA?",
@@ -64,33 +71,28 @@ const FAQ = [
   },
   {
     q: "PFA sau SRL: care iese mai bine?",
-    a: "Depinde de venit și de cheltuieli, iar diferența e adesea mai mică decât se crede. La 200.000 de lei încasări, PFA și SRL-ul micro ies la câteva sute de lei distanță pe an, mai puțin decât costă contabilitatea unui SRL. Calculatorul de sus le compară la cifrele tale.",
+    a: `Depinde de venit și de cheltuieli, iar diferența e adesea mai mică decât se crede. La 200.000 de lei încasări și 20.000 cheltuieli, SRL-ul micro iese în ${AN} cu vreo ${lei(Math.round(MICRO_PESTE_PFA / 100) * 100)} de lei pe an peste PFA, dar din ei mai plătești contabilitatea firmei. Calculatorul de sus le compară la cifrele tale.`,
   },
 ];
-
-// Cazul de referință al tabelelor: PFA fără alte venituri, nepensionar.
-const CAZ_STANDARD = { salariatPestePlafonCASS: false, pensionar: false };
-
-const lei = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 
 // Tabelul pe tranșe se derivă din același motor ca rezultatul calculatorului.
 // Dacă s-ar scrie de mână, cifrele ar diverge silențios la prima schimbare de
 // plafon — exact riscul semnalat pentru plafoanele hardcodate din FAQ.
-const TRANSE = [20_000, 30_000, 48_600, 60_000, 97_200, 150_000].map((venit) => {
-  const r = calculeazaPFA(venit, CAZ_STANDARD);
+const TRANSE = [20_000, 30_000, PRAG.cas12, 60_000, PRAG.cas24, 150_000].map((venit) => {
+  const r = calculeazaPFA(venit, CAZ_STANDARD, AN);
   return { venit, ...r, rata: r.totalTaxe / venit };
 });
 
 // Exemplul care arată diferența invizibilă dintre regimuri: la aceeași sumă,
 // impozitul la normă e mai mare, fiindcă acolo contribuțiile nu se deduc.
 const NORMA_EXEMPLU = 60_000;
-const NORMA_EXEMPLU_REZULTAT = calculeazaPfaNormaVenit(NORMA_EXEMPLU, CAZ_STANDARD);
-const REAL_EXEMPLU = calculeazaPFA(NORMA_EXEMPLU, CAZ_STANDARD);
+const NORMA_EXEMPLU_REZULTAT = calculeazaPfaNormaVenit(NORMA_EXEMPLU, CAZ_STANDARD, AN);
+const REAL_EXEMPLU = calculeazaPFA(NORMA_EXEMPLU, CAZ_STANDARD, AN);
 
 // „Pragul care costă": trecerea peste 12 salarii minime declanșează CAS pe o bază
 // fixă, deci ultimii lei de sub prag valorează mai mult decât primii de peste el.
-const SUB_PRAG = calculeazaPFA(PLAFON_CAS_12_2026 - 100, CAZ_STANDARD);
-const PESTE_PRAG = calculeazaPFA(PLAFON_CAS_12_2026, CAZ_STANDARD);
+const SUB_PRAG = calculeazaPFA(PRAG.cas12 - 100, CAZ_STANDARD, AN);
+const PESTE_PRAG = calculeazaPFA(PRAG.cas12, CAZ_STANDARD, AN);
 const PIERDERE_PRAG = SUB_PRAG.ramas - PESTE_PRAG.ramas;
 
 // „Bază CAS maximă" era greșit: art. 148 alin. (2) definește 12 și 24 de salarii
@@ -103,29 +105,28 @@ const PIERDERE_PRAG = SUB_PRAG.ramas - PESTE_PRAG.ramas;
 const PRAGURI: { efect: string; rest: string }[] = [
   {
     efect: "Sănătatea are un minim",
-    rest: `: sub ${lei(PLAFON_CASS_MINIM_2026)} lei plătești tot ${lei(PLAFON_CASS_MINIM_2026 * 0.1)} lei pe an.`,
+    rest: `: sub ${lei(PRAG.cassMinim)} lei plătești tot ${lei(PRAG.cassMinim * 0.1)} lei pe an.`,
   },
   {
     efect: "Pensia apare",
-    rest: ` de la ${lei(PLAFON_CAS_12_2026)} lei: ${lei(PLAFON_CAS_12_2026 * 0.25)} lei pe an.`,
+    rest: ` de la ${lei(PRAG.cas12)} lei: ${lei(PRAG.cas12 * 0.25)} lei pe an.`,
   },
   {
     efect: "Pensia se dublează",
-    rest: ` de la ${lei(PLAFON_CAS_24_2026)} lei: ${lei(PLAFON_CAS_24_2026 * 0.25)} lei pe an.`,
+    rest: ` de la ${lei(PRAG.cas24)} lei: ${lei(PRAG.cas24 * 0.25)} lei pe an.`,
   },
   {
     efect: "Sănătatea se plafonează",
-    rest: ` peste ${lei(PLAFON_CASS_MAXIM_2026)} lei: cel mult ${lei(PLAFON_CASS_MAXIM_2026 * 0.1)} lei pe an.`,
+    rest: ` peste ${lei(PRAG.cassMaxim)} lei: cel mult ${lei(PRAG.cassMaxim * 0.1)} lei pe an.`,
   },
 ];
 
-// Aceleași praguri pe cei doi ani, cu suma de plată la fiecare. Doar informativ:
-// calculatorul de sus rămâne pe 2026, anul pentru care se depune declarația.
+// Aceleași praguri pe cei doi ani, cu suma de plată la fiecare.
 const PRAGURI_2027 = [
-  { prag: "CASS minim, sub", la2026: PLAFON_CASS_MINIM_2026, la2027: PLAFON_CASS_MINIM_2027, cota: 0.1 },
-  { prag: "CAS, de la", la2026: PLAFON_CAS_12_2026, la2027: PLAFON_CAS_12_2027, cota: 0.25 },
-  { prag: "CAS dublu, de la", la2026: PLAFON_CAS_24_2026, la2027: PLAFON_CAS_24_2027, cota: 0.25 },
-  { prag: "CASS maxim, peste", la2026: PLAFON_CASS_MAXIM_2026, la2027: PLAFON_CASS_MAXIM_2027, cota: 0.1 },
+  { prag: "CASS minim, sub", la2026: PRAG_2026.cassMinim, la2027: PRAG.cassMinim, cota: 0.1 },
+  { prag: "CAS, de la", la2026: PRAG_2026.cas12, la2027: PRAG.cas12, cota: 0.25 },
+  { prag: "CAS dublu, de la", la2026: PRAG_2026.cas24, la2027: PRAG.cas24, cota: 0.25 },
+  { prag: "CASS maxim, peste", la2026: PRAG_2026.cassMaxim, la2027: PRAG.cassMaxim, cota: 0.1 },
 ];
 
 // Data vizibila iese din ACEEASI sursa ca lastmod-ul din sitemap si ca
@@ -145,18 +146,18 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Acasă", item: "https://salariile.ro" },
-        { "@type": "ListItem", position: 2, name: "Calculator PFA 2026", item: "https://salariile.ro/calculator-pfa" },
+        { "@type": "ListItem", position: 2, name: "Calculator PFA 2027", item: "https://salariile.ro/calculator-pfa" },
       ],
     },
     {
       "@type": "WebApplication",
-      name: "Calculator taxe PFA 2026",
+      name: "Calculator taxe PFA 2027",
       url: "https://salariile.ro/calculator-pfa",
       applicationCategory: "FinanceApplication",
       operatingSystem: "All",
       isAccessibleForFree: true,
       description:
-        "Calculator pentru taxele unui PFA în sistem real, 2026: CAS, CASS, impozit pe venit și venitul rămas.",
+        "Calculator pentru taxele unui PFA în sistem real, 2026 și 2027: CAS, CASS, impozit pe venit și venitul rămas.",
       publisher: { "@type": "Organization", name: "Salariile", url: "https://salariile.ro" },
       author: personSchema,
       // Aceeasi sursa ca lastmod-ul din sitemap, ca sa nu apara doua date
@@ -191,7 +192,7 @@ export default function CalculatorPfaPage() {
         <div className={`mx-auto max-w-6xl px-4 sm:px-6 ${SPATIU_SUS}`}>
           <div className="md:grid md:grid-cols-5 md:gap-6">
             <div className="md:col-span-3">
-              <h1 className={TITLU_PAGINA}>Calculator taxe PFA 2026</h1>
+              <h1 className={TITLU_PAGINA}>Calculator taxe PFA 2027</h1>
               <p className={`${SUB_TITLU} max-w-prose text-base leading-normal tracking-[-0.01em] text-stone-600`}>
                 Cât plătești ca PFA în sistem real și cât îți rămâne, comparat cu SRL micro și SRL pe profit.
               </p>
@@ -231,8 +232,8 @@ export default function CalculatorPfaPage() {
                     ]}
                   />
                   <p className={p}>
-                    Pragurile se socotesc în salarii minime, dar cu minimul de la 1 ianuarie: pentru tot anul 2026 se
-                    folosesc {lei(SALARIU_MINIM_PFA_2026)} de lei, chiar dacă minimul a crescut în iulie. Pentru facturarea cu TVA sau verificarea cotelor de 21% și 11%, vezi{" "}
+                    Pragurile se socotesc în salarii minime, dar cu minimul de la 1 ianuarie: pentru tot anul {AN} se
+                    folosesc {lei(PRAG.salariuMinim)} de lei, chiar dacă minimul ar crește în iulie. Pentru facturarea cu TVA sau verificarea cotelor de 21% și 11%, vezi{" "}
                     <Link href="/calculator-tva">calculatorul de TVA</Link>.
                   </p>
                 </div>
@@ -288,19 +289,19 @@ export default function CalculatorPfaPage() {
                       ))}
                     </tbody>
                 </TabelArticol>
-                <p className="mt-3 text-xs text-stone-600">Pentru anul fiscal 2026.</p>
+                <p className="mt-3 text-xs text-stone-600">Pentru anul fiscal {AN}.</p>
               </div>
 
               <aside className="mt-8 md:col-span-2 md:mt-0 md:self-start">
                 <div className="flex h-full flex-col rounded-md border border-stone-200 bg-surface p-4 shadow-soft sm:p-6">
                   <h3 className="mb-2 text-base font-bold tracking-[-0.01em] text-stone-900">Pragul care te costă</h3>
                   <p className="text-sm text-stone-700">
-                    Sub {lei(PLAFON_CAS_12_2026)} lei venit net nu datorezi CAS. La fix acest prag, CAS devine
+                    Sub {lei(PRAG.cas12)} lei venit net nu datorezi CAS. La fix acest prag, CAS devine
                     obligatoriu pe o bază fixă de 12 salarii minime.
                   </p>
                   <p className="mt-3 text-sm text-stone-700">
                     Practic, <strong>100 de lei în plus la încasări îți scad venitul rămas cu{" "}
-                    {lei(PIERDERE_PRAG)} lei</strong>. Același salt apare și la {lei(PLAFON_CAS_24_2026)} lei, unde baza
+                    {lei(PIERDERE_PRAG)} lei</strong>. Același salt apare și la {lei(PRAG.cas24)} lei, unde baza
                     CAS urcă la 24 de salarii minime.
                   </p>
                   <p className="mt-3 text-xs text-stone-600">
@@ -317,7 +318,7 @@ export default function CalculatorPfaPage() {
                 <h2 className={`${SUB_TITLU_SECTIUNE} ${TITLU_SECTIUNE}`}>Pragurile PFA pentru 2027</h2>
                 <p className={p}>
                   Pentru ce încasezi din 1 ianuarie 2027, pragurile cresc, fiindcă se socotesc la salariul minim de{" "}
-                  {lei(SALARIU_MINIM_PFA_2027)} de lei. Cotele rămân aceleași.
+                  {lei(PRAG.salariuMinim)} de lei. Cotele rămân aceleași.
                 </p>
                 <TabelArticol numeric>
                     <thead>
@@ -349,7 +350,8 @@ export default function CalculatorPfaPage() {
                   <h3 className={CARD_TITLU}>Care an se aplică</h3>
                   <p className="text-sm text-stone-700">
                     Contează anul în care ai încasat banii. Veniturile din 2026 se declară până pe 25 mai 2027, cu
-                    pragurile din 2026, și pe ele calculează și instrumentul de sus.
+                    pragurile din 2026: pentru ele, alege 2026 în calculatorul de sus. Ce încasezi din 1 ianuarie 2027
+                    se declară în 2028.
                   </p>
                 </div>
               </aside>
@@ -386,7 +388,7 @@ export default function CalculatorPfaPage() {
                 </p>
                 <p className={p}>
                   Pe scurt, norma avantajează pe cine încasează mult peste ea și are cheltuieli mici. Sistemul real
-                  avantajează pe cine are cheltuieli mari. Calculatorul de sus le acoperă pe amândouă.
+                  avantajează pe cine are cheltuieli mari. Calculatorul de sus face calculul în sistem real.
                 </p>
               </div>
 

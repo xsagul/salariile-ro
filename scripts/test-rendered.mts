@@ -280,7 +280,7 @@ async function auditRenderedSite() {
     ["/calculator/calcul-salariu-brut-2574-net", "4.050", "brutul S1 pentru 2.574 net"],
     ["/calculator/calcul-salariu-brut-2574-net", "facilitate de 300 lei", "regimul istoric S1 pentru 2.574 net"],
     ["/calculator/calcul-salariu-net-4582-brut", "2.754", "netul curent pentru 4.582 brut"],
-    ["/calculator-pfa", "24.300", "pragul salarial PFA"],
+    ["/calculator-pfa", "25.950", "pragul salarial PFA"],
     ["/calculator-salariu-part-time", "Diferența o pune firma", "explicația contribuțiilor suportate de firmă"],
     ["/calculator-salariu-part-time", "Minimul proporțional pentru 4 ore/zi", "indicația de sub câmpul de salariu brut"],
     ["/calculator-salariu-part-time", "Calculează", "butonul explicit de calcul part-time"],

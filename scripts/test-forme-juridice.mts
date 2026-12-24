@@ -10,14 +10,21 @@ import assert from "node:assert/strict";
 const formeModulePath = "../src/lib/forme-juridice.ts";
 const pfaModulePath = "../src/lib/pfa.ts";
 const fiscalModulePath = "../src/lib/fiscal.ts";
+const forme = await import(formeModulePath) as typeof import("../src/lib/forme-juridice");
 const {
-  calculeazaSrl,
-  cassDividende,
   PLAFON_MICRO_LEI,
   COST_ANGAJATOR_MINIM_2026,
   NET_SALARIU_MINIM_2026,
-} = await import(formeModulePath);
-const { calculeazaPFA, SALARIU_MINIM_PFA_2026 } = await import(pfaModulePath);
+  COST_ANGAJATOR_MINIM_2027,
+  NET_SALARIU_MINIM_2027,
+} = forme;
+const motorPfa = await import(pfaModulePath) as typeof import("../src/lib/pfa");
+const { PRAGURI_PFA, SALARIU_MINIM_PFA_2026 } = motorPfa;
+// Aserțiunile de mai jos sunt pe 2026; cele pe 2027 stau la sfârșit.
+type OptiuniSrl = Omit<Parameters<typeof forme.calculeazaSrl>[2], "an">;
+const calculeazaSrl = (v: number, c: number, o: OptiuniSrl) => forme.calculeazaSrl(v, c, { an: 2026, ...o });
+const cassDividende = (n: number) => forme.cassDividende(n, 2026);
+const calculeazaPFA = (v: number, o: Parameters<typeof motorPfa.calculeazaPFA>[1]) => motorPfa.calculeazaPFA(v, o, 2026);
 const { calculStandardCuRegim } = await import(fiscalModulePath);
 
 // ─── Constantele locale nu au voie să diveargă de restul site-ului ───────────
@@ -151,4 +158,25 @@ for (const tip of ["micro", "profit"] as const) {
   );
 }
 
-console.log("Forme juridice 2026: 38 aserțiuni trecute (PFA, micro 1%, impozit pe profit, prag de viabilitate).");
+// ─── Anul 2027 ───────────────────────────────────────────────────────────────
+// Ianuarie–iunie vine din motorul fiscal; iulie–decembrie (100 lei netaxați, OUG 54/2026
+// art. 60) nu e încă regim în fiscal.ts, deci se reface aici din formulă.
+const s1an27 = calculStandardCuRegim(4_325, "2027-S1");
+const bazaS2 = 4_325 - 100;
+const casS2 = Math.round(bazaS2 * 0.25);
+const cassS2 = Math.round(bazaS2 * 0.1);
+const netS2 = 4_325 - casS2 - cassS2 - Math.round((bazaS2 - casS2 - cassS2 - 865) * 0.1);
+const costS2 = 4_325 + Math.round(bazaS2 * 0.0225);
+assert.equal(COST_ANGAJATOR_MINIM_2027, 6 * s1an27.costTotal + 6 * costS2, "2027: costul anual al salariului minim");
+assert.equal(NET_SALARIU_MINIM_2027, 6 * s1an27.netBani + 6 * netS2, "2027: netul anual al salariului minim");
+const prag27 = PRAGURI_PFA[2027];
+assert.equal(forme.cassDividende(prag27.cassMinim - 1, 2027), 0, "2027: sub 25.950 lei, fără CASS pe dividende");
+assert.equal(forme.cassDividende(prag27.cassMinim, 2027), 2_595, "2027: prima treaptă, la același prag ca la PFA");
+assert.equal(forme.cassDividende(prag27.cas12, 2027), 5_190, "2027: a doua treaptă");
+assert.equal(forme.cassDividende(prag27.cas24, 2027), 10_380, "2027: treapta maximă");
+const micro27 = forme.calculeazaSrl(VENITURI, CHELTUIELI, { an: 2027, tip: "micro", cheltuialaContabilitate: 0 });
+assert.equal(micro27.dividendeNete, 104_976, "2027 micro: dividende nete");
+assert.equal(micro27.ramas, 126_738, "2027 micro: cât ajunge la proprietar");
+assert.equal(motorPfa.calculeazaPFA(180_000, standard, 2027).ramas, 122_445, "2027 PFA: cât rămâne la 180.000 lei");
+
+console.log("Forme juridice 2026 și 2027: 47 aserțiuni trecute (PFA, micro 1%, impozit pe profit, prag de viabilitate).");

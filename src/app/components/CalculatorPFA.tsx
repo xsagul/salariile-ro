@@ -3,11 +3,12 @@
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 
 // src/app/components/CalculatorPFA.tsx
-// Calculator PFA 2026 — sistem real și normă de venit.
+// Calculator PFA, anii 2026 și 2027 — sistem real și normă de venit.
 // Tipar identic cu CalculatorSalariu: calcul O DATĂ la „Calculează"/Enter,
 // formular col-span-2 + rezultat col-span-3, tabel cu header, rând negru, bară.
 //
-// Reguli 2026 (reper salariu minim 4.050 lei, 1 ian):
+// Reguli (reper: salariul minim de la 1 ianuarie al anului ales, 4.050 lei în 2026,
+// 4.325 lei în 2027; pragurile stau în PRAGURI_PFA):
 //   impozit 10% × (venit net − CAS − CASS deductibilă); diferența CASS
 //   până la minimul de 6 salarii nu este deductibilă;
 //   CAS 25% de la 12 salarii minime inclusiv (bază 12 minime între 12–24,
@@ -27,6 +28,8 @@ import {
   calculeazaPfaNormaVenit,
   venitNetPfaPentruRamas,
   PLAFON_NORMA_VENIT_LEI,
+  PRAGURI_PFA,
+  type AnPFA,
 } from "@/lib/pfa";
 import {
   calculeazaSrl,
@@ -46,6 +49,8 @@ const grupeazaMii = (raw: string) => {
 
 type Regim = "real" | "norma";
 type Mod = "venit" | "net";
+// Anul din titlu e primul și cel implicit; 2026 rămâne pentru declarația din mai 2027.
+const ANI: AnPFA[] = [2027, 2026];
 
 const LUNI_PE_AN = 12;
 
@@ -62,6 +67,7 @@ const clampLuni = (v: string) =>
 /** Forma juridică afișată în tabelul de rezultat. */
 type Forma = "pfa" | "micro" | "profit";
 type Snap = {
+  an: AnPFA;
   regim: Regim;
   mod: Mod;
   incasari: string;
@@ -75,6 +81,7 @@ type Snap = {
   student: boolean;
 };
 const snapKey = (s: Snap) => JSON.stringify([
+  s.an,
   s.regim,
   s.mod,
   s.incasari,
@@ -124,7 +131,7 @@ function buildResult(s: Snap): Rezultat | null {
     const norma = Number(s.norma) || 0;
     if (norma <= 0) return null;
 
-    const r = calculeazaPfaNormaVenit(norma, optiuni);
+    const r = calculeazaPfaNormaVenit(norma, optiuni, s.an);
     const incasari = Number(s.incasari) || 0;
     const cheltuieli = Number(s.cheltuieli) || 0;
 
@@ -138,7 +145,7 @@ function buildResult(s: Snap): Rezultat | null {
       incasari,
       baza,
       ramas: baza - r.totalTaxe,
-      totalTaxeReal: incasari > 0 ? calculeazaPFA(venitNetReal, optiuni).totalTaxe : null,
+      totalTaxeReal: incasari > 0 ? calculeazaPFA(venitNetReal, optiuni, s.an).totalTaxe : null,
       pestePragulDeIesire: incasari > PLAFON_NORMA_VENIT_LEI,
     };
   }
@@ -159,7 +166,7 @@ function buildResult(s: Snap): Rezultat | null {
   } else {
     const lunar = Number(s.netDorit) || 0;
     if (lunar <= 0) return null;
-    venitNet = venitNetPfaPentruRamas(lunar * 12, optiuni);
+    venitNet = venitNetPfaPentruRamas(lunar * 12, optiuni, s.an);
   }
   if (venitNet <= 0) return null;
   // Zero explicit, nu implicitul de 6.000 lei din forme-juridice.ts. Pana pe
@@ -171,11 +178,11 @@ function buildResult(s: Snap): Rezultat | null {
   // un PFA isi poate tine singur evidenta in partida simpla, un SRL nu. Scos de
   // aici, SRL-ul iese putin mai bine decat e. De aceea absenta lui e scrisa sub
   // tabel si in verdictul de egalitate, nu doar presupusa.
-  const optiuniSrl = { cheltuialaContabilitate: 0 };
+  const optiuniSrl = { an: s.an, cheltuialaContabilitate: 0 };
 
   return {
     tip: "real",
-    r: calculeazaPFA(venitNet, optiuni),
+    r: calculeazaPFA(venitNet, optiuni, s.an),
     srl:
       s.mod === "venit" && venituri > 0
         ? {
@@ -267,6 +274,7 @@ export default function CalculatorPFA() {
   // buildResult si acoperit de teste; daca se reactiveaza, se reintroduce si
   // comutatorul. `as Mod` impiedica ingustarea la tipul literal.
   const mod = "venit" as Mod;
+  const [an, setAn] = useState<AnPFA>(ANI[0]);
   const [incasari, setIncasari] = useState("");
   const [cheltuieli, setCheltuieli] = useState("");
   const [norma, setNorma] = useState("");
@@ -282,9 +290,11 @@ export default function CalculatorPFA() {
 
   const [rez, setRez] = useState<Rezultat | null>(null);
   const [rezKey, setRezKey] = useState("");
+  // Anul cu care s-a calculat rezultatul afișat, nu cel ales între timp în formular.
+  const [rezAn, setRezAn] = useState<AnPFA>(ANI[0]);
   const [warn, setWarn] = useState(false);
 
-  const snap: Snap = { regim, mod, incasari, cheltuieli, norma, netDorit, luni, salariatPestePlafonCASS, pensionar, handicapGravAccentuat, student };
+  const snap: Snap = { an, regim, mod, incasari, cheltuieli, norma, netDorit, luni, salariatPestePlafonCASS, pensionar, handicapGravAccentuat, student };
   const stale = rez !== null && rezKey !== snapKey(snap);
 
   // Câmpul pe care îl focalizăm când lipsește informația obligatorie.
@@ -310,7 +320,7 @@ export default function CalculatorPFA() {
     const luniNormalizate = String(clampLuni(luni));
     const snapNormalizat: Snap = { ...snap, luni: luniNormalizate };
     setLuni(luniNormalizate);
-    setRez(r); setRezKey(snapKey(snapNormalizat));
+    setRez(r); setRezAn(an); setRezKey(snapKey(snapNormalizat));
     masoaraCalcul("pfa", { avansat });
     if (typeof window !== "undefined") {
       const isMobile = window.matchMedia("(max-width: 768px)").matches;
@@ -372,7 +382,29 @@ export default function CalculatorPFA() {
               <>
                 <MoneyField id="pfa-incasari" label="Cât încasezi pe lună" unit="lei / lună" placeholder="ex: 8.000" value={incasari} onChange={(v) => { setIncasari(v); if (warn) setWarn(false); }} onEnter={handleCalc} />
                 <MoneyField id="pfa-cheltuieli" label="Cheltuieli deductibile pe lună" unit="lei / lună" hint="Costurile activității (chirie, echipamente, transport…) – se scad din încasări, iar taxele se calculează pe ce rămâne." placeholder="ex: 2.000" value={cheltuieli} onChange={setCheltuieli} onEnter={handleCalc} />
-                <MoneyField id="pfa-luni" label="Câte luni ai activitate în 2026" unit="luni" placeholder="ex: 12" value={luni} onChange={setLuni} onEnter={handleCalc} />
+                {/* Pe un singur rând, ca butonul „Calculează” să nu coboare pe telefon. */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="pfa-an" className={fieldLabel}>Anul</label>
+                    <div className="relative">
+                      <select
+                        id="pfa-an"
+                        name="pfa-an"
+                        value={an}
+                        onChange={(e) => setAn(Number(e.target.value) as AnPFA)}
+                        aria-describedby="pfa-an-ajutor"
+                        className="min-h-[46px] w-full cursor-pointer appearance-none rounded border border-stone-300 bg-transparent px-3 py-2 pr-8 text-base leading-7 text-stone-900 tabular-nums outline-none transition focus:border-stone-400"
+                      >
+                        {ANI.map((a) => (<option key={a} value={a}>{a}</option>))}
+                      </select>
+                      <svg className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path d="M5 7.5l5 5 5-5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                  </div>
+                  <MoneyField id="pfa-luni" label="Luni de activitate" unit="luni" placeholder="12" value={luni} onChange={setLuni} onEnter={handleCalc} />
+                </div>
+                <p id="pfa-an-ajutor" className="-mt-3 mb-5 text-xs text-stone-600">Pentru declarația din mai 2027, alege 2026.</p>
               </>
             ) : (
               <MoneyField id="pfa-netdorit" label="Vreau să-mi rămână" unit="lei / lună" hint="Suma netă pe care vrei s-o ai în mână, pe lună." placeholder="ex: 6.000" value={netDorit} onChange={(v) => { setNetDorit(v); if (warn) setWarn(false); }} onEnter={handleCalc} />
@@ -432,14 +464,14 @@ export default function CalculatorPFA() {
 
               Compromisul asumat: „Afiseaza optiuni” nu mai spune PE CINE priveste,
               deci cineva care nu se stie caz special poate sa nu deschida deloc.
-              Legenda dinauntru — „In 2026 esti?” — preia sarcina asta imediat dupa
+              Legenda dinauntru — „In 2027 esti?” — preia sarcina asta imediat dupa
               deschidere. 3 septembrie 2026. */}
           {avansat ? "▲ Ascunde opțiunile" : "▼ Afișează opțiuni"}
         </button>
 
         {avansat && (
           <div className="mb-5">
-            <span className={fieldLabel}>În 2026 ești?</span>
+            <span className={fieldLabel}>În {an} ești?</span>
             {/* Doar „Angajat”, fara pragul de 24.300 lei. Pragul e real —
                 art. 174 alin. (7) cere venituri salariale de cel putin 6 salarii
                 minime — dar un angajat cu salariul minim pe un an intreg face
@@ -551,6 +583,7 @@ export default function CalculatorPFA() {
                     <strong className="font-bold text-stone-900">Peste plafonul micro.</strong> Cu {fmt(srl.venituri)} lei
                     depășești {fmt(PLAFON_MICRO_LEI)} lei (100.000 euro), deci varianta microîntreprindere nu îți este
                     accesibilă pentru anul următor.
+                    {rezAn === 2027 && " Suma e la cursul din 31 decembrie 2025; pentru 2027 contează cel din 31 decembrie 2026."}
                   </p>
                 )}
                 {rezultatSrl !== null && rezultatSrl.deficit > 0 && (
@@ -703,10 +736,16 @@ export default function CalculatorPFA() {
               {rezultatSrl ? (
                 <>
                   Estimare pentru {rezultatSrl.tip === "micro" ? "SRL microîntreprindere" : "SRL cu impozit pe profit"},
-                  an fiscal 2026, pe ipoteze explicite: proprietarul e și salariat la nivelul salariului minim, iar tot
+                  an fiscal {rezAn}, pe ipoteze explicite: proprietarul e și salariat la nivelul salariului minim, iar tot
                   profitul se distribuie ca dividende în același an, după 1 ianuarie 2026, deci cu impozit de 16%.
                   Cota micro este 1% pe venituri – tranșa de 3% a fost eliminată prin OUG 89/2025. CASS pe dividende se
                   datorează pe trepte de 6, 12 și 24 de salarii minime, calculate pe dividendul net.
+                  {rezAn === 2027 && rezultatSrl.tip === "micro" && (
+                    <>
+                      {" "}Salariul minim e socotit la 4.325 lei tot anul, cu 200 de lei netaxați până în iunie și
+                      100 din iulie. Dacă minimul crește în iulie, crește și costul salariului.
+                    </>
+                  )}
                   {rezultatSrl.tip === "profit" && (
                     <>
                       {" "}La impozit pe profit salariul nu e obligatoriu – condiția de angajat e a
@@ -722,13 +761,13 @@ export default function CalculatorPFA() {
                 </>
               ) : rez.tip === "real" ? (
                 <>
-                  PFA în sistem real, an fiscal 2026 (reper salariu minim 4.050 lei). Sub 12 salarii minime (48.600 lei)
+                  PFA în sistem real, an fiscal {rezAn} (reper salariu minim {fmt(PRAGURI_PFA[rezAn].salariuMinim)} lei). Sub 12 salarii minime ({fmt(PRAGURI_PFA[rezAn].cas12)} lei)
                   nu datorezi CAS obligatoriu. Calculul folosește baza CAS minimă a tranșei; poți alege o bază mai mare
                   în Declarația unică. Estimare orientativă – pentru situații speciale confirmă cu un contabil.
                 </>
               ) : (
                 <>
-                  PFA la normă de venit, an fiscal 2026 (reper salariu minim 4.050 lei). Norma ține locul venitului net:
+                  PFA la normă de venit, an fiscal {rezAn} (reper salariu minim {fmt(PRAGURI_PFA[rezAn].salariuMinim)} lei). Norma ține locul venitului net:
                   ea se compară cu plafoanele CAS și CASS, indiferent cât încasezi. Impozitul de 10% se aplică pe normă,
                   fără deducerea contribuțiilor. Estimare orientativă – pentru situații speciale confirmă cu un contabil.
                 </>
@@ -760,7 +799,7 @@ export default function CalculatorPFA() {
               </table>
             </div>
             <p className="mt-4 text-xs text-stone-600">
-              Completează datele și apasă Calculează · CAS 25%, CASS 10%, impozit 10% · Plafoane 2026
+              Completează datele și apasă Calculează · CAS 25%, CASS 10%, impozit 10% · Plafoane {an}
             </p>
           </>
         )}

@@ -3,14 +3,13 @@ import assert from "node:assert/strict";
 // Node 24 execută TypeScript direct. Calea este păstrată într-o variabilă pentru ca
 // verificarea `tsc --noEmit` să rămână compatibilă fără allowImportingTsExtensions.
 const pfaModulePath = "../src/lib/pfa.ts";
-const {
-  calculeazaPFA,
-  calculeazaPfaNormaVenit,
-  PLAFON_CAS_12_2026,
-  PLAFON_CAS_24_2026,
-  PLAFON_CASS_MAXIM_2026,
-  venitNetPfaPentruRamas,
-} = await import(pfaModulePath) as typeof import("../src/lib/pfa");
+const motor = await import(pfaModulePath) as typeof import("../src/lib/pfa");
+const { PLAFON_CAS_12_2026, PLAFON_CAS_24_2026, PLAFON_CASS_MAXIM_2026 } = motor;
+type Optiuni = import("../src/lib/pfa").OptiuniPFA;
+// Aserțiunile de mai jos sunt pe 2026; cele pe 2027 stau la sfârșit.
+const calculeazaPFA = (venit: number, o: Optiuni) => motor.calculeazaPFA(venit, o, 2026);
+const calculeazaPfaNormaVenit = (norma: number, o: Optiuni) => motor.calculeazaPfaNormaVenit(norma, o, 2026);
+const venitNetPfaPentruRamas = (tinta: number, o: Optiuni) => motor.venitNetPfaPentruRamas(tinta, o, 2026);
 
 const standard = { salariatPestePlafonCASS: false, pensionar: false };
 const salariatEligibil = { salariatPestePlafonCASS: true, pensionar: false };
@@ -183,4 +182,20 @@ assert.deepEqual(
   "Pragurile PFA 2027: 6, 12, 24 și 72 de salarii minime",
 );
 
-console.log("PFA 2026: 60 aserțiuni fiscale trecute (sistem real + normă + art. 60 + art. 154).");
+// ─── Anul 2027: aceleași cote, praguri la 4.325 lei ─────────────────────────
+const p27 = (venit: number, o: Optiuni = standard) => motor.calculeazaPFA(venit, o, 2027);
+assert.equal(p27(20_000).cass, 2_595, "2027: CASS minimă la 6 × 4.325 lei");
+assert.equal(p27(50_000).cas, 0, "2027: 50.000 lei e sub 12 salarii minime, deci fără CAS");
+assert.equal(calculeazaPFA(50_000, standard).cas, 12_150, "2026: la același venit CAS se datorează");
+assert.equal(p27(51_900).cas, 12_975, "2027: CAS de la 51.900 lei");
+assert.equal(p27(103_799).cas, 12_975, "2027: sub 24 de salarii minime baza rămâne la 12");
+assert.equal(p27(103_800).cas, 25_950, "2027: CAS dublu de la 103.800 lei");
+assert.equal(p27(400_000).cass, 31_140, "2027: CASS plafonată la 72 × 4.325 lei");
+// 60.000 lei: CAS 12.975, CASS 6.000, impozit 10% din 41.025 = 4.102,5, rotunjit 4.103.
+assert.equal(p27(60_000).totalTaxe, 23_078, "2027: total taxe la 60.000 lei");
+assert.equal(p27(20_000, salariatEligibil).cass, 2_000, "2027: excepția salariatului se păstrează");
+assert.equal(motor.calculeazaPfaNormaVenit(60_000, standard, 2027).totalTaxe, 24_975, "2027: normă de 60.000 lei");
+const invers27 = motor.venitNetPfaPentruRamas(35_000, standard, 2027);
+assert.ok(p27(invers27).ramas >= 35_000 && p27(invers27 - 1).ramas < 35_000, "2027: calculul invers e exact");
+
+console.log("PFA 2026 și 2027: aserțiuni fiscale trecute (sistem real + normă + art. 60 + art. 154).");

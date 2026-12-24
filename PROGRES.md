@@ -6726,7 +6726,7 @@ să preia titlurile.
   linkurilor, titlul implicit, manifestul, `llms.txt` și `og-image` („2027”, OUG 54/2026).
 - **Calculatorul de pe homepage** pornește de la ianuarie 2027 (`PRIMA_LUNA_IMPLICITA`); regulile și sumele sunt
   aceleași ca în decembrie 2026, care rămâne în selector.
-- **Rămân pe 2026:** PFA (motorul calculează doar 2026), salariul mediu (fără cifre 2027), paginile pe sume
+- **Rămân pe 2026:** salariul mediu (fără cifre 2027), paginile pe sume
   `/calculator/*`, paginile cu anul în adresă.
 - **Învățământ și sănătate**, trecute pe 2027 în aceeași zi, după verificare: OUG 54/2026, art. 34 (salariile de bază
   la nivelul din decembrie 2026), art. 35 (sporurile, cel mult la acel nivel), art. 37 alin. (7) (doctorat, 500 lei).
@@ -6734,3 +6734,15 @@ să preia titlurile.
   1 ianuarie 2028 ca dată posibilă (Digi24, 13 decembrie). Articolul despre ea, adus la zi.
 - **Reper GSC, 10–24 decembrie:** „calculator salariu net 2026” 183 de clicuri, poziția 2,3; „calculator salariu
   net 2027” 2 clicuri, poziția 15,6. De comparat pe la 7 ianuarie.
+
+## 24 decembrie 2026 — calculatorul PFA primește anul 2027
+
+- **Alegerea anului** (2027 implicit, 2026 pentru declarația din mai 2027). `pfa.ts` și `forme-juridice.ts` cer anul
+  la fiecare calcul; pragurile stau în `PRAGURI_PFA`. Titlul și textele paginii `/calculator-pfa` au trecut pe 2027,
+  iar cifrele din FAQ, descriere și tabele ies din motor.
+- **Reguli 2027:** aceleași cote. OUG 54/2026, citită integral, nu atinge PFA, micro sau dividende; în presă n-am găsit
+  altă schimbare adoptată. Pragurile urcă doar prin salariul minim de la 1 ianuarie (4.325 lei).
+- **De actualizat după 31 decembrie 2026:** plafonul micro pentru 2027 la cursul BNR din 31 decembrie 2026
+  (`CURS_EUR_31_12_2025` e cel folosit acum, cu notă în rezultat).
+- **De actualizat dacă se publică minimul de 4.600 lei din iulie:** `COST_ANGAJATOR_MINIM_2027` și
+  `NET_SALARIU_MINIM_2027`, socotite acum la 4.325 lei tot anul.

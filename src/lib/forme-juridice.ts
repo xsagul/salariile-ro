@@ -1,4 +1,4 @@
-// Comparație între formele de organizare, anul fiscal 2026:
+// Comparație între formele de organizare, anii fiscali 2026 și 2027:
 // PFA în sistem real, SRL microîntreprindere și SRL cu impozit pe profit.
 //
 // Verificat pe Codul fiscal consolidat, versiunea în vigoare la 1 iulie 2026.
@@ -12,9 +12,11 @@
 // e prinsă de scripts/test-forme-juridice.mts, care compară aceste valori cu
 // motorul fiscal și cu pfa.ts.
 
-/** Salariul minim de la 1 ianuarie 2026, reperul plafoanelor anuale conform
- *  art. 135^1 alin. (3). Trebuie să rămână egal cu SALARIU_MINIM_PFA_2026. */
-const SALARIU_MINIM_PFA_2026 = 4_050;
+export type AnSrl = 2026 | 2027;
+
+/** Salariul minim de la 1 ianuarie, reperul plafoanelor anuale conform art. 135^1
+ *  alin. (3). Trebuie să rămână egal cu PRAGURI_PFA[an].salariuMinim. */
+const SALARIU_MINIM_1_IANUARIE: Record<AnSrl, number> = { 2026: 4_050, 2027: 4_325 };
 
 /** Cota unică pe veniturile microîntreprinderilor. Tranșa de 3% și excepțiile
  *  pentru consultanță/IT/HoReCa (art. 51 alin. (1^1) și (4^1)–(4^3)) au fost
@@ -44,6 +46,15 @@ export const COST_ANGAJATOR_MINIM_2026 = 51_312;
 /** Ce încasează efectiv salariatul, net, în aceleași condiții. */
 export const NET_SALARIU_MINIM_2026 = 31_638;
 
+/** Aceleași sume pentru 2027, pe legea în vigoare: 4.325 lei tot anul (HG 146/2026), cu
+ *  200 lei/lună netaxați în ianuarie–iunie și 100 în iulie–decembrie (OUG 54/2026, art. 60).
+ *  De refăcut dacă hotărârea pentru 4.600 lei din 1 iulie 2027 se publică. */
+export const COST_ANGAJATOR_MINIM_2027 = 53_028;
+export const NET_SALARIU_MINIM_2027 = 32_142;
+
+const COST_ANGAJATOR_MINIM: Record<AnSrl, number> = { 2026: COST_ANGAJATOR_MINIM_2026, 2027: COST_ANGAJATOR_MINIM_2027 };
+const NET_SALARIU_MINIM: Record<AnSrl, number> = { 2026: NET_SALARIU_MINIM_2026, 2027: NET_SALARIU_MINIM_2027 };
+
 /** Cheltuiala uzuală de contabilitate pentru un SRL. Este o ipoteză de piață,
  *  nu o cifră legală — la venituri medii, ea e de mărimea diferenței dintre
  *  PFA și micro, deci trebuie să rămână vizibilă și editabilă. */
@@ -53,7 +64,7 @@ export const CONTABILITATE_SRL_IMPLICIT = 6_000;
  * CASS pentru veniturile din dividende (art. 170 alin. (2)–(3)).
  *
  * Nu este o cotă, ci trepte: baza e 6, 12 sau 24 de salarii minime, indiferent
- * cât depășești pragul. Un leu în plus peste prag poate costa 2.430 de lei.
+ * cât depășești pragul. Un leu în plus peste prag costă o treaptă întreagă (2.430 lei în 2026).
  *
  * Suma comparată cu pragurile este dividendul PLĂTIT și diminuat cu impozitul
  * reținut (art. 170 alin. (4) lit. d), adică valoarea netă, nu cea brută.
@@ -61,8 +72,8 @@ export const CONTABILITATE_SRL_IMPLICIT = 6_000;
  * Salariul nu scutește: excepția din art. 174 alin. (7) privește doar diferența
  * până la minim la activități independente, nu veniturile din investiții.
  */
-export function cassDividende(dividendeNete: number): number {
-  const sm = SALARIU_MINIM_PFA_2026;
+export function cassDividende(dividendeNete: number, an: AnSrl): number {
+  const sm = SALARIU_MINIM_1_IANUARIE[an];
   if (dividendeNete < 6 * sm) return 0;
   if (dividendeNete < 12 * sm) return Math.round(6 * sm * 0.1);
   if (dividendeNete < 24 * sm) return Math.round(12 * sm * 0.1);
@@ -112,7 +123,7 @@ export type RezultatSrl = {
 export function calculeazaSrl(
   venituriInitiale: number,
   cheltuieliInitiale: number,
-  optiuni: { tip: TipSrl; cuSalariu?: boolean; cheltuialaContabilitate?: number },
+  optiuni: { an: AnSrl; tip: TipSrl; cuSalariu?: boolean; cheltuialaContabilitate?: number },
 ): RezultatSrl {
   const venituri = Math.max(0, venituriInitiale);
   const contabilitate = Math.max(0, optiuni.cheltuialaContabilitate ?? CONTABILITATE_SRL_IMPLICIT);
@@ -120,8 +131,8 @@ export function calculeazaSrl(
 
   // Micro nu poate exista fără salariat, deci acolo salariul nu e opțional.
   const cuSalariu = optiuni.tip === "micro" ? true : optiuni.cuSalariu !== false;
-  const costSalarial = cuSalariu ? COST_ANGAJATOR_MINIM_2026 : 0;
-  const salariuNet = cuSalariu ? NET_SALARIU_MINIM_2026 : 0;
+  const costSalarial = cuSalariu ? COST_ANGAJATOR_MINIM[optiuni.an] : 0;
+  const salariuNet = cuSalariu ? NET_SALARIU_MINIM[optiuni.an] : 0;
 
   const impozitFirma =
     optiuni.tip === "micro"
@@ -131,7 +142,7 @@ export function calculeazaSrl(
   const dividendeBrute = Math.max(0, venituri - cheltuieli - costSalarial - impozitFirma);
   const impozitDividende = Math.round(dividendeBrute * COTA_DIVIDENDE);
   const dividendeNete = dividendeBrute - impozitDividende;
-  const cass = cassDividende(dividendeNete);
+  const cass = cassDividende(dividendeNete, optiuni.an);
 
   // Contribuțiile din salariu sunt deja incluse în costSalarial (partea firmei)
   // și în diferența dintre brut și salariuNet (partea angajatului).
