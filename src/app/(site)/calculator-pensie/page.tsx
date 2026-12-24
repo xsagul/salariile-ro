@@ -21,9 +21,9 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
 const CALE = "/calculator-pensie";
-const TITLU = "Calculator pensie 2026: estimare din salariu și vechime";
+const TITLU = "Calculator pensie 2026: netă din brut și din salariu";
 const DESC =
-  "Estimează pensia de stat în 2026 după salariul brut și anii lucrați, calculează pensia netă după taxe și verifică vârsta de pensionare.";
+  "Vezi cât rămâne din pensia brută după taxe, cât ai putea primi la pensie după salariu și anii lucrați și la ce vârstă ieși.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -123,8 +123,8 @@ export default function Page() {
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator pensie" }]} />
         <H1>Calculator pensie 2026</H1>
         <Lead>
-          Scrie salariul brut și anii de vechime ca să estimezi pensia de stat, pensia netă după taxe sau vârsta de
-          pensionare.
+          Scrie pensia brută și vezi cât primești în mână. Dacă încă lucrezi, estimează pensia din salariu sau află la ce
+          vârstă ieși.
         </Lead>
       </Hero>
 

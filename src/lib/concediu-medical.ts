@@ -8,6 +8,7 @@
 
 import { CAS_PROCENT, CASS_PROCENT, IMPOZIT_PROCENT, SALARIU_MINIM } from "@/lib/fiscal";
 import { SALARY_DATA_2026 } from "@/lib/date-salarii";
+import { sarbatoriAn, zileLucratoareInterval, zileLucratoareLuna } from "@/lib/sarbatori";
 
 export const CASTIG_MEDIU_BASS =
   SALARY_DATA_2026.find((r) => r.id === "bass_average_indicator_2026")?.gross_lei ?? 9192;
@@ -120,6 +121,12 @@ export type IntrareConcediuMedical = {
    * program național de sănătate, continuare de certificat sau cod exceptat.
    */
   faraPrimaZiNeplatita?: boolean;
+  /** Zilele lucrătoare din cele 6 luni de dinaintea concediului. Lipsa lor aproximează baza cu luna curentă. */
+  zileLucratoare6Luni?: number;
+  /** Zilele plătite de firmă, când se știu datele de pe certificat. Altfel, primele 5 zile plătite. */
+  zileAngajatorStiute?: number;
+  /** Zilele neplătite, când se știu datele de pe certificat (0 la un certificat în continuare). */
+  zileNeplatiteStiute?: number;
 };
 
 export type RezultatConcediuMedical = {
@@ -169,17 +176,21 @@ export function calculeazaConcediuMedical(input: IntrareConcediuMedical): Rezult
   const procent = info.procentFix ?? procentBoalaObisnuita(zileCal);
   const plafonAplicat = venit > PLAFON_BAZA_LUNARA;
   const venitPlafonat = Math.min(venit, PLAFON_BAZA_LUNARA);
-  // Media zilnică din ultimele 6 luni (aproximată pe baza mediei de zile lucrătoare ale lunii selectate).
-  const bazaZilnica = venitPlafonat / zileLuna;
+  // Media zilnică = venitul pe 6 luni ÷ zilele lucrătoare din cele 6 luni.
+  const bazaZilnica = input.zileLucratoare6Luni
+    ? (venitPlafonat * 6) / input.zileLucratoare6Luni
+    : venitPlafonat / zileLuna;
 
   const scutitPrimaZi = info.exceptatPrimaZi || Boolean(input.faraPrimaZiNeplatita);
-  const zileNeplatite = scutitPrimaZi ? 0 : 1;
+  const zileNeplatite = input.zileNeplatiteStiute ?? (scutitPrimaZi ? 0 : 1);
   const zilePlatite = Math.max(0, zileLucr - zileNeplatite);
 
   // Împărțirea zilelor plătite între angajator și FNUASS:
   // La codurile cu suportare integrală FNUASS (08, 09, 15, 17): angajator = 0.
-  // La boală obișnuită / urgențe: angajatorul suportă primele 5 zile plătite (zilele 2–6 când ziua 1 e neplătită).
-  const zileAngajator = info.integralFnuass ? 0 : Math.min(5, zilePlatite);
+  // La boală obișnuită / urgențe: firma suportă zilele 2–6 de boală (1–5 când prima zi se plătește),
+  // numărate în calendar, din care se plătesc doar cele lucrătoare. Fără datele certificatului,
+  // aproximăm cu primele 5 zile plătite.
+  const zileAngajator = info.integralFnuass ? 0 : Math.min(input.zileAngajatorStiute ?? 5, zilePlatite);
   const zileFnuass = Math.max(0, zilePlatite - zileAngajator);
 
   const indemnizatieBruta = Math.round(bazaZilnica * procent * zilePlatite);
@@ -215,4 +226,92 @@ export function calculeazaConcediuMedical(input: IntrareConcediuMedical): Rezult
     impozit,
     indemnizatieNeta,
   };
+}
+
+export type IntrareCertificat = {
+  venitBrutMediu6Luni: number;
+  cod: CodConcediuMedical;
+  /** Prima și ultima zi de pe certificat, ISO, ambele incluse. */
+  deLa: string;
+  panaLa: string;
+  /** Zile de calendar din certificatele anterioare pentru aceeași boală (0 = certificat inițial). */
+  zileAnterioare?: number;
+  /** Internare sau program național de sănătate: prima zi se plătește. */
+  scutitPrimaZi?: boolean;
+};
+
+export type RezultatCertificat = RezultatConcediuMedical & {
+  zileCalendaristice: number;
+  zileEpisod: number;
+  zileLucratoare6Luni: number;
+};
+
+const ZI_MS = 86_400_000;
+export const ZILE_MAXIME_CERTIFICAT = 31;
+
+function esteLucratoare(t: number): boolean {
+  const d = new Date(t);
+  const zi = d.getUTCDay();
+  return zi !== 0 && zi !== 6 && !sarbatoriAn(d.getUTCFullYear())[`${d.getUTCMonth() + 1}-${d.getUTCDate()}`];
+}
+
+/** Zilele lucrătoare din cele 6 luni de dinaintea lunii în care începe concediul. */
+export function zileLucratoareUltimele6Luni(deLa: string): number {
+  const [an, luna] = deLa.split("-").map(Number);
+  let total = 0;
+  for (let i = 1; i <= 6; i++) {
+    const d = new Date(Date.UTC(an, luna - 1 - i, 1));
+    total += zileLucratoareLuna(d.getUTCFullYear(), d.getUTCMonth());
+  }
+  return total;
+}
+
+/**
+ * Calculul pornit de la datele de pe certificat. Omul nu mai numără nimic: durata
+ * episodului (deci procentul), zilele lucrătoare și cât plătește firma ies din calendar.
+ * Exemplu verificat (infotva.manager.ro): 4–10 februarie 2026 → 5 zile lucrătoare,
+ * prima neplătită, 3 la firmă (5, 6 și 9 februarie), 1 la stat.
+ */
+export function calculeazaDinCertificat(input: IntrareCertificat): RezultatCertificat | null {
+  const zileAnterioare = Math.max(0, Math.round(Number(input.zileAnterioare ?? 0)) || 0);
+  let interval: { lucratoare: number; calendaristice: number };
+  try {
+    interval = zileLucratoareInterval(input.deLa, input.panaLa);
+  } catch {
+    return null;
+  }
+  if (interval.calendaristice > ZILE_MAXIME_CERTIFICAT || interval.lucratoare < 1) return null;
+
+  const info = infoCodMedical(input.cod);
+  const scutit = info.exceptatPrimaZi || Boolean(input.scutitPrimaZi);
+  const ultimaZiFirma = scutit ? 5 : 6;
+  let neplatite = scutit || zileAnterioare > 0 ? 0 : 1;
+  const zileNeplatite = neplatite;
+  let firma = 0;
+  let ziEpisod = zileAnterioare;
+  for (let t = Date.parse(input.deLa); t <= Date.parse(input.panaLa); t += ZI_MS) {
+    ziEpisod++;
+    if (!esteLucratoare(t)) continue;
+    if (neplatite > 0) {
+      neplatite--;
+      continue;
+    }
+    if (ziEpisod <= ultimaZiFirma) firma++;
+  }
+
+  const [an, luna] = input.deLa.split("-").map(Number);
+  const zileLucratoare6Luni = zileLucratoareUltimele6Luni(input.deLa);
+  const zileEpisod = zileAnterioare + interval.calendaristice;
+  const rez = calculeazaConcediuMedical({
+    venitBrutMediu6Luni: input.venitBrutMediu6Luni,
+    cod: input.cod,
+    zileCalendaristiceEpisod: zileEpisod,
+    zileLucratoareConcediu: interval.lucratoare,
+    zileLucratoareLuna: Math.min(23, Math.max(18, zileLucratoareLuna(an, luna - 1))),
+    faraPrimaZiNeplatita: scutit,
+    zileLucratoare6Luni,
+    zileAngajatorStiute: firma,
+    zileNeplatiteStiute: zileNeplatite,
+  });
+  return rez && { ...rez, zileCalendaristice: interval.calendaristice, zileEpisod, zileLucratoare6Luni };
 }

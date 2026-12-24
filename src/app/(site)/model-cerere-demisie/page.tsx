@@ -7,9 +7,9 @@ import { personSchema } from "@/lib/person";
 import { ogPage, twPage, PAGE_LAST_MODIFIED } from "@/lib/seo";
 
 const CALE = "/model-cerere-demisie";
-const TITLU = "Model cerere de demisie (Word și PDF) gratuit";
+const TITLU = "Model cerere demisie, cu calculator de preaviz";
 const DESC =
-  "Descarcă gratuit model cerere de demisie în Word și PDF: cu preaviz, cu acordul părților sau în perioada de probă, gata de completat.";
+  "Descarci cererea de demisie în Word sau PDF, cu sau fără preaviz. Scrii data și zilele de preaviz și vezi ultima zi lucrată.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -89,9 +89,9 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Model cerere demisie" }]} />
-        <H1>Model cerere de demisie (Word și PDF)</H1>
+        <H1>Model cerere de demisie</H1>
         <Lead>
-          Alege varianta potrivită, completează datele în browser și descarcă cererea de demisie în Word sau PDF.
+          Alege varianta, completează datele și descarcă cererea în Word sau PDF. Ultima zi de preaviz se calculează singură.
         </Lead>
       </Hero>
 
@@ -138,6 +138,21 @@ export default function Page() {
             exemplu, neplata salariului la data scadentă).
           </li>
         </ul>
+      </Section>
+
+      <Section>
+        <h2>Demisie fără preaviz: când se poate</h2>
+        <p>
+          Poți pleca pe loc în două situații din art. 81 al Codului Muncii. La <strong>alin. (7)</strong>, firma acceptă
+          să renunțe la preaviz, în întregime sau în parte. Ai nevoie de acordul ei scris, altfel zilele în care nu vii
+          sunt absențe. La <strong>alin. (8)</strong>, firma nu și-a respectat obligațiile din contract, de exemplu nu
+          ți-a plătit salariul la timp. Atunci nu-ți trebuie acordul nimănui, dar scrie în cerere ce anume n-a respectat
+          și păstrează dovezile.
+        </p>
+        <p>
+          Dacă firma e de acord să pleci mai repede, cea mai simplă e încetarea cu acordul părților: alegeți împreună
+          ziua și semnați amândoi.
+        </p>
       </Section>
 
       <Section wide>

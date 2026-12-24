@@ -1,5 +1,5 @@
 // src/lib/seo.ts
-// Constante SEO partajate: sitemap, generateStaticParams, date lastModified reale.
+// Constante SEO partajate: sitemap și date lastModified reale.
 
 import type { Metadata } from "next";
 
@@ -73,20 +73,18 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/calculator-salariu-sanatate": new Date("2026-12-24T00:00:00.000Z"),
   "/calculator-ore-suplimentare": new Date("2026-11-19T00:00:00.000Z"),
   "/calculator-indemnizatie-somaj": new Date("2026-11-19T00:00:00.000Z"),
-  "/calculator-concediu-medical": new Date("2026-11-19T00:00:00.000Z"),
+  "/calculator-concediu-medical": new Date("2026-12-24T00:00:00.000Z"),
   "/calculator-indemnizatie-crestere-copil": new Date("2026-11-19T00:00:00.000Z"),
-  "/calculator-concediu-odihna": new Date("2026-11-19T00:00:00.000Z"),
-  "/calculator-vechime-munca": new Date("2026-11-19T00:00:00.000Z"),
+  "/calculator-concediu-odihna": new Date("2026-12-24T00:00:00.000Z"),
+  "/calculator-vechime-munca": new Date("2026-12-24T00:00:00.000Z"),
   "/calculator-tva": new Date("2026-11-19T00:00:00.000Z"),
   "/calculator-inflatie": new Date("2026-11-19T00:00:00.000Z"),
   "/calculator-impozit-auto": new Date("2026-12-17T00:00:00.000Z"),
   "/calculator-dividende": new Date("2026-12-17T00:00:00.000Z"),
-  "/calculator-pensie": new Date("2026-12-17T00:00:00.000Z"),
+  "/calculator-pensie": new Date("2026-12-24T00:00:00.000Z"),
   "/rata-inflatiei": new Date("2026-11-18T00:00:00.000Z"),
   "/en/salary-calculator": new Date("2026-12-24T00:00:00.000Z"),
   "/salariu-mediu": new Date("2026-11-12T00:00:00.000Z"),
-  "/smartbill": new Date("2026-11-19T00:00:00.000Z"),
-  "/saga": new Date("2026-11-19T00:00:00.000Z"),
   "/salarii": new Date("2026-11-19T00:00:00.000Z"),
   "/salarii/clasament": new Date("2026-11-19T00:00:00.000Z"),
   "/salarii/judete": new Date("2026-11-19T00:00:00.000Z"),
@@ -105,8 +103,9 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/zile-libere-2030": new Date("2026-09-25T00:00:00.000Z"),
   "/zile-lucratoare-2027": new Date("2026-12-24T00:00:00.000Z"),
   "/vacante-scolare-2026-2027": new Date("2026-12-18T00:00:00.000Z"),
-  "/model-cerere-demisie": new Date("2026-12-18T00:00:00.000Z"),
+  "/model-cerere-demisie": new Date("2026-12-24T00:00:00.000Z"),
   "/model-cerere-concediu": new Date("2026-12-18T00:00:00.000Z"),
+  "/model-adeverinta-salariat": new Date("2026-12-24T00:00:00.000Z"),
   "/zile-lucratoare-2025": new Date("2026-09-27T00:00:00.000Z"),
   "/zile-lucratoare-2028": new Date("2026-09-27T00:00:00.000Z"),
   "/zile-lucratoare-2029": new Date("2026-09-27T00:00:00.000Z"),
@@ -114,7 +113,7 @@ export const PAGE_LAST_MODIFIED: Record<string, Date> = {
   "/fluturas-salariu": new Date("2026-09-24T00:00:00.000Z"),
   "/widget": new Date("2026-08-25T00:00:00.000Z"),
   "/date-salarii": new Date("2026-11-12T00:00:00.000Z"),
-  "/noutati": new Date("2026-11-19T00:00:00.000Z"),
+  "/noutati": new Date("2026-12-24T00:00:00.000Z"),
   "/despre": new Date("2026-11-19T00:00:00.000Z"),
   "/contact": new Date("2026-04-01T00:00:00.000Z"),
   "/politica-confidentialitate": new Date("2026-12-17T00:00:00.000Z"),
@@ -133,34 +132,3 @@ export const JUDETE_EDITORIAL_UPDATE = new Date("2026-11-19T00:00:00.000Z");
 export const JUDETE_LAST_MODIFIED = new Date(
   Math.max(new Date(INS_GENERAT_LA).getTime(), JUDETE_EDITORIAL_UPDATE.getTime()),
 );
-
-/** Valori brute indexate (net din brut) — aliniat cu sitemap + Ahrefs/GSC.
- *  Extins la 26 iulie 2026 pe baza GSC. Păstrăm numai valorile cu semnal real
- *  sau rol fiscal distinct, ca să evităm pagini subțiri și crawl-space infinit. */
-export const CALCULATOR_BRUT_VALUES = [
-  4050, 4325, 4400, 4500, 4582, 4600, 4700, 4800, 4900, 5000, 5200, 5500,
-  5800, 6000, 6200, 6500, 6800, 7000, 7200, 7350, 7500, 8000, 8500, 9000,
-  9500, 10000, 12000, 20000,
-] as const;
-
-/** Valori net indexate (brut din net) — doar cele cu semnal de căutare.
- *  2.574 lei este netul standard istoric al minimului de 4.050 lei din S1 2026. */
-export const CALCULATOR_NET_VALUES = [
-  2500, 2574, 2700, 3000, 3200, 3500, 4000, 4500, 5000, 5500, 6000, 7000,
-] as const;
-
-export function calculatorSlugBrut(v: number): string {
-  return `calcul-salariu-net-${v}-brut`;
-}
-
-export function calculatorSlugNet(v: number): string {
-  return `calcul-salariu-brut-${v}-net`;
-}
-
-/** Toate slug-urile calculator pentru pre-render (generateStaticParams). */
-export function allCalculatorSlugs(): string[] {
-  return [
-    ...CALCULATOR_BRUT_VALUES.map(calculatorSlugBrut),
-    ...CALCULATOR_NET_VALUES.map(calculatorSlugNet),
-  ];
-}

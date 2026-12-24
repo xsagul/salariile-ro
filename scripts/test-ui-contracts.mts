@@ -207,7 +207,12 @@ const slugs = (await readdir(new URL("../content/noutati", import.meta.url)))
   .filter((name) => name.endsWith(".md"))
   .map((name) => name.slice(0, -3));
 assert.ok(slugs.length > 0, "Nu am gasit niciun articol in content/noutati");
+const azi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest" }).format(new Date());
 for (const slug of slugs) {
+  // Articolele programate intră în llms.txt în ziua lor (scripts/publicare-programata.mjs).
+  const data = (await read(`content/noutati/${slug}.md`)).match(/^date: "(\d{4}-\d{2}-\d{2})"/m)?.[1];
+  assert.ok(data, `Articolul ${slug} nu are date: "AAAA-LL-ZZ"`);
+  if (data > azi) continue;
   assert.ok(llms.includes(`/noutati/${slug}`), `llms.txt nu listeaza articolul ${slug}`);
 }
 

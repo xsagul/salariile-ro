@@ -1,6 +1,6 @@
 // src/lib/fiscal.ts
 // Logică fiscală 2026 — sursă UNICĂ de adevăr pentru calculul salarial.
-// Folosită de: calculatorul client (CalculatorSalariu.tsx) ȘI paginile server (/calculator/[valoare]).
+// Folosită de: calculatorul client (CalculatorSalariu.tsx) ȘI paginile server.
 // Orice modificare a formulelor se face DOAR aici.
 
 // ─── CORESPONDENȚĂ cu softurile oficiale ANAF (D112 / Soft J / Soft A) ────────

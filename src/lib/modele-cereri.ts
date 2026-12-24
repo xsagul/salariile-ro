@@ -4,6 +4,7 @@
 // și fișiere Word (.docx) prin src/lib/docx.ts.
 
 import type { jsPDF } from "jspdf";
+import { dupaZileLucratoare } from "@/lib/sarbatori";
 
 export type CampuriCerere = {
   nume?: string;
@@ -20,7 +21,19 @@ export type CampuriCerere = {
   anConcediu?: string;
   /** Opțional: motiv (concediu fără plată / demisie fără preaviz / eveniment familial) sau înlocuitor. */
   detaliu?: string;
+  /** Doar la adeverința de salariat. */
+  cui?: string;
+  contract?: string;
+  salariu?: string;
 };
+
+/** Ultima zi de preaviz (zz.ll.aaaa): numărarea începe din ziua lucrătoare următoare depunerii. */
+export function ultimaZiPreaviz(dataDepunere: string | undefined, zile: string | undefined): string | null {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec((dataDepunere ?? "").trim());
+  if (!m) return null;
+  const iso = dupaZileLucratoare(`${m[3]}-${m[2]}-${m[1]}`, Number(zile) || 20);
+  return iso && iso.split("-").reverse().join(".");
+}
 
 export type VariantaCerere = {
   id: string;
@@ -37,6 +50,10 @@ export type VariantaCerere = {
   etichetaZile?: string;
   placeholderZile?: string;
   cuAnConcediu?: boolean;
+  /** Câmpuri scurte în plus, după funcție. */
+  campuriExtra?: readonly { cheie: "cui" | "contract" | "salariu"; eticheta: string; placeholder: string }[];
+  /** Implicit „Data depunerii”. */
+  etichetaDataDepunere?: string;
   etichetaDetaliu?: string;
   placeholderDetaliu?: string;
   genereaza: (c: CampuriCerere, pentruDocument: boolean) => string;
@@ -66,7 +83,8 @@ export const DEMISIE_VARIANTE: readonly VariantaCerere[] = [
       const nume = v(c.nume, "[Nume și Prenume]", "____________________________", doc);
       const functie = v(c.functie, "[Funcția din contract]", "________________________", doc);
       const zile = v(c.zile, "[20 / 45]", "______", doc);
-      const ultimaZi = v(c.dataStart, "[zz.ll.aaaa]", "______________", doc);
+      const calculata = c.zile ? ultimaZiPreaviz(c.dataDepunere, c.zile) : null;
+      const ultimaZi = v(c.dataStart || calculata || undefined, "[zz.ll.aaaa]", "______________", doc);
       const data = v(c.dataDepunere, "[zz.ll.aaaa]", "______________", doc);
 
       return [
@@ -177,6 +195,126 @@ export const DEMISIE_VARIANTE: readonly VariantaCerere[] = [
         `Motivul încetării fără preaviz îl constituie neîndeplinirea obligațiilor asumate de angajator prin contractul individual de muncă, respectiv: ${motiv}.`,
         "",
         "Vă solicit înregistrarea prezentei notificări, achitarea tuturor drepturilor salariale restante și a concediului de odihnă neefectuat, precum și eliberarea adeverinței de vechime și a deciziei de încetare.",
+        "",
+        `Data: ${data}                                      Semnătura: ______________________`,
+      ].join("\n");
+    },
+  },
+];
+
+const EXTRA_ADEVERINTA = [
+  { cheie: "cui", eticheta: "CUI-ul firmei", placeholder: "ex. RO12345678" },
+  { cheie: "contract", eticheta: "Nr. și data contractului", placeholder: "ex. 15/01.03.2024" },
+  { cheie: "salariu", eticheta: "Salariul de bază brut (lei)", placeholder: "ex. 6.000" },
+] as const;
+
+/** Partea comună a adeverințelor date de firmă; CNP-ul se scrie de mână, nu se cere pe site. */
+function corpAdeverinta(c: CampuriCerere, doc: boolean): string[] {
+  const firma = v(c.firma, "[Denumirea firmei]", "____________________________", doc);
+  const nume = v(c.nume, "[Nume și Prenume]", "____________________________", doc);
+  const functie = v(c.functie, "[Funcția din contract]", "________________________", doc);
+  const cui = v(c.cui, "[CUI]", "______________", doc);
+  const contract = v(c.contract, "[nr./data]", "______________", doc);
+  const salariu = v(c.salariu, "[suma]", "__________", doc);
+  const deLa = v(c.dataStart, "[zz.ll.aaaa]", "______________", doc);
+  const data = v(c.dataDepunere, "[zz.ll.aaaa]", "______________", doc);
+  return [
+    `Angajator: ${firma}, CUI ${cui}`,
+    `Nr. ____________ din ${data}`,
+    "",
+    `Prin prezenta se adeverește că ${nume}, CNP _____________________, este angajat(ă) la ${firma} în baza contractului individual de muncă nr. ${contract}, din data de ${deLa}, în funcția de ${functie}.`,
+    "",
+    "Contractul este pe durată ____________________ (nedeterminată / determinată), cu normă de ____ ore pe zi, și este activ la data eliberării.",
+    "",
+    `Salariul de bază brut din contract este de ${salariu} lei pe lună.`,
+  ];
+}
+
+const semnaturaFirma = [
+  "",
+  "Reprezentantul angajatorului: ______________________________",
+  "",
+  "Funcția: ____________________     Semnătura: ____________________",
+];
+
+export const ADEVERINTA_VARIANTE: readonly VariantaCerere[] = [
+  {
+    id: "salariat",
+    eticheta: "Adeverință de salariat",
+    subtitlu: "creșă, școală, primărie",
+    titluDocument: "ADEVERINȚĂ DE SALARIAT",
+    fisierPdf: "model-adeverinta-salariat.pdf",
+    fisierDocx: "model-adeverinta-salariat.docx",
+    temeiLegal: "Codul Muncii (Legea 53/2003), art. 34 alin. (5)",
+    confirmarePrimire: false,
+    etichetaDataStart: "Angajat din",
+    etichetaDataDepunere: "Data eliberării",
+    campuriExtra: EXTRA_ADEVERINTA,
+    etichetaDetaliu: "Pentru ce îți trebuie",
+    placeholderDetaliu: "ex. înscrierea copilului la creșă",
+    genereaza: (c, doc) =>
+      [
+        ...corpAdeverinta(c, doc),
+        "",
+        `Adeverința se eliberează la cererea salariatului, pentru ${v(c.detaliu, "[motivul]", "________________________________", doc)}.`,
+        ...semnaturaFirma,
+      ].join("\n"),
+  },
+  {
+    id: "venit",
+    eticheta: "Cu venitul pe 3 luni",
+    subtitlu: "bancă, chirie, rate",
+    titluDocument: "ADEVERINȚĂ DE SALARIAT ȘI DE VENIT",
+    fisierPdf: "model-adeverinta-venit-angajator.pdf",
+    fisierDocx: "model-adeverinta-venit-angajator.docx",
+    temeiLegal: "Codul Muncii (Legea 53/2003), art. 34 alin. (5)",
+    confirmarePrimire: false,
+    etichetaDataStart: "Angajat din",
+    etichetaDataDepunere: "Data eliberării",
+    campuriExtra: EXTRA_ADEVERINTA,
+    etichetaDetaliu: "Pentru ce îți trebuie",
+    placeholderDetaliu: "ex. dosarul de credit",
+    genereaza: (c, doc) =>
+      [
+        ...corpAdeverinta(c, doc),
+        "",
+        "Veniturile din ultimele trei luni:",
+        "Luna ______________: brut ____________ lei, net ____________ lei",
+        "Luna ______________: brut ____________ lei, net ____________ lei",
+        "Luna ______________: brut ____________ lei, net ____________ lei",
+        "",
+        "Popriri pe salariu: nu / da, în valoare de ____________ lei pe lună.",
+        "",
+        `Adeverința se eliberează la cererea salariatului, pentru ${v(c.detaliu, "[motivul]", "________________________________", doc)}.`,
+        ...semnaturaFirma,
+      ].join("\n"),
+  },
+  {
+    id: "cerere",
+    eticheta: "Cererea către firmă",
+    subtitlu: "ca s-o ceri în scris",
+    titluDocument: "CERERE PENTRU ELIBERAREA UNEI ADEVERINȚE",
+    fisierPdf: "model-cerere-adeverinta-salariat.pdf",
+    fisierDocx: "model-cerere-adeverinta-salariat.docx",
+    temeiLegal: "Codul Muncii (Legea 53/2003), art. 34 alin. (5)",
+    confirmarePrimire: true,
+    etichetaDataStart: "Angajat din",
+    etichetaDetaliu: "Pentru ce îți trebuie",
+    placeholderDetaliu: "ex. dosarul de credit",
+    genereaza: (c, doc) => {
+      const firma = v(c.firma, "[Denumirea firmei / Angajator]", "____________________________", doc);
+      const nume = v(c.nume, "[Nume și Prenume]", "____________________________", doc);
+      const functie = v(c.functie, "[Funcția din contract]", "________________________", doc);
+      const deLa = v(c.dataStart, "[zz.ll.aaaa]", "______________", doc);
+      const motiv = v(c.detaliu, "[motivul]", "________________________________", doc);
+      const data = v(c.dataDepunere, "[zz.ll.aaaa]", "______________", doc);
+      return [
+        `Către: ${firma}`,
+        "În atenția: Departamentului Resurse Umane",
+        "",
+        `Subsemnatul(a) ${nume}, angajat(ă) din data de ${deLa} pe funcția de ${functie}, vă rog să îmi eliberați o adeverință din care să rezulte calitatea de salariat, funcția, data angajării, vechimea și salariul, în temeiul art. 34 alin. (5) din Legea nr. 53/2003 – Codul Muncii.`,
+        "",
+        `Adeverința îmi este necesară pentru ${motiv}.`,
         "",
         `Data: ${data}                                      Semnătura: ______________________`,
       ].join("\n");

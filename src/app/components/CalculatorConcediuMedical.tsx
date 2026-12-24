@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import CampData from "@/app/components/CampData";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
 import {
   CASTIG_MEDIU_BASS,
   CODURI_CONCEDIU_MEDICAL,
-  calculeazaConcediuMedical,
+  ZILE_MAXIME_CERTIFICAT,
+  calculeazaDinCertificat,
   infoCodMedical,
+  procentBoalaObisnuita,
   type CodConcediuMedical,
-  type RezultatConcediuMedical,
+  type RezultatCertificat,
 } from "@/lib/concediu-medical";
+import { zileLucratoareInterval } from "@/lib/sarbatori";
+import { parseazaDataRoLaIso } from "@/lib/vechime-munca";
 import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 
@@ -26,25 +31,42 @@ const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums t
 const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
 const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
 
-const TRANSE_COD01 = [
-  { zile: 7, eticheta: "1–7 zile", procent: "55%" },
-  { zile: 14, eticheta: "8–14 zile", procent: "65%" },
-  { zile: 15, eticheta: "15+ zile", procent: "75%" },
-] as const;
-
 type DateMedical = {
   venit: string;
   cod: CodConcediuMedical;
-  zileCal: number;
-  zileLucr: string;
-  zileLuna: string;
+  deLa: string;
+  panaLa: string;
+  zileAnterioare: string;
   scutitPrimaZi: boolean;
 };
 
 type RezultatAfisat = {
-  rezultat: RezultatConcediuMedical;
+  rezultat: RezultatCertificat;
   key: string;
 };
+
+const zile = (n: number) => (n === 1 ? "1 zi" : `${n}${n >= 20 ? " de" : ""} zile`);
+
+/** Ce înseamnă datele de pe certificat, spus imediat ce sunt complete. */
+function citesteCertificat(deLa: string, panaLa: string) {
+  const start = parseazaDataRoLaIso(deLa);
+  const final = parseazaDataRoLaIso(panaLa);
+  if (!start || !final) return null;
+  if (start < "2026-02-01" || final > "2027-12-31") {
+    return { eroare: "Calculatorul acoperă concediile dintre 1 februarie 2026 și 31 decembrie 2027." } as const;
+  }
+  if (final < start) return { eroare: "Data de sfârșit e înaintea celei de început." } as const;
+  try {
+    const { lucratoare, calendaristice } = zileLucratoareInterval(start, final);
+    if (calendaristice > ZILE_MAXIME_CERTIFICAT) {
+      return { eroare: "Alege cel mult 31 de zile. La un concediu mai lung, calculează fiecare certificat separat." } as const;
+    }
+    if (lucratoare === 0) return { eroare: "În perioada asta nu e nicio zi lucrătoare, deci nu se plătește nimic." } as const;
+    return { start, final, lucratoare, calendaristice } as const;
+  } catch (e) {
+    return { eroare: e instanceof Error ? e.message : "Verifică datele." } as const;
+  }
+}
 
 function Chevron() {
   return (
@@ -94,38 +116,42 @@ function RandRezultat({ eticheta, valoare, retinere = false, ultim = false }: {
 export default function CalculatorConcediuMedical() {
   const [venit, setVenit] = useState("");
   const [cod, setCod] = useState<CodConcediuMedical>("01");
-  const [zileCal, setZileCal] = useState<number>(7);
-  const [zileLucr, setZileLucr] = useState("");
-  const [zileLuna, setZileLuna] = useState("");
+  const [deLa, setDeLa] = useState("");
+  const [panaLa, setPanaLa] = useState("");
+  const [zileAnterioare, setZileAnterioare] = useState("");
   const [scutitPrimaZi, setScutitPrimaZi] = useState(false);
   const [avansat, setAvansat] = useState(false);
   const [eroareVenit, setEroareVenit] = useState(false);
-  const [eroareZile, setEroareZile] = useState(false);
+  const [eroareDate, setEroareDate] = useState(false);
   const [rezAfisat, setRezAfisat] = useState<RezultatAfisat | null>(null);
 
   const info = infoCodMedical(cod);
-  const dateCurente: DateMedical = { venit, cod, zileCal, zileLucr, zileLuna, scutitPrimaZi };
+  const dateCurente: DateMedical = { venit, cod, deLa, panaLa, zileAnterioare, scutitPrimaZi };
   const cheieCurenta = JSON.stringify(dateCurente);
   const stale = rezAfisat !== null && rezAfisat.key !== cheieCurenta;
   const r = rezAfisat?.rezultat;
+  const certificat = citesteCertificat(deLa, panaLa);
+  const problemaDate = certificat && "eroare" in certificat ? certificat.eroare : null;
+  const certificatBun = certificat && !("eroare" in certificat) ? certificat : null;
+  const zileInainte = Number(zileAnterioare) || 0;
+  const procent = certificatBun
+    ? Math.round((info.procentFix ?? procentBoalaObisnuita(certificatBun.calendaristice + zileInainte)) * 100)
+    : null;
 
   const calculeaza = () => {
     const v = Number(venit);
-    const zl = Number(zileLucr);
     const lipsaV = !v || v <= 0;
-    const lipsaZ = !zl || zl <= 0;
     setEroareVenit(lipsaV);
-    setEroareZile(lipsaZ);
-    if (lipsaV || lipsaZ) return;
+    setEroareDate(!certificatBun);
+    if (lipsaV || !certificatBun) return;
 
-    const zLuna = Math.min(23, Math.max(18, Number(zileLuna) || 21));
-    const rez = calculeazaConcediuMedical({
+    const rez = calculeazaDinCertificat({
       venitBrutMediu6Luni: v,
       cod,
-      zileCalendaristiceEpisod: cod === "01" ? zileCal : Math.max(zl, 7),
-      zileLucratoareConcediu: Math.min(zl, zLuna),
-      zileLucratoareLuna: zLuna,
-      faraPrimaZiNeplatita: info.exceptatPrimaZi || scutitPrimaZi,
+      deLa: certificatBun.start,
+      panaLa: certificatBun.final,
+      zileAnterioare: zileInainte,
+      scutitPrimaZi,
     });
     if (!rez) return;
     setRezAfisat({ rezultat: rez, key: cheieCurenta });
@@ -146,7 +172,7 @@ export default function CalculatorConcediuMedical() {
           <h2 id="calculator-medical-titlu" className={colHeader}>Datele concediului</h2>
 
           <div className="mb-5 min-w-0">
-            <label htmlFor="cm-venit" className={fieldLabel}>Salariu brut mediu (ultimele 6 luni)</label>
+            <label htmlFor="cm-venit" className={fieldLabel}>Salariul brut, în medie pe ultimele 6 luni</label>
             <div className={`flex min-w-0 overflow-hidden rounded border bg-surface transition focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)] ${
               eroareVenit ? "border-stone-500" : "border-stone-300 focus-within:border-stone-400"
             }`}>
@@ -170,12 +196,12 @@ export default function CalculatorConcediuMedical() {
               </span>
             </div>
             {eroareVenit && (
-              <p role="alert" className="mt-2 text-xs font-medium text-stone-900">Introdu salariul brut mediu.</p>
+              <p role="alert" className="mt-2 text-xs font-medium text-stone-900">Scrie salariul brut din contract sau de pe fluturaș.</p>
             )}
           </div>
 
           <div className="mb-5 min-w-0">
-            <label htmlFor="cm-cod" className={fieldLabel}>Tip concediu medical</label>
+            <label htmlFor="cm-cod" className={fieldLabel}>Codul de indemnizație de pe certificat</label>
             <div className="relative min-w-0">
               <select
                 id="cm-cod"
@@ -191,59 +217,37 @@ export default function CalculatorConcediuMedical() {
             </div>
           </div>
 
-          {cod === "01" && (
-            <fieldset className="mb-5 min-w-0">
-              <legend className={fieldLabel}>Durata episodului de boală</legend>
-              <div className="grid grid-cols-3 gap-2">
-                {TRANSE_COD01.map((t) => (
-                  <button
-                    key={t.zile}
-                    type="button"
-                    aria-pressed={zileCal === t.zile}
-                    onClick={() => setZileCal(t.zile)}
-                    className={`min-h-11 min-w-0 rounded border px-2 py-1.5 text-center text-xs font-medium transition-colors sm:text-sm ${
-                      zileCal === t.zile
-                        ? "border-stone-900 bg-stone-900 text-white"
-                        : "border-stone-300 bg-surface text-stone-700 hover:bg-canvas"
-                    }`}
-                  >
-                    <span className="block">{t.eticheta}</span>
-                    <span className={`block text-[11px] font-normal ${zileCal === t.zile ? "text-stone-300" : "text-stone-600"}`}>
-                      {t.procent}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          )}
-
           <div className="mb-5 min-w-0">
-            <label htmlFor="cm-zile" className={fieldLabel}>Zile lucrătoare de concediu</label>
-            <div className={`flex min-w-0 overflow-hidden rounded border bg-surface transition focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)] ${
-              eroareZile ? "border-stone-500" : "border-stone-300 focus-within:border-stone-400"
-            }`}>
-              <input
-                id="cm-zile"
-                type="text"
-                inputMode="numeric"
-                autoComplete="off"
-                enterKeyHint="done"
-                value={zileLucr}
-                placeholder="ex: 5"
-                aria-invalid={eroareZile}
-                onChange={(e) => {
-                  const clean = e.target.value.replace(/\D/g, "").slice(0, 2);
-                  setZileLucr(clean);
-                  if (eroareZile) setEroareZile(false);
-                }}
-                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+              <CampData
+                id="cm-de"
+                eticheta="Prima zi de concediu"
+                valoare={deLa}
+                invalid={eroareDate && !certificatBun}
+                onChange={setDeLa}
               />
-              <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
-                zile
-              </span>
+              <CampData
+                id="cm-pana"
+                eticheta="Ultima zi de concediu"
+                valoare={panaLa}
+                invalid={eroareDate && !certificatBun}
+                onChange={setPanaLa}
+              />
             </div>
-            {eroareZile && (
-              <p role="alert" className="mt-2 text-xs font-medium text-stone-900">Introdu numărul de zile lucrătoare.</p>
+            <p className="mt-2 text-xs text-stone-600" aria-live="polite">
+              {certificatBun ? (
+                <>
+                  {zile(certificatBun.calendaristice)} în calendar, din care {zile(certificatBun.lucratoare)} lucrătoare. Se plătește{" "}
+                  <strong className="font-medium text-stone-900">{procent}%</strong> din salariu.
+                </>
+              ) : problemaDate ? (
+                <span className="font-medium text-stone-900">{problemaDate}</span>
+              ) : (
+                "Numărăm noi zilele lucrătoare și sărbătorile."
+              )}
+            </p>
+            {eroareDate && !certificat && (
+              <p role="alert" className="mt-2 text-xs font-medium text-stone-900">Scrie cele două date de pe certificat, ca 04.01.2027.</p>
             )}
           </div>
 
@@ -253,40 +257,41 @@ export default function CalculatorConcediuMedical() {
             aria-controls="optiuni-avansate-cm"
             onClick={() => {
               if (avansat) {
-                setZileLuna("");
+                setZileAnterioare("");
                 setScutitPrimaZi(false);
               }
               setAvansat(!avansat);
             }}
             className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
           >
-            {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Opțiuni avansate"}
+            {avansat ? "▲ Ascunde" : "▼ Prelungire, internare sau program național"}
           </button>
 
           {avansat && (
             <div id="optiuni-avansate-cm" className="mb-5 min-w-0">
               <div className="mb-4 min-w-0">
-                <label htmlFor="cm-zile-luna" className={fieldLabel}>Zile lucrătoare în lună</label>
+                <label htmlFor="cm-zile-anterioare" className={fieldLabel}>Zile din certificatele anterioare, pentru aceeași boală</label>
                 <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
                   <input
-                    id="cm-zile-luna"
+                    id="cm-zile-anterioare"
                     type="text"
                     inputMode="numeric"
                     autoComplete="off"
-                    value={zileLuna}
-                    placeholder="ex: 21"
-                    onChange={(e) => setZileLuna(e.target.value.replace(/\D/g, "").slice(0, 2))}
+                    value={zileAnterioare}
+                    placeholder="0"
+                    onChange={(e) => setZileAnterioare(e.target.value.replace(/\D/g, "").slice(0, 3))}
                     className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
                   />
                   <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
                     zile
                   </span>
                 </div>
+                <p className="mt-1.5 text-xs text-stone-600">Se adună la durata bolii și pot urca procentul.</p>
               </div>
 
               {!info.exceptatPrimaZi && (
                 <Toggle
-                  label="Fără prima zi neplătită (internare, oncologic, continuare)"
+                  label="Internare în spital sau program național de sănătate"
                   checked={scutitPrimaZi}
                   onChange={setScutitPrimaZi}
                 />
@@ -328,14 +333,14 @@ export default function CalculatorConcediuMedical() {
                 </thead>
                 <tbody>
                   <RandRezultat
-                    eticheta={r ? `Indemnizație brută (${Math.round(r.procent * 100)}% · ${r.zilePlatite} zile plătite)` : "Indemnizație brută"}
+                    eticheta={r ? `Indemnizație brută (${Math.round(r.procent * 100)}%, ${zile(r.zilePlatite)} plătite)` : "Indemnizație brută"}
                     valoare={r?.indemnizatieBruta}
                   />
-                  <RandRezultat eticheta="CAS (pensie, bază plafonată)" valoare={r?.cas} retinere />
-                  <RandRezultat eticheta="CASS (sănătate)" valoare={r?.cass} retinere />
+                  <RandRezultat eticheta="Pensie (CAS)" valoare={r?.cas} retinere />
+                  <RandRezultat eticheta="Sănătate (CASS)" valoare={r?.cass} retinere />
                   <RandRezultat eticheta="Impozit pe venit" valoare={r?.impozit} retinere />
                   <tr className="bg-stone-900 font-bold text-white">
-                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești în mână (net)</th>
+                    <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești în mână</th>
                     <td className="px-3 py-3 text-right whitespace-nowrap">
                       {r ? <span className="marcaj">{suma(r.indemnizatieNeta)}</span> : "—"}
                     </td>
@@ -349,11 +354,11 @@ export default function CalculatorConcediuMedical() {
                 <colgroup><col /><col className="w-28 sm:w-36" /></colgroup>
                 <tbody>
                   <RandRezultat
-                    eticheta={r ? `Plătit de firmă (${r.zileAngajator} zile)` : "Plătit de firmă"}
+                    eticheta={r ? `Plătește firma, pentru ${zile(r.zileAngajator)}` : "Plătește firma"}
                     valoare={r?.brutAngajator}
                   />
                   <RandRezultat
-                    eticheta={r ? `Plătit de stat / FNUASS (${r.zileFnuass} zile)` : "Plătit de stat / FNUASS"}
+                    eticheta={r ? `Plătește statul, pentru ${zile(r.zileFnuass)}` : "Plătește statul"}
                     valoare={r?.brutFnuass}
                     ultim
                   />
@@ -365,18 +370,18 @@ export default function CalculatorConcediuMedical() {
               <details className="mt-3 text-sm text-stone-600">
                 <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
                 <p className="mb-2">
-                  Bază zilnică: {r.bazaZilnica.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei/zi ·{" "}
-                  {r.zileNeplatite ? "prima zi lucrătoare nu se plătește" : "toate zilele lucrătoare sunt plătite"}.
+                  Baza pe zi e {r.bazaZilnica.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei: venitul pe 6 luni împărțit la cele {r.zileLucratoare6Luni} de zile lucrătoare din ele.{" "}
+                  {r.zileNeplatite ? "Prima zi lucrătoare nu se plătește." : "Toate zilele lucrătoare se plătesc."}
                 </p>
                 <p className="mb-2">
-                  CAS 25% se calculează la baza plafonată de 35% din {fmt(CASTIG_MEDIU_BASS)} lei (BASS), proporțional cu zilele plătite ({fmt(r.bazaCas)} lei).
+                  Contribuția la pensie nu se ia din indemnizație, ci dintr-o sumă fixată de lege: 35% din {fmt(CASTIG_MEDIU_BASS)} lei, pe zilele plătite. Aici înseamnă 25% din {fmt(r.bazaCas)} lei.
                 </p>
                 {r.plafonAplicat && (
                   <p className="mb-2">
-                    Venitul a fost plafonat la 12 salarii minime brute ({fmt(r.venitPlafonat)} lei/lună).
+                    Salariul depășește 12 salarii minime, așa că baza se oprește la {fmt(r.venitPlafonat)} lei pe lună.
                   </p>
                 )}
-                <p>Zilele lucrate din aceeași lună rămân plătite separat ca salariu obișnuit.</p>
+                <p>Zilele lucrate în aceeași lună se plătesc separat, ca salariu.</p>
               </details>
             )}
           </div>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { genereazaDocxCerere } from "../src/lib/docx";
-import { CONCEDIU_VARIANTE, DEMISIE_VARIANTE } from "../src/lib/modele-cereri";
+import { ADEVERINTA_VARIANTE, CONCEDIU_VARIANTE, DEMISIE_VARIANTE, ultimaZiPreaviz } from "../src/lib/modele-cereri";
 import { MODULE_2026_2027, VACANTA_SCHI_2027 } from "../src/lib/vacante-scolare";
 
 // 1. Modele demisie — 4 variante (inclusiv perioada de probă), completare și formă goală PDF/Word
@@ -34,6 +34,22 @@ const co = CONCEDIU_VARIANTE[0].genereaza(
   false,
 );
 assert.ok(co.includes("Ionescu Maria") && co.includes("5 zile lucrătoare") && co.includes("2027") && co.includes("Radu Elena"));
+
+// 2b. Adeverința de salariat: 3 variante; CNP-ul rămâne linie de completat de mână
+assert.equal(ADEVERINTA_VARIANTE.length, 3);
+for (const v of ADEVERINTA_VARIANTE) {
+  const text = v.genereaza({ nume: "Popescu Ion", firma: "Exemplu SRL", functie: "Inginer", dataStart: "01.03.2024", salariu: "6.000", detaliu: "creșă" }, true);
+  assert.ok(text.includes("Popescu Ion") && text.includes("01.03.2024") && text.includes("creșă"), v.id);
+  if (v.id !== "cerere") assert.ok(text.includes("6.000 lei") && text.includes("CNP ____"), v.id);
+}
+
+// 2c. Preavizul: începe din ziua lucrătoare următoare și sare peste weekend și sărbători.
+assert.equal(ultimaZiPreaviz("11.01.2027", "20"), "08.02.2027"); // luni; 24 ianuarie e duminică
+assert.equal(ultimaZiPreaviz("24.12.2026", "20"), "27.01.2027"); // sare 25, 26 decembrie, 1, 2, 6 și 7 ianuarie
+assert.equal(ultimaZiPreaviz("11.01.2027", "45"), "15.03.2027");
+assert.equal(ultimaZiPreaviz("31.02.2027", "20"), null);
+assert.equal(ultimaZiPreaviz("", "20"), null);
+assert.ok(DEMISIE_VARIANTE[0].genereaza({ dataDepunere: "11.01.2027", zile: "20" }, true).includes("08.02.2027"));
 
 // 3. Generator OOXML Word (.docx): arhivă ZIP validă cu XML UTF-8 și diacritice românești
 const docxBytes = genereazaDocxCerere({

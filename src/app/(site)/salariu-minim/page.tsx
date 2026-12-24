@@ -519,12 +519,9 @@ export default function SalariuMinimPage() {
                     salariul minim: o parte din venit pe care nu se plătește impozit. Dacă ai copii sau alte persoane în
                     întreținere, crește, iar netul odată cu ea.
                   </p>
-                  {/* Pagina asta are cele mai multe backlinkuri dofollow din site, iar
-                      pagina de calcul pentru 4.325 lei are mii de afișări cu puțină
-                      autoritate internă. Linkul din text le leagă. */}
                   <p>
-                    Toate reținerile, cu costul firmei, sunt pe pagina cu{" "}
-                    <Link href="/calculator/calcul-salariu-net-4325-brut">calculul salariului net la 4.325 lei brut</Link>.
+                    Dacă primești tichete sau ai persoane în întreținere, fă calculul în{" "}
+                    <Link href="/">calculatorul de salariu net</Link>.
                   </p>
                 </div>
               </div>

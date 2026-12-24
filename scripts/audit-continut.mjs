@@ -111,7 +111,6 @@ const ok = pages.filter((p) => !p.error && p.status === 200);
 const template = (p) => {
   if (p === "/") return "/ (homepage)";
   const seg = p.split("/").filter(Boolean);
-  if (seg[0] === "calculator") return "/calculator/[valoare]";
   if (seg[0] === "compara") return seg.length > 1 ? "/compara/[pereche]" : "/compara";
   if (seg[0] === "noutati") return seg.length > 1 ? "/noutati/[slug]" : "/noutati";
   if (seg[0] === "salarii") {

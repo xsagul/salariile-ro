@@ -845,8 +845,7 @@ export default function CalculatorSalariu({
     // si nu puteai trimite nimanui cifra la care ajunsesesi.
     //
     // Se rescrie DOAR pe calculatorul liber. Intr-un iframe n-avem ce cauta in
-    // URL-ul gazdei, iar paginile /calculator/<valoare>-brut sunt deja adresa
-    // permanenta a acelui calcul si nu se rescriu peste ele.
+    // URL-ul gazdei, iar paginile cu suma precompletata isi pastreaza adresa.
     // Canonical-ul homepage-ului e fix, deci parametrul nu creeaza duplicat.
     if (!embedded && !brutInitial) {
       // Linkul poartă întotdeauna lei, indiferent de moneda afișată. Altfel un

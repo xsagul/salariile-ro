@@ -4,12 +4,13 @@ import { Breadcrumb, CardCompanion, Faq, Formula, H1, Hero, Lead, PaginiConexe, 
 import CalculatorConcediuOdihna from "@/app/components/CalculatorConcediuOdihna";
 import { ReclamaSubCalculator } from "@/app/components/Reclama";
 import { MINIM_ZILE_CONCEDIU_AN, URL_CODUL_MUNCII, calculeazaIndemnizatieCO } from "@/lib/concediu-odihna";
+import { ziRo } from "@/lib/azi-ro";
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
-const TITLU = "Calculator Concediu de Odihnă 2026: indemnizație și zile";
+const TITLU = "Calculator concediu de odihnă 2027: bani și zile";
 const DESC =
-  "Calculează indemnizația de concediu de odihnă în 2026, câte zile ți se cuvin proporțional și câți bani primești pe zilele rămase la plecare.";
+  "Cât primești în luna cu concediu, câte zile ți se cuvin dacă nu ai lucrat tot anul și câți bani iei pe zilele rămase la plecare.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
   openGraph: ogPage({ title: TITLU, description: DESC, path: "/calculator-concediu-odihna" }),
   twitter: twPage({ title: TITLU, description: DESC }),
 };
+
+// Luna din momentul publicării, în ora României: prima din lista calculatorului.
+const LUNA_CURENTA = new Date(ziRo(new Date())).toISOString().slice(0, 7);
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
@@ -96,13 +100,13 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator concediu de odihnă" }]} />
-        <H1>Calculator concediu de odihnă 2026</H1>
+        <H1>Calculator concediu de odihnă 2027</H1>
         <Lead>
-          Vezi cât iei în luna cu concediu, câte zile ți se cuvin dacă nu ai lucrat tot anul și câți bani primești pe zilele rămase la plecare.
+          Scrie salariul și zilele de concediu ca să vezi cât primești în luna aceea. Dacă pleci de la firmă, află câți bani iei pe zilele neluate.
         </Lead>
       </Hero>
 
-      <CalculatorConcediuOdihna />
+      <CalculatorConcediuOdihna lunaCurenta={LUNA_CURENTA} />
       <ReclamaSubCalculator />
 
       <Section
@@ -112,7 +116,7 @@ export default function Page() {
               randuri={[
                 ["Minim pe an", `${MINIM_ZILE_CONCEDIU_AN} zile lucrătoare`],
                 ["Taxe pe concediu", "La fel ca pe salariu"],
-                ["Reportare zile", "18 luni în anul următor"],
+                ["Zile rămase", "Se iau în 18 luni"],
                 ["Plată în bani", "Doar la plecare"],
                 ["Tichete de masă", "Nu se dau în concediu"],
               ]}
@@ -127,12 +131,12 @@ export default function Page() {
           mare, primești acea medie.
         </p>
         <Formula
-          eticheta="Formule concediu de odihnă"
+          eticheta="Calculul concediului"
           randuri={[
-            "Tarif pe zi        = max(brut contract ÷ zile lună, media 3 luni ÷ zile lună)",
-            "Brut concediu      = tarif pe zi × zile concediu (taxat ca salariul)",
-            "Zile proporționale = zile pe an × luni lucrate ÷ 12",
-            "Bani la plecare    = (salariu brut ÷ 21) × zile rămase neluate",
+            "O zi de concediu   = brut din contract ÷ zilele lucrătoare din lună",
+            "Brut pentru zile   = o zi de concediu × zilele luate",
+            "Zile cuvenite      = zile pe an × luni lucrate ÷ 12",
+            "Bani la plecare    = brut ÷ 21 × zilele neluate",
           ]}
         />
         <p>
@@ -158,7 +162,7 @@ export default function Page() {
           { href: "/model-cerere-concediu", label: "Model cerere concediu (PDF & Word)", descriere: "Concediu de odihnă, fără plată și evenimente familiale." },
           { href: "/model-cerere-demisie", label: "Model cerere demisie (PDF & Word)", descriere: "Cu preaviz, cu acordul părților și fără preaviz." },
           { href: "/zile-libere-2027", label: "Zile libere legale 2027", descriere: "Sărbătorile care nu se scad din concediu." },
-          { href: "/zile-lucratoare-2026", label: "Zile lucrătoare 2026", descriere: "Câte zile lucrătoare are fiecare lună." },
+          { href: "/zile-lucratoare-2027", label: "Zile lucrătoare 2027", descriere: "Câte zile lucrătoare are fiecare lună." },
           { href: "/calculator-concediu-medical", label: "Calculator concediu medical", descriere: "Procente, prima zi neplătită și netul estimat." },
           { href: "/", label: "Calculator salariu net", descriere: "Transformă brutul în net și vezi taxele." },
           { href: "/noutati/tichete-de-masa-2026", label: "Tichete de masă 2026–2027", descriere: "De ce nu primești tichete în concediu." },

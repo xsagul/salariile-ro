@@ -208,8 +208,6 @@ export default function Page() {
           { href: "/noutati/pfa-sau-srl-2026", label: "PFA sau SRL în 2026?", descriere: "Comparație pe șase praguri de încasări." },
           { href: "/calculator-tva", label: "Calculator TVA", descriere: "Adaugă sau scoate TVA 21% și 11% pe facturi." },
           { href: "/", label: "Calculator salariu net", descriere: "Costul salariului obligatoriu pe SRL micro." },
-          { href: "/smartbill", label: "SmartBill", descriere: "Facturare, RO e-Factura și contabilitate pentru SRL." },
-          { href: "/saga", label: "SAGA C și SAGA WEB", descriere: "Contabilitate, salarii și declarații pentru SRL." },
         ]}
       />
       <ReclamaMultiplex />

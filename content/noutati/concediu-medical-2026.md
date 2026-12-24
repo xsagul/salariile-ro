@@ -1,13 +1,13 @@
 ---
-title: "Concediu medical 2026: coduri (01–17) și plată"
+title: "Coduri concediu medical 01–17: cât se plătește"
 description: "Tabel complet cu codurile de concediu medical (01–17), cele mai frecvente coduri de diagnostic, procentele 2026, prima zi neplătită și taxe."
 date: "2026-08-05"
-updated: "2026-12-18"
+updated: "2026-12-24"
 hero: "/noutati/concediu-medical-2026.webp"
 heroAlt: "Calendar, certificat medical, termometru și monede, ilustrație pentru concediul medical 2026"
 ---
 
-**Pe certificatul de concediu medical apar două coduri diferite: „Cod indemnizație” (01–17, care decide procentul de plată și taxele) și „Cod diagnostic” (001–999 din Lista OMS, care identifică boala).** Pentru boala obișnuită (cod 01), plata este 55%, 65% sau 75% în funcție de durata episodului, iar între 1 februarie 2026 și 31 decembrie 2027 prima zi lucrătoare este neplătită. Pentru calculul exact brut–net pe cazul tău, folosește [calculatorul de concediu medical 2026](/calculator-concediu-medical).
+**Pe certificatul de concediu medical apar două coduri diferite: „Cod indemnizație” (01–17, care decide procentul de plată și taxele) și „Cod diagnostic” (001–999 din Lista OMS, care identifică boala).** Pentru boala obișnuită (cod 01), plata este 55%, 65% sau 75% în funcție de durata episodului, iar între 1 februarie 2026 și 31 decembrie 2027 prima zi lucrătoare este neplătită. Pentru suma ta, folosește [calculatorul de concediu medical](/calculator-concediu-medical).
 
 ## Tabel complet: codurile de indemnizație (01–17) și procentele 2026
 
@@ -66,7 +66,7 @@ Procentele se aplică din 1 august 2025. Dacă medicul prelungește concediul pe
 
 ## Prima zi neplătită (2026–2027) și excepțiile
 
-Pentru certificatele acordate între **1 februarie 2026 și 31 decembrie 2027**, din concediu se scade **o singură zi lucrătoare neplătită per episod de boală** (regula „o singură zi pe episod” se aplică din 18 mai 2026). Angajatorul plătește zilele 2–6 din episod, iar din ziua a 7-a plata trece la FNUASS. Din 2028 se revine la regula veche (zilele 1–5 plătite de angajator).
+Pentru certificatele acordate între **1 februarie 2026 și 31 decembrie 2027**, din concediu se scade **o singură zi lucrătoare neplătită per episod de boală** (regula „o singură zi pe episod” se aplică din 18 mai 2026). Angajatorul plătește zilele 2–6 din episod, iar din ziua a 7-a plata trece la FNUASS. Zilele se numără în calendar, cu tot cu weekend, dar se plătesc doar cele lucrătoare: la un concediu de miercuri până marțea următoare, firma plătește 3 zile și statul una. Din 2028 se revine la regula veche (zilele 1–5 plătite de angajator).
 
 Din **1 iunie 2026**, NU se scade prima zi la:
 - concediul de maternitate (cod 08);

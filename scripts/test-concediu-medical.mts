@@ -4,7 +4,9 @@ import {
   CASTIG_MEDIU_BASS,
   PLAFON_BAZA_LUNARA,
   calculeazaConcediuMedical,
+  calculeazaDinCertificat,
   procentBoalaObisnuita,
+  zileLucratoareUltimele6Luni,
 } from "../src/lib/concediu-medical";
 import { SALARIU_MINIM } from "../src/lib/fiscal";
 
@@ -79,5 +81,27 @@ assert.equal(cPlafon.venitPlafonat, PLAFON_BAZA_LUNARA);
 
 // Intrări invalide
 assert.equal(calculeazaConcediuMedical({ venitBrutMediu6Luni: 0, cod: "01", zileCalendaristiceEpisod: 5, zileLucratoareConcediu: 5 }), null);
+
+// Din datele certificatului: firma plătește zilele 2–6 numărate în calendar.
+// 4–10 februarie 2026 (miercuri–marți): 5 zile lucrătoare, prima neplătită, 3 firma, 1 statul.
+const cert = calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-02-04", panaLa: "2026-02-10" })!;
+assert.deepEqual(
+  [cert.zileCalendaristice, cert.zileLucratoareConcediu, cert.zileNeplatite, cert.zileAngajator, cert.zileFnuass, cert.procent],
+  [7, 5, 1, 3, 1, 0.55],
+);
+// Baza: iunie–noiembrie 2026 au 129 de zile lucrătoare.
+assert.equal(zileLucratoareUltimele6Luni("2026-12-14"), 129);
+const cert2 = calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-12-14", panaLa: "2026-12-20" })!;
+assert.equal(Math.round(cert2.bazaZilnica * 100) / 100, 279.07);
+// Prelungire: zilele anterioare urcă procentul, prima zi nu se mai scade, firma a terminat zilele ei.
+const cont = calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-02-11", panaLa: "2026-02-17", zileAnterioare: 7 })!;
+assert.deepEqual([cont.procent, cont.zileNeplatite, cont.zileAngajator, cont.zileFnuass], [0.65, 0, 0, 5]);
+// Internare: prima zi se plătește, firma duce zilele 1–5 din calendar.
+const spital = calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-02-04", panaLa: "2026-02-10", scutitPrimaZi: true })!;
+assert.deepEqual([spital.zileNeplatite, spital.zileAngajator, spital.zileFnuass], [0, 3, 2]);
+// Weekend, interval inversat sau mai lung de 31 de zile: fără rezultat.
+assert.equal(calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-02-07", panaLa: "2026-02-08" }), null);
+assert.equal(calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-02-10", panaLa: "2026-02-04" }), null);
+assert.equal(calculeazaDinCertificat({ venitBrutMediu6Luni: 6000, cod: "01", deLa: "2026-02-02", panaLa: "2026-03-20" }), null);
 
 console.log("OK: calculator concediu medical 2026 (OUG 158/2005, Legea 141/2025, Legea 64/2026, CF art. 143).");

@@ -199,15 +199,6 @@ async function auditRenderedSite() {
           );
         }
 
-        if (pathname.startsWith("/calculator/")) {
-          const internalLinks = [
-            ...html.matchAll(/<a\b[^>]*href="(\/calculator\/[^"]+)"[^>]*>/gi),
-          ].map((match) => match[1]);
-          if (internalLinks.length < 2) {
-            failures.push(`${location}: link graph insuficient (${internalLinks.length} linkuri)`);
-          }
-        }
-
         // Clusterul de meserii: fiecare pagina de meserie trebuie sa citeze
         // sursa INS si sa trimita inapoi in cluster, altfel devine o frunza
         // izolata cu o cifra fara provenienta.
@@ -241,19 +232,6 @@ async function auditRenderedSite() {
     }),
   );
 
-  const expectedGscCalculatorPaths = [
-    "/calculator/calcul-salariu-net-4582-brut",
-    "/calculator/calcul-salariu-net-20000-brut",
-    "/calculator/calcul-salariu-brut-2574-net",
-    "/calculator/calcul-salariu-brut-2700-net",
-    "/calculator/calcul-salariu-brut-3200-net",
-    "/calculator/calcul-salariu-brut-7000-net",
-  ] as const;
-
-  for (const pathname of expectedGscCalculatorPaths) {
-    if (!rendered.has(pathname)) failures.push(`${pathname}: valoarea GSC lipseste din sitemap`);
-  }
-
   // Exportul și grila consultabilă trebuie să acopere aceeași sursă integrală.
   const grilaInvatamant = JSON.parse(await readFile(new URL("../src/data/grila-invatamant-153-2017.json", import.meta.url), "utf8"));
   const invatamantHtml = rendered.get("/calculator-salariu-invatamant") ?? "";
@@ -276,10 +254,6 @@ async function auditRenderedSite() {
   }
 
   const contentChecks = [
-    ["/calculator/calcul-salariu-net-4050-brut", "2.574", "netul S1 pentru 4.050 brut"],
-    ["/calculator/calcul-salariu-brut-2574-net", "4.050", "brutul S1 pentru 2.574 net"],
-    ["/calculator/calcul-salariu-brut-2574-net", "facilitate de 300 lei", "regimul istoric S1 pentru 2.574 net"],
-    ["/calculator/calcul-salariu-net-4582-brut", "2.754", "netul curent pentru 4.582 brut"],
     ["/calculator-pfa", "25.950", "pragul salarial PFA"],
     ["/", "7.692", "brutul pentru 4.500 lei net din tabelul net → brut"],
     ["/zile-libere-2027", "1.060/2026", "hotărârea pentru zilele libere ale bugetarilor"],
@@ -420,8 +394,6 @@ async function auditRenderedSite() {
   // la imperativ (call-to-action) este ignorata de Google, care alege alt text
   // din pagina — in trecut, meniul de navigatie.
   const TITLE_MAX_LENGTH = 60;
-  const DESCRIPTION_MIN_LENGTH = 110;
-  const DESCRIPTION_MAX_LENGTH = 165;
   const SITE_DESCRIPTION_MAX_LENGTH = 158;
 
   // ── Niciun an vechi în zona de sus a instrumentelor ──
@@ -467,7 +439,6 @@ async function auditRenderedSite() {
     if (title.length > TITLE_MAX_LENGTH) {
       const raport = `${pathname} (${title.length}): ${title}`;
       const clusterStrict =
-        pathname.startsWith("/calculator/") ||
         pathname.startsWith("/salarii") ||
         pathname.startsWith("/compara");
       if (clusterStrict || strictTitlePaths.has(pathname)) {
@@ -479,53 +450,13 @@ async function auditRenderedSite() {
     if (!description) {
       failures.push(`${pathname}: meta description lipseste`);
     }
-    // Pe tot site-ul, nu doar pe /calculator/: auditul SE Ranking din 11
+    // Pe tot site-ul: auditul SE Ranking din 11
     // septembrie 2026 a semnalat descrierile de 159–168 de caractere, iar
     // Google le taie cam de la aceeași lungime. Șabloanele de meserii generează
     // lungimi diferite la fiecare reîmprospătare a datelor, deci limita se
     // verifică pe HTML-ul randat, nu în sursă.
     if (description.length > SITE_DESCRIPTION_MAX_LENGTH) {
       failures.push(`${pathname}: descriere de ${description.length} caractere, peste ${SITE_DESCRIPTION_MAX_LENGTH} ("${description}")`);
-    }
-
-    if (!pathname.startsWith("/calculator/")) continue;
-
-    // Formatul de titlu orientat spre CTR (fără zero-click în SERP):
-    // "5.000 lei brut în net 2027: taxe și cost firmă" sau "(ian.–iun. 2026): taxe".
-    const titleMatch = title.match(
-      /^([\d.]+) lei (brut în net|net în brut) (?:\(ian\.–iun\. 2026\)|2027): taxe/,
-    );
-    if (!titleMatch) {
-      failures.push(`${pathname}: titlul nu respecta formatul asteptat ("${title}")`);
-      continue;
-    }
-
-    const [, intrare] = titleMatch;
-    const slugValue = pathname.match(/-(\d+)-(?:brut|net)$/)?.[1] ?? "";
-    if (intrare.replaceAll(".", "") !== slugValue) {
-      failures.push(`${pathname}: titlul foloseste alta valoare de intrare (${intrare})`);
-    }
-    if (!/CAS.*CASS.*impozit/.test(description)) {
-      failures.push(`${pathname}: descrierea nu contine defalcarea CAS/CASS/impozit`);
-    }
-    if (/^(Calculează|Află|Vezi|Descoperă)/i.test(description)) {
-      failures.push(`${pathname}: descrierea incepe cu un call-to-action`);
-    }
-    if (
-      description.length < DESCRIPTION_MIN_LENGTH ||
-      description.length > DESCRIPTION_MAX_LENGTH
-    ) {
-      failures.push(`${pathname}: descriere de ${description.length} caractere`);
-    }
-
-    // Paragraful-raspuns dinaintea calculatorului trebuie sa contina cifra si
-    // defalcarea, ca sa fie extractabil de LLM-uri si de featured snippets.
-    const leadStart = html.indexOf("</h1>");
-    const lead = leadStart >= 0 ? html.slice(leadStart, leadStart + 2500) : "";
-    for (const necesar of ["CAS", "CASS", "impozit", "costul total al angajatorului"]) {
-      if (!lead.includes(necesar)) {
-        failures.push(`${pathname}: paragraful-raspuns nu contine "${necesar}"`);
-      }
     }
   }
 
@@ -694,9 +625,27 @@ async function auditRenderedSite() {
     }
   }
 
+  // Paginile pe sume au fost șterse (24 decembrie 2026): adresa veche trebuie să
+  // ducă dintr-un singur pas la calculatorul cu suma completată sau la minim.
+  const redirecturiSume = [
+    ["/calculator/calcul-salariu-net-6000-brut", "/?brut=6000"],
+    ["/calculator/calcul-salariu-brut-3000-net", "/?net=3000"],
+    ["/calculator/calcul-salariu-net-4050-brut", "/?brut=4050&luna=2026-06"],
+    ["/calculator/calcul-salariu-net-4325-brut", "/salariu-minim"],
+  ] as const;
+  for (const [de, la] of redirecturiSume) {
+    const raspuns = await fetch(`${BASE_URL}${de}`, { redirect: "manual" });
+    const locatie = raspuns.headers.get("location") ?? "";
+    if (raspuns.status !== 301 || !locatie.endsWith(la)) {
+      failures.push(`${de}: trebuia 301 spre ${la}, a răspuns ${raspuns.status} ${locatie}`);
+    }
+  }
+
   const rejectedCalculatorPaths = [
     "/calculator/calcul-salariu-net-5551-brut",
     "/calculator/calcul-salariu-net-00004325-brut",
+    "/saga",
+    "/smartbill",
   ] as const;
 
   for (const pathname of rejectedCalculatorPaths) {
@@ -731,18 +680,8 @@ async function auditRenderedSite() {
     failures.push(`/pagina-inexistenta-audit-404: canonical nedorit ${canonicalFrom(missingHtml)}`);
   }
 
-  const calculatorPaths = [...rendered.keys()].filter((pathname) =>
-    pathname.startsWith("/calculator/"),
-  );
-  for (const targetPath of calculatorPaths) {
-    const hasInboundLink = [...rendered.entries()].some(
-      ([sourcePath, html]) =>
-        sourcePath !== targetPath &&
-        new RegExp(`<a\\b[^>]*href="${targetPath.replaceAll("/", "\\/")}"`, "i").test(html),
-    );
-    if (!hasInboundLink) failures.push(`${targetPath}: fara link intern de intrare`);
-  }
-
+  // Fiecare calculator trebuie să fie la cel mult 3 clickuri de prima pagină.
+  const calculatorPaths = [...rendered.keys()].filter((pathname) => pathname.startsWith("/calculator-"));
   const depths = new Map<string, number>([["/", 0]]);
   const queue = ["/"];
   while (queue.length > 0) {
@@ -842,14 +781,6 @@ async function auditRenderedSite() {
 
   if (jsonLdBlockCount === 0) failures.push("Nu a fost gasit niciun bloc JSON-LD.");
 
-  const salary4050 = rendered.get("/calculator/calcul-salariu-net-4050-brut") ?? "";
-  const schemaNodes = jsonLdBlocks(salary4050).flatMap((block) =>
-    Array.isArray(block["@graph"]) ? block["@graph"] : [block],
-  );
-  const webPage = schemaNodes.find((block) => block["@type"] === "WebPage");
-  if (!webPage || typeof webPage.name !== "string") {
-    failures.push("/calculator/calcul-salariu-net-4050-brut: WebPage.name nu este string");
-  }
 
   if (titluriLungi.length > 0) {
     console.log(`AVERTISMENT: ${titluriLungi.length} titluri peste ${TITLE_MAX_LENGTH} caractere in afara clusterelor verificate strict:`);

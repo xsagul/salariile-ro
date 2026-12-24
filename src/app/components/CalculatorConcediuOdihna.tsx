@@ -12,6 +12,7 @@ import {
 } from "@/lib/concediu-odihna";
 import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
+import { zileLucratoareLuna } from "@/lib/sarbatori";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(Math.round(n));
 const suma = (n: number | undefined) => (n === undefined ? "—" : `${fmt(n)} lei`);
@@ -21,6 +22,21 @@ const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-
 const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
 const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
 const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
+
+const NUME_LUNI = [
+  "ianuarie", "februarie", "martie", "aprilie", "mai", "iunie",
+  "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie",
+];
+
+/** Luna de azi și următoarele 12, cu zilele lucrătoare din calendar. */
+function luniDeAles(prima: string) {
+  const [an, luna] = prima.split("-").map(Number);
+  return Array.from({ length: 13 }, (_, i) => {
+    const d = new Date(Date.UTC(an, luna - 1 + i, 1));
+    const zile = zileLucratoareLuna(d.getUTCFullYear(), d.getUTCMonth());
+    return { id: d.toISOString().slice(0, 7), nume: `${NUME_LUNI[d.getUTCMonth()]} ${d.getUTCFullYear()}`, zile };
+  });
+}
 
 type ModCalcul = "indemnizatie" | "zile";
 
@@ -38,7 +54,8 @@ function RandRezultat({ eticheta, valoare, ultim = false }: { eticheta: string; 
   );
 }
 
-export default function CalculatorConcediuOdihna() {
+export default function CalculatorConcediuOdihna({ lunaCurenta }: { lunaCurenta: string }) {
+  const luni = luniDeAles(lunaCurenta);
   const [mod, setMod] = useState<ModCalcul>("indemnizatie");
   const [avansat, setAvansat] = useState(false);
 
@@ -46,7 +63,8 @@ export default function CalculatorConcediuOdihna() {
   const [brut, setBrut] = useState("");
   const [zileCO, setZileCO] = useState("");
   const [media3, setMedia3] = useState("");
-  const [zileLuna, setZileLuna] = useState("");
+  const [luna, setLuna] = useState(luni[0].id);
+  const zileLuna = (luni.find((l) => l.id === luna) ?? luni[0]).zile;
 
   // Mod 2: Zile proporționale & lichidare
   const [luniLucrate, setLuniLucrate] = useState("");
@@ -59,7 +77,7 @@ export default function CalculatorConcediuOdihna() {
 
   const cheieCurenta =
     mod === "indemnizatie"
-      ? JSON.stringify([mod, brut, zileCO, media3, zileLuna])
+      ? JSON.stringify([mod, brut, zileCO, media3, luna])
       : JSON.stringify([mod, luniLucrate, zileAn, zileEfectuate, brutLichidare]);
 
   const rezPotrivit = rezAfisat && rezAfisat.mod === mod ? rezAfisat : null;
@@ -77,21 +95,24 @@ export default function CalculatorConcediuOdihna() {
         setEroare("Introdu numărul de zile de concediu.");
         return;
       }
+      if (z > zileLuna) {
+        setEroare(`Luna aleasă are ${zileLuna} zile lucrătoare. Pentru un concediu mai lung, calculează fiecare lună separat.`);
+        return;
+      }
       setEroare(null);
-      const zl = Math.min(23, Math.max(18, Number(zileLuna) || 21));
       const m3 = Number(media3) > 0 ? Number(media3) : b;
       const rez = calculeazaIndemnizatieCO({
         salariuBrutContract: b,
         mediaBruta3Luni: m3,
-        zileLucratoareLuna: zl,
-        zileConcediu: Math.min(z, zl),
+        zileLucratoareLuna: Math.min(23, Math.max(18, zileLuna)),
+        zileConcediu: z,
       });
       if (!rez) return;
       setRezAfisat({ mod: "indemnizatie", rez, key: cheieCurenta });
     } else {
-      const luni = Number(luniLucrate.replace(",", "."));
+      const luniMuncite = Number(luniLucrate.replace(",", "."));
       const b = Number(brutLichidare);
-      if (!luni || luni <= 0 || luni > 12) {
+      if (!luniMuncite || luniMuncite <= 0 || luniMuncite > 12) {
         setEroare("Introdu lunile lucrate în an (între 1 și 12).");
         return;
       }
@@ -102,7 +123,7 @@ export default function CalculatorConcediuOdihna() {
       setEroare(null);
       const rez = calculeazaZileProportionale({
         zilePeAn: Math.max(20, Number(zileAn) || 21),
-        luniLucrate: luni,
+        luniLucrate: luniMuncite,
         zileEfectuate: Number(zileEfectuate) || 0,
         salariuBrut: b,
       });
@@ -133,8 +154,8 @@ export default function CalculatorConcediuOdihna() {
             <div className="flex w-full overflow-hidden rounded border border-stone-300">
               {(
                 [
-                  { id: "indemnizatie", label: "Indemnizație" },
-                  { id: "zile", label: "Zile și lichidare" },
+                  { id: "indemnizatie", label: "Bani în concediu" },
+                  { id: "zile", label: "Zile rămase" },
                 ] as const
               ).map((item, i) => (
                 <button
@@ -181,7 +202,7 @@ export default function CalculatorConcediuOdihna() {
               </div>
 
               <div className="mb-5 min-w-0">
-                <label htmlFor="co-zile" className={fieldLabel}>Zile de concediu</label>
+                <label htmlFor="co-zile" className={fieldLabel}>Zile lucrătoare de concediu</label>
                 <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
                   <input
                     id="co-zile"
@@ -203,6 +224,26 @@ export default function CalculatorConcediuOdihna() {
                 </div>
               </div>
 
+              <div className="mb-5 min-w-0">
+                <label htmlFor="co-luna" className={fieldLabel}>Luna concediului</label>
+                <select
+                  id="co-luna"
+                  value={luna}
+                  onChange={(e) => {
+                    setLuna(e.target.value);
+                    if (eroare) setEroare(null);
+                  }}
+                  className="min-h-11 w-full min-w-0 cursor-pointer rounded border border-stone-300 bg-surface px-3 py-2 text-base text-stone-900 outline-none transition focus:border-stone-400 focus:shadow-[0_0_6px_rgba(28,25,23,0.12)]"
+                >
+                  {luni.map((l) => (
+                    <option key={l.id} value={l.id}>{l.nume}</option>
+                  ))}
+                </select>
+                <p className="mt-1.5 text-xs text-stone-600">
+                  {zileLuna} zile lucrătoare. Cu cât sunt mai puține, cu atât o zi de concediu valorează mai mult.
+                </p>
+              </div>
+
               <button
                 type="button"
                 aria-expanded={avansat}
@@ -210,19 +251,18 @@ export default function CalculatorConcediuOdihna() {
                 onClick={() => {
                   if (avansat) {
                     setMedia3("");
-                    setZileLuna("");
                   }
                   setAvansat(!avansat);
                 }}
                 className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
               >
-                {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Bonusuri ultimele 3 luni / zile lună"}
+                {avansat ? "▲ Ascunde" : "▼ Ai avut bonusuri sau ore suplimentare?"}
               </button>
 
               {avansat && (
                 <div id="optiuni-avansate-co" className="mb-5 min-w-0">
-                  <div className="mb-4 min-w-0">
-                    <label htmlFor="co-media3" className={fieldLabel}>Media brută din ultimele 3 luni</label>
+                  <div className="min-w-0">
+                    <label htmlFor="co-media3" className={fieldLabel}>Venitul brut mediu din ultimele 3 luni</label>
                     <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
                       <input
                         id="co-media3"
@@ -238,26 +278,7 @@ export default function CalculatorConcediuOdihna() {
                         lei / lună
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-stone-600">Doar dacă ai avut bonusuri sau ore suplimentare.</p>
-                  </div>
-
-                  <div className="min-w-0">
-                    <label htmlFor="co-zile-luna" className={fieldLabel}>Zile lucrătoare în lună</label>
-                    <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
-                      <input
-                        id="co-zile-luna"
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="off"
-                        value={zileLuna}
-                        placeholder="ex: 21"
-                        onChange={(e) => setZileLuna(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                        className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
-                      />
-                      <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">
-                        zile
-                      </span>
-                    </div>
+                    <p className="mt-1.5 text-xs text-stone-600">Dacă media e mai mare decât salariul, concediul se plătește la medie.</p>
                   </div>
                 </div>
               )}
@@ -389,19 +410,19 @@ export default function CalculatorConcediuOdihna() {
                     </thead>
                     <tbody>
                       <RandRezultat
-                        eticheta={rezInd ? `Indemnizație brută (${rezInd.zileConcediu} zile)` : "Indemnizație brută concediu"}
+                        eticheta={rezInd ? `Brut pentru concediu (${rezInd.zileConcediu} zile)` : "Brut pentru zilele de concediu"}
                         valoare={rezInd ? suma(rezInd.brutConcediu) : undefined}
                       />
                       <RandRezultat
-                        eticheta={rezInd ? `Salariu brut zile lucrate (${rezInd.zileLucrate} zile)` : "Salariu brut zile lucrate"}
+                        eticheta={rezInd ? `Brut pentru zilele lucrate (${rezInd.zileLucrate} zile)` : "Brut pentru zilele lucrate"}
                         valoare={rezInd ? suma(rezInd.brutZileLucrate) : undefined}
                       />
                       <RandRezultat
-                        eticheta="Indemnizație netă (partea de concediu)"
+                        eticheta="Net pentru concediu"
                         valoare={rezInd ? suma(rezInd.netConcediuEstimat) : undefined}
                       />
                       <tr className="bg-stone-900 font-bold text-white">
-                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Total net în luna cu concediu</th>
+                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Primești în mână în luna aceea</th>
                         <td className="px-3 py-3 text-right whitespace-nowrap">
                           {rezInd ? <span className="marcaj">{suma(rezInd.netLunaTotal)}</span> : "—"}
                         </td>
@@ -414,8 +435,8 @@ export default function CalculatorConcediuOdihna() {
                   <details className="mt-3 text-sm text-stone-600">
                     <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
                     <p className="mb-2">
-                      Tarif zilnic brut: {rezInd.tarifZilnicAplicat.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei/zi
-                      {rezInd.castigaMedia3Luni ? " (media pe 3 luni, mai mare decât baza)." : "."}
+                      O zi de concediu se plătește cu {rezInd.tarifZilnicAplicat.toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} lei brut
+                      {rezInd.castigaMedia3Luni ? ", după media pe 3 luni." : "."}
                     </p>
                     <p>
                       {rezInd.diferentaNetFataDeNormal > 0
@@ -439,7 +460,7 @@ export default function CalculatorConcediuOdihna() {
                     </thead>
                     <tbody>
                       <RandRezultat
-                        eticheta="Zile cuvenite proporțional"
+                        eticheta="Zile care ți se cuvin"
                         valoare={rezZile ? `${rezZile.zileCuveniteRotunjite} zile` : undefined}
                       />
                       <RandRezultat
@@ -447,11 +468,11 @@ export default function CalculatorConcediuOdihna() {
                         valoare={rezZile ? `${rezZile.zileRamase} zile` : undefined}
                       />
                       <RandRezultat
-                        eticheta="Compensare brută la plecare"
+                        eticheta="Bani la plecare, brut"
                         valoare={rezZile ? suma(rezZile.brutCompensare) : undefined}
                       />
                       <tr className="bg-stone-900 font-bold text-white">
-                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Compensare netă la plecare</th>
+                        <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Bani la plecare, în mână</th>
                         <td className="px-3 py-3 text-right whitespace-nowrap">
                           {rezZile ? <span className="marcaj">{suma(rezZile.netCompensareEstimat)}</span> : "—"}
                         </td>

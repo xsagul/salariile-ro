@@ -111,3 +111,19 @@ export function zileLucratoareLuna(an: number, luna0: number): number {
   }
   return lucratoare;
 }
+
+/** A `zile`-a zi lucrătoare după `start` (ISO); ziua de start nu se numără. */
+export function dupaZileLucratoare(start: string, zile: number): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !Number.isInteger(zile) || zile < 1 || zile > 90) return null;
+  const d = new Date(start);
+  if (!Number.isFinite(d.getTime()) || d.toISOString().slice(0, 10) !== start) return null;
+  let ramase = zile;
+  while (ramase > 0) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    const an = d.getUTCFullYear();
+    if (!(ANI_CALENDAR as readonly number[]).includes(an)) return null;
+    const dow = d.getUTCDay();
+    if (dow !== 0 && dow !== 6 && !sarbatoriAn(an)[`${d.getUTCMonth() + 1}-${d.getUTCDate()}`]) ramase--;
+  }
+  return d.toISOString().slice(0, 10);
+}

@@ -54,4 +54,8 @@ assert.equal(parseazaDataRoLaIso("29.02.2023"), null); // an nebisect invalid
 assert.equal(parseazaDataRoLaIso("31.04.2025"), null);
 assert.equal(isoLaDataRo("2026-12-18"), "18.12.2026");
 
+// Concediul fără plată se scade: 2 ani minus 45 de zile = 1 an, 10 luni și 15 zile.
+const cuFaraPlata = calculeazaVechime([{ deLa: "2020-01-01", panaLa: "2021-12-31" }], 45)!;
+assert.deepEqual([cuFaraPlata.ani, cuFaraPlata.luni, cuFaraPlata.zile, cuFaraPlata.zileScazute], [1, 10, 15, 45]);
+
 console.log("OK: calculator vechime în muncă (perioade, suprapuneri, gradații, pensie, șomaj, format dată RO).");

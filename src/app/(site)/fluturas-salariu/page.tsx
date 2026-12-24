@@ -206,8 +206,6 @@ export default function FluturasSalariuPage() {
           { href: "/salariu-minim", label: "Salariul minim 2027", descriere: "Cât e minimul și cum se ajunge la net." },
           { href: "/widget", label: "Widget pentru site-ul tău", descriere: "Pune calculatorul pe propriul site, gratuit și fără cont." },
           { href: "/metodologie", label: "Metodologia de calcul", descriere: "Formula completă, sursele și limitele calculului." },
-          { href: "/smartbill", label: "SmartBill și salarizare", descriere: "Prețuri, SmartBill Conta, D112 și funcțiile pentru salarii." },
-          { href: "/saga", label: "SAGA pentru salarii", descriere: "SAGA C, SAGA WEB, D112 și licențiere." },
         ]}
       />
     </>

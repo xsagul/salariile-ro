@@ -5,11 +5,17 @@
 //
 // Ca să adaugi un articol nou: pui un fișier nou content/noutati/<slug>.md.
 // Atât. Lista și pagina se generează singure.
+//
+// Articole programate: un fișier cu `date` în viitor există în repo, dar nu apare
+// nicăieri pe site până în ziua aceea. Site-ul e static, deci ziua se compară la
+// build; .github/workflows/publicare-programata.yml pornește build-ul la dată.
+// Pentru previzualizare locală: ARTICOLE_PANA_LA=2099-12-31 npm run build.
 
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { ziRo } from "@/lib/azi-ro";
 
 const DIR = path.join(process.cwd(), "content", "noutati");
 
@@ -42,12 +48,19 @@ function readRaw(slug: string): string {
   return fs.readFileSync(path.join(DIR, `${slug}.md`), "utf8");
 }
 
+const PANA_LA = process.env.ARTICOLE_PANA_LA || new Date(ziRo(new Date())).toISOString().slice(0, 10);
+
+function ePublicat(slug: string): boolean {
+  return toISO(matter(readRaw(slug)).data.date) <= PANA_LA;
+}
+
 export function getAllSlugs(): string[] {
   if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(/\.md$/, ""));
+    .map((f) => f.replace(/\.md$/, ""))
+    .filter(ePublicat);
 }
 
 function metaFrom(slug: string, data: Record<string, unknown>, content: string): ArticleMeta {

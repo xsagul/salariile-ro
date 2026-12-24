@@ -7,7 +7,7 @@ import { STAGIU_COMPLET_PENSIE_ANI, STAGIU_MINIM_PENSIE_ANI } from "@/lib/vechim
 import { personSchema } from "@/lib/person";
 import { ogPage, twPage } from "@/lib/seo";
 
-const TITLU = "Calculator Vechime în Muncă 2026: ani, luni și zile";
+const TITLU = "Calculator vechime în muncă 2027: ani, luni și zile";
 const DESC =
   "Calculează exact vechimea în muncă din perioadele lucrate, fără zile dublate, gradația de vechime la stat și cât mai ai până la pensie.";
 
@@ -87,9 +87,9 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator vechime în muncă" }]} />
-        <H1>Calculator vechime în muncă 2026</H1>
+        <H1>Calculator vechime în muncă 2027</H1>
         <Lead>
-          Pune perioadele lucrate și vezi totalul în ani, luni și zile, gradația de vechime la stat și cât mai ai până la pragurile de pensie.
+          Scrie de când până când ai lucrat la fiecare firmă. Vezi totalul în ani, luni și zile și cât mai ai până la pensie.
         </Lead>
       </Hero>
 
@@ -127,8 +127,8 @@ export default function Page() {
           ]}
         />
         <p>
-          Contractele part-time cu normă redusă se iau în calcul ca vechime integrală în muncă, iar pentru pensie se
-          contorizează în funcție de contribuțiile plătite. La privat, sporul de vechime se plătește doar dacă este
+          Concediul fără plată și absențele nemotivate se scad din vechime (Codul Muncii, art. 16), în afară de concediul
+          fără plată pentru formare profesională. La privat, sporul de vechime se plătește doar dacă este
           trecut în contractul tău sau în contractul colectiv; la stat, gradațiile cresc automat salariul de bază în
           trepte. Istoricul oficial al contractelor îl găsești în{" "}
           <Link href="/noutati/reges-online">REGES-ONLINE</Link>.

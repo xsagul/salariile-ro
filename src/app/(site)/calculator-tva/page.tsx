@@ -211,8 +211,6 @@ export default function Page() {
           { href: "/calculator-dividende", label: "Calculator dividende și SRL", descriere: "Impozit 16% pe dividende și praguri CASS." },
           { href: "/noutati/pfa-sau-srl-2026", label: "PFA sau SRL în 2026?", descriere: "Cât rămâne în mână la fiecare formă." },
           { href: "/", label: "Calculator salariu net", descriere: "Brut în net pentru orice salariu." },
-          { href: "/smartbill", label: "SmartBill Conta", descriere: "Prețuri, salarizare, D112 și planurile SmartBill Conta." },
-          { href: "/saga", label: "SAGA C și SAGA WEB", descriere: "Contabilitate, salarii, D112 și licențiere." },
         ]}
       />
     </>

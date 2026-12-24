@@ -6,7 +6,7 @@ import Reclama from "@/app/components/Reclama";
 import TabelArticol from "@/app/components/TabelArticol";
 import { Formula, TITLU_SECTIUNE, SPATIU_SECTIUNE, SPATIU_PARAGRAF, SUB_TITLU_SECTIUNE, LISTA_FAQ, LISTA_CARD, SPATIU_TEXT_CARD } from "@/app/components/ui";
 import { personSchema } from "@/lib/person";
-import { calculatorSlugBrut, PAGE_LAST_MODIFIED } from "@/lib/seo";
+import { PAGE_LAST_MODIFIED } from "@/lib/seo";
 import { brutDinNetStandard, calculStandard, SALARIU_MINIM } from "@/lib/fiscal";
 
 const lei = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
@@ -155,7 +155,6 @@ const NET_IN_BRUT = [3000, 3500, 4000, 4500, 5000, 6000, 8000, 10000].map((net) 
   return { net, brut, cost: rez.costTotal };
 });
 
-const calculeBrutPopulare = [4325, 5000, 7000, 10000, 20000] as const;
 const paragraf = `${SPATIU_PARAGRAF} text-base leading-normal tracking-[-0.01em] text-stone-600 last:mb-0`;
 
 
@@ -307,27 +306,6 @@ export default function Page() {
                   <p className="mt-4 text-xs text-stone-600">Ultima actualizare: {PAGE_LAST_MODIFIED["/"].toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.</p>
                 </div>
               </aside>
-            </div>
-
-            <div className="border-t border-stone-200 pt-[38px] sm:pt-[42px]">
-              <h2 className={`mb-3 ${TITLU_SECTIUNE}`}>
-                Calcule salariale populare
-              </h2>
-              <p className="mb-4 max-w-prose text-sm text-stone-600">
-                Calculele gata făcute pentru sumele căutate cel mai des.
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {calculeBrutPopulare.map((valoare) => (
-                  <li key={valoare}>
-                    <Link
-                      href={`/calculator/${calculatorSlugBrut(valoare)}`}
-                      className="inline-flex min-h-11 items-center rounded border border-stone-300 bg-surface px-4 text-sm font-medium text-stone-900 shadow-soft transition-colors hover:border-stone-400"
-                    >
-                      {new Intl.NumberFormat("ro-RO").format(valoare)} lei brut → net
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
 
           </div>

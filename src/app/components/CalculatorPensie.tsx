@@ -90,7 +90,7 @@ function RandRezultat({
 }
 
 export default function CalculatorPensie() {
-  const [mod, setMod] = useState<ModPensie>("salariu");
+  const [mod, setMod] = useState<ModPensie>("decizie");
   const [subModDecizie, setSubModDecizie] = useState<SubModDecizie>("net");
   const [salariuBrut, setSalariuBrut] = useState("");
   const [aniStagiuSalariu, setAniStagiuSalariu] = useState("35");
@@ -199,9 +199,9 @@ export default function CalculatorPensie() {
           <div className="mb-5 grid grid-cols-3 gap-1 rounded border border-stone-200 bg-canvas p-1">
             {(
               [
-                { id: "salariu", label: "Din salariu" },
-                { id: "decizie", label: "Puncte / Net" },
-                { id: "varsta", label: "Vârstă" },
+                { id: "decizie", label: "Pensia netă" },
+                { id: "salariu", label: "Cât voi avea" },
+                { id: "varsta", label: "Când ies" },
               ] as const
             ).map((tab) => (
               <button
@@ -257,7 +257,7 @@ export default function CalculatorPensie() {
               </div>
 
               <div className="mb-5 min-w-0">
-                <label htmlFor="pen-stagiu-sal" className={fieldLabel}>Stagiu contributiv (ani lucrați cu CAS)</label>
+                <label htmlFor="pen-stagiu-sal" className={fieldLabel}>Ani lucrați cu contract</label>
                 <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
                   <input
                     id="pen-stagiu-sal"
@@ -279,12 +279,12 @@ export default function CalculatorPensie() {
               </div>
 
               <fieldset className="mb-5 min-w-0">
-                <legend className={fieldLabel}>Contribui la Pilonul II (pensie privată obligatorie)?</legend>
+                <legend className={fieldLabel}>Ai Pilonul II de pensie?</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: true, label: "Da (4,75% Pilon II)" },
-                      { id: false, label: "Nu (100% la stat)" },
+                      { id: true, label: "Da" },
+                      { id: false, label: "Nu" },
                     ] as const
                   ).map((opt) => (
                     <button
@@ -318,14 +318,14 @@ export default function CalculatorPensie() {
                 }}
                 className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
               >
-                {avansat ? "▲ Ascunde opțiuni avansate" : "▼ Opțiuni avansate (facultate, salariu mediu, VPR)"}
+                {avansat ? "▲ Ascunde" : "▼ Ai făcut facultate sau armată?"}
               </button>
 
               {avansat && (
                 <div id="optiuni-avansate-salariu" className="mb-5 space-y-4">
                   <div className="grid grid-cols-2 items-end gap-3">
                     <div>
-                      <label htmlFor="pen-asimilati" className={fieldLabel}>Ani asimilați (facultate/armată)</label>
+                      <label htmlFor="pen-asimilati" className={fieldLabel}>Ani de facultate sau armată</label>
                       <input
                         id="pen-asimilati"
                         type="text"
@@ -338,7 +338,7 @@ export default function CalculatorPensie() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="pen-vpr-sal" className={fieldLabel}>VPR (lei / punct)</label>
+                      <label htmlFor="pen-vpr-sal" className={fieldLabel}>Valoarea punctului (lei)</label>
                       <input
                         id="pen-vpr-sal"
                         type="text"
@@ -352,7 +352,7 @@ export default function CalculatorPensie() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="pen-mediu" className={fieldLabel}>Câștig salarial mediu brut (BASS 2026)</label>
+                    <label htmlFor="pen-mediu" className={fieldLabel}>Salariul mediu brut pe țară, 2026</label>
                     <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
                       <input
                         id="pen-mediu"
@@ -379,8 +379,8 @@ export default function CalculatorPensie() {
               <div className="mb-5 grid grid-cols-2 gap-2">
                 {(
                   [
-                    { id: "net", label: "Am pensia brută" },
-                    { id: "puncte", label: "Am punctele CNPP" },
+                    { id: "net", label: "Știu pensia brută" },
+                    { id: "puncte", label: "Știu punctele" },
                   ] as const
                 ).map((opt) => (
                   <button
@@ -436,7 +436,7 @@ export default function CalculatorPensie() {
               ) : (
                 <>
                   <div className="mb-5 min-w-0">
-                    <label htmlFor="pen-puncte" className={fieldLabel}>Puncte contributive (de pe decizie / CNPP)</label>
+                    <label htmlFor="pen-puncte" className={fieldLabel}>Punctele de pe decizia de pensie</label>
                     <div
                       className={`flex min-w-0 overflow-hidden rounded border bg-surface transition focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)] ${
                         eroare ? "border-stone-500" : "border-stone-300 focus-within:border-stone-400"
@@ -467,7 +467,7 @@ export default function CalculatorPensie() {
 
                   <div className="mb-5 grid grid-cols-2 items-end gap-3">
                     <div>
-                      <label htmlFor="pen-stagiu" className={fieldLabel}>Stagiu contributiv (ani)</label>
+                      <label htmlFor="pen-stagiu" className={fieldLabel}>Ani lucrați cu contract</label>
                       <input
                         id="pen-stagiu"
                         type="text"
@@ -480,7 +480,7 @@ export default function CalculatorPensie() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="pen-vpr" className={fieldLabel}>VPR (lei / punct)</label>
+                      <label htmlFor="pen-vpr" className={fieldLabel}>Valoarea punctului (lei)</label>
                       <input
                         id="pen-vpr"
                         type="text"
@@ -646,7 +646,7 @@ export default function CalculatorPensie() {
                             </td>
                           </tr>
                           <tr>
-                            <th scope="row" className={`${celulaIndicator} font-normal`}>Total puncte × VPR ({rSalariu.vpr} lei)</th>
+                            <th scope="row" className={`${celulaIndicator} font-normal`}>Puncte × valoarea punctului ({rSalariu.vpr} lei)</th>
                             <td className={celulaSuma}>
                               {rSalariu.totalPuncte.toLocaleString("ro-RO", { maximumFractionDigits: 2 })} pt
                             </td>

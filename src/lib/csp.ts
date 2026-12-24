@@ -92,8 +92,7 @@ export function construiesteCsp({
  * De ce `'unsafe-inline'` și nu nonce: un nonce e prin definiție incompatibil
  * cu o pagină statică — același HTML servit la o mie de oameni are un singur
  * nonce, deci nonce-ul nu mai e secret. Iar paginile publice NU primesc input
- * de la utilizator (fără conturi, fără bază de date, `/calculator/[valoare]` e
- * allowlist-only), deci nu există vector de injecție pe care `'unsafe-inline'`
+ * de la utilizator (fără conturi, fără bază de date), deci nu există vector de injecție pe care `'unsafe-inline'`
  * să-l deschidă.
  *
  * Beacon-ul Web Analytics raportează la /cdn-cgi/rum pe același domeniu, deci

@@ -2,10 +2,6 @@ import type { MetadataRoute } from "next";
 import {
   SITE_URL,
   PAGE_LAST_MODIFIED,
-  CALCULATOR_BRUT_VALUES,
-  CALCULATOR_NET_VALUES,
-  calculatorSlugBrut,
-  calculatorSlugNet,
   LAST_FISCAL_CONTENT_UPDATE,
   MESERII_LAST_MODIFIED,
   JUDETE_LAST_MODIFIED,
@@ -26,6 +22,7 @@ const STATIC_ENTRIES: {
   { path: "/vacante-scolare-2026-2027", priority: 0.9, changeFrequency: "monthly" },
   { path: "/model-cerere-demisie", priority: 0.9, changeFrequency: "monthly" },
   { path: "/model-cerere-concediu", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/model-adeverinta-salariat", priority: 0.9, changeFrequency: "monthly" },
   { path: "/zile-libere-2025", priority: 0.7, changeFrequency: "yearly" },
   { path: "/zile-libere-2028", priority: 0.5, changeFrequency: "yearly" },
   { path: "/zile-libere-2029", priority: 0.5, changeFrequency: "yearly" },
@@ -56,8 +53,6 @@ const STATIC_ENTRIES: {
   { path: "/rata-inflatiei", priority: 0.8, changeFrequency: "monthly" },
   { path: "/en/salary-calculator", priority: 0.8, changeFrequency: "monthly" },
   { path: "/salariu-mediu", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/smartbill", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/saga", priority: 0.8, changeFrequency: "monthly" },
   { path: "/salarii", priority: 0.8, changeFrequency: "monthly" },
   { path: "/compara", priority: 0.7, changeFrequency: "monthly" },
   { path: "/salarii/clasament", priority: 0.7, changeFrequency: "monthly" },
@@ -95,20 +90,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: path === "/noutati" ? latestArticleDate : PAGE_LAST_MODIFIED[path],
       changeFrequency,
       priority,
-    })),
-
-    ...CALCULATOR_BRUT_VALUES.map((v) => ({
-      url: `${baseUrl}/calculator/${calculatorSlugBrut(v)}`,
-      lastModified: LAST_FISCAL_CONTENT_UPDATE,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-
-    ...CALCULATOR_NET_VALUES.map((v) => ({
-      url: `${baseUrl}/calculator/${calculatorSlugNet(v)}`,
-      lastModified: LAST_FISCAL_CONTENT_UPDATE,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
     })),
 
     // Paginile de meserii si comparatii se reimprospateaza atat la un import

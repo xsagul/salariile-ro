@@ -11,9 +11,11 @@ import { trimiteEveniment } from "@/lib/analytics";
 import { genereazaDocxCerere } from "@/lib/docx";
 import { SPATIU_JOS } from "@/app/components/ui";
 import {
+  ADEVERINTA_VARIANTE,
   CONCEDIU_VARIANTE,
   DEMISIE_VARIANTE,
   deseneazaPdfCerere,
+  ultimaZiPreaviz,
   type CampuriCerere,
 } from "@/lib/modele-cereri";
 
@@ -26,8 +28,8 @@ function astaziRo(): string {
   return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
 }
 
-export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }) {
-  const variante = tip === "demisie" ? DEMISIE_VARIANTE : CONCEDIU_VARIANTE;
+export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" | "adeverinta" }) {
+  const variante = { demisie: DEMISIE_VARIANTE, concediu: CONCEDIU_VARIANTE, adeverinta: ADEVERINTA_VARIANTE }[tip];
   const anCurent = String(new Date().getFullYear());
   const [selectatId, setSelectatId] = useState(variante[0].id);
   const [campuri, setCampuri] = useState<CampuriCerere>({ dataDepunere: astaziRo(), anConcediu: anCurent });
@@ -37,6 +39,9 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
 
   const varianta = variante.find((x) => x.id === selectatId) ?? variante[0];
   const textAfisat = `${varianta.titluDocument}\n\n${varianta.genereaza(campuri, false)}`;
+
+  const ultimaZi = varianta.id === "cu_preaviz" ? ultimaZiPreaviz(campuri.dataDepunere, campuri.zile) : null;
+  const etichetaDepunere = varianta.etichetaDataDepunere ?? "Data depunerii";
 
   const seteaza = (cheie: keyof CampuriCerere, valoare: string) => {
     setCampuri((prev) => ({ ...prev, [cheie]: valoare }));
@@ -227,6 +232,21 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                 />
               </div>
 
+              {varianta.campuriExtra?.map((x) => (
+                <div key={x.cheie}>
+                  <label htmlFor={`cerere-${x.cheie}`} className={fieldLabel}>{x.eticheta}</label>
+                  <input
+                    id={`cerere-${x.cheie}`}
+                    type="text"
+                    autoComplete="off"
+                    placeholder={x.placeholder}
+                    value={campuri[x.cheie] ?? ""}
+                    onChange={(e) => seteaza(x.cheie, e.target.value)}
+                    className={inputBox}
+                  />
+                </div>
+              ))}
+
               {/* `items-end`: toate căsuțele de pe același rând rămân aliniate exact pe aceeași linie */}
               <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
                 <div>
@@ -257,7 +277,7 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                   </div>
                 ) : (
                   <div>
-                    <label htmlFor="cerere-data-depunere" className={fieldLabel}>Data depunerii</label>
+                    <label htmlFor="cerere-data-depunere" className={fieldLabel}>{etichetaDepunere}</label>
                     <input
                       id="cerere-data-depunere"
                       type="text"
@@ -302,7 +322,7 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                     </div>
                   ) : varianta.etichetaDataSfarsit ? (
                     <div>
-                      <label htmlFor="cerere-data-depunere" className={fieldLabel}>Data depunerii</label>
+                      <label htmlFor="cerere-data-depunere" className={fieldLabel}>{etichetaDepunere}</label>
                       <input
                         id="cerere-data-depunere"
                         type="text"
@@ -317,9 +337,17 @@ export default function GeneratorCerere({ tip }: { tip: "demisie" | "concediu" }
                 </div>
               )}
 
+              {ultimaZi && (
+                <p className="rounded border border-stone-200 bg-canvas px-3 py-2.5 text-sm text-stone-700" aria-live="polite">
+                  Cu {campuri.zile || "20"} de zile de preaviz, ultima zi lucrată e{" "}
+                  <strong className="font-semibold text-stone-900 tabular-nums">{ultimaZi}</strong>. Weekendurile și
+                  sărbătorile legale nu se numără.
+                </p>
+              )}
+
               {varianta.cuAnConcediu && varianta.etichetaDataSfarsit && (
                 <div>
-                  <label htmlFor="cerere-data-depunere" className={fieldLabel}>Data depunerii</label>
+                  <label htmlFor="cerere-data-depunere" className={fieldLabel}>{etichetaDepunere}</label>
                   <input
                     id="cerere-data-depunere"
                     type="text"

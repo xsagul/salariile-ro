@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CampData from "@/app/components/CampData";
 import FeedbackContextual from "@/app/components/FeedbackContextual";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
 import { SPATIU_JOS } from "@/app/components/ui";
@@ -8,8 +9,6 @@ import {
   STAGIU_COMPLET_PENSIE_ANI,
   STAGIU_MINIM_PENSIE_ANI,
   calculeazaVechime,
-  formateazaDataRo,
-  isoLaDataRo,
   parseazaDataRoLaIso,
   type PerioadaMunca,
   type RezultatVechime,
@@ -22,20 +21,30 @@ const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 const colHeader = "mb-4 border-b border-stone-200 pb-2 text-lg font-medium text-stone-900";
 const tabelRezultat = "w-full table-fixed border-collapse text-sm tabular-nums text-stone-700";
 const celulaIndicator = "border-b border-r border-stone-300 px-3 py-3 text-left";
-const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right whitespace-nowrap";
+const celulaSuma = "border-b border-stone-300 px-3 py-3 text-right";
 
 type RezultatAfisat = {
   rezultat: RezultatVechime;
   key: string;
 };
 
+/** „12 ani”, „1 lună”, „20 de zile”; gol la zero. */
+function numar(n: number, unu: string, multe: string): string {
+  if (n === 0) return "";
+  if (n === 1) return `1 ${unu}`;
+  const rest = n % 100;
+  return `${fmt(n)}${n >= 20 && (rest === 0 || rest >= 20) ? " de" : ""} ${multe}`;
+}
+
+function formatVechime(r: RezultatVechime): string {
+  return [numar(r.ani, "an", "ani"), numar(r.luni, "lună", "luni"), numar(r.zile, "zi", "zile")].filter(Boolean).join(", ") || "0 zile";
+}
+
 function formatLuniInAni(luniTotale: number): string {
-  if (luniTotale <= 0) return "Îndeplinit";
+  if (luniTotale <= 0) return "îndeplinit";
   const ani = Math.floor(luniTotale / 12);
   const luni = luniTotale % 12;
-  if (ani === 0) return `− ${luni} ${luni === 1 ? "lună" : "luni"}`;
-  if (luni === 0) return `− ${ani} ${ani === 1 ? "an" : "ani"}`;
-  return `− ${ani}a ${luni}l`;
+  return `mai ai ${[numar(ani, "an", "ani"), numar(luni, "lună", "luni")].filter(Boolean).join(" și ")}`;
 }
 
 function astaziRo(): string {
@@ -45,110 +54,14 @@ function astaziRo(): string {
   return `${zi}.${luna}.${d.getFullYear()}`;
 }
 
-function IconCalendar() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-  );
-}
-
-/**
- * Câmp hibrid de dată (Varianta 3): tastare rapidă numerică auto-formatată ZZ.LL.AAAA
- * + iconiță discretă de calendar (44×44 px) care deschide selectorul nativ pe mobil și PC
- * fără bug-ul de overflow al lui <input type="date"> pe iOS.
- */
-function CampData({
-  id,
-  eticheta,
-  valoare,
-  invalid,
-  onChange,
-  actiuneDreapta,
-}: {
-  id: string;
-  eticheta: string;
-  valoare: string;
-  invalid: boolean;
-  onChange: (valoareNoua: string) => void;
-  actiuneDreapta?: React.ReactNode;
-}) {
-  const isoValid = parseazaDataRoLaIso(valoare) ?? "";
-
-  return (
-    <div className="min-w-0">
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-medium text-stone-600">
-          {eticheta}
-        </label>
-        {actiuneDreapta}
-      </div>
-      <div
-        className={`flex min-h-11 min-w-0 overflow-hidden rounded border bg-surface transition focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)] ${
-          invalid ? "border-stone-500" : "border-stone-300 focus-within:border-stone-400"
-        }`}
-      >
-        <input
-          id={id}
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          enterKeyHint="next"
-          maxLength={10}
-          placeholder="ZZ.LL.AAAA"
-          aria-invalid={invalid}
-          value={valoare}
-          onChange={(e) => onChange(formateazaDataRo(e.target.value))}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 placeholder:text-stone-400 outline-none sm:text-sm"
-        />
-        <div
-          className="relative flex w-11 shrink-0 items-center justify-center overflow-hidden border-l border-stone-200 text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900"
-          title="Alege din calendar"
-        >
-          <IconCalendar />
-          <input
-            type="date"
-            tabIndex={-1}
-            value={isoValid}
-            aria-label={`Alege data „${eticheta}” din calendar`}
-            onClick={(e) => {
-              try {
-                (e.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
-              } catch {
-                // Unele browsere mobile deschid selectorul nativ automat fără showPicker().
-              }
-            }}
-            onChange={(e) => {
-              const ro = isoLaDataRo(e.target.value);
-              if (ro) onChange(ro);
-            }}
-            className="absolute inset-0 h-full w-full cursor-pointer opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function CalculatorVechimeMunca() {
   const [perioade, setPerioade] = useState<PerioadaMunca[]>([{ deLa: "", panaLa: "" }]);
   const [eroare, setEroare] = useState(false);
+  const [deScazut, setDeScazut] = useState("");
+  const [avansat, setAvansat] = useState(false);
   const [rezAfisat, setRezAfisat] = useState<RezultatAfisat | null>(null);
 
-  const cheieCurenta = JSON.stringify(perioade);
+  const cheieCurenta = JSON.stringify([perioade, deScazut]);
   const stale = rezAfisat !== null && rezAfisat.key !== cheieCurenta;
   const r = rezAfisat?.rezultat;
 
@@ -170,7 +83,7 @@ export default function CalculatorVechimeMunca() {
       deLa: parseazaDataRoLaIso(p.deLa) ?? "",
       panaLa: parseazaDataRoLaIso(p.panaLa) ?? "",
     }));
-    const rez = calculeazaVechime(perioadeIso);
+    const rez = calculeazaVechime(perioadeIso, Number(deScazut) || 0);
     if (!rez || rez.perioadeValide === 0) {
       setEroare(true);
       return;
@@ -245,7 +158,7 @@ export default function CalculatorVechimeMunca() {
 
           {eroare && (
             <p role="alert" className="mb-4 text-xs font-medium text-stone-900">
-              Completează cel puțin o perioadă validă în format ZZ.LL.AAAA (data de început înainte de data de sfârșit).
+              Scrie cel puțin o perioadă întreagă, ca 01.09.2015 – 31.12.2026.
             </p>
           )}
 
@@ -254,8 +167,40 @@ export default function CalculatorVechimeMunca() {
             onClick={adaugaPerioada}
             className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
           >
-            + Adaugă încă o perioadă
+            + Adaugă încă un loc de muncă
           </button>
+
+          <button
+            type="button"
+            aria-expanded={avansat}
+            aria-controls="vech-scazut"
+            onClick={() => {
+              if (avansat) setDeScazut("");
+              setAvansat(!avansat);
+            }}
+            className="mb-5 flex min-h-11 w-full items-center justify-center rounded border border-dashed border-stone-300 px-4 text-xs font-medium text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-700"
+          >
+            {avansat ? "▲ Ascunde" : "▼ Ai avut concediu fără plată sau absențe?"}
+          </button>
+          {avansat && (
+            <div id="vech-scazut" className="mb-5 min-w-0">
+              <label htmlFor="vech-zile-scazut" className="mb-2 block text-xs font-medium text-stone-600">Zile de scăzut, în calendar</label>
+              <div className="flex min-w-0 overflow-hidden rounded border border-stone-300 bg-surface transition focus-within:border-stone-400 focus-within:shadow-[0_0_6px_rgba(28,25,23,0.12)]">
+                <input
+                  id="vech-zile-scazut"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={deScazut}
+                  placeholder="ex: 30"
+                  onChange={(e) => setDeScazut(e.target.value.replace(/\D/g, "").slice(0, 4))}
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base tabular-nums text-stone-900 outline-none"
+                />
+                <span className="flex shrink-0 items-center whitespace-nowrap border-l border-stone-200 px-3 text-xs font-medium text-stone-600">zile</span>
+              </div>
+              <p className="mt-1.5 text-xs text-stone-600">Zilele fără plată nu intră la vechime, cu excepția celor pentru formare profesională.</p>
+            </div>
+          )}
 
           <button
             type="submit"
@@ -282,7 +227,7 @@ export default function CalculatorVechimeMunca() {
           <div aria-hidden={!r} className={stale ? "opacity-50 transition-opacity" : "transition-opacity"}>
             <div className="overflow-hidden rounded border border-stone-300">
               <table aria-label="Rezultat calcul vechime în muncă" className={tabelRezultat}>
-                <colgroup><col /><col className="w-36 sm:w-44" /></colgroup>
+                <colgroup><col /><col className="w-[56%] sm:w-1/2" /></colgroup>
                 <thead>
                   <tr className="bg-canvas">
                     <th scope="col" className={`${celulaIndicator} font-medium`}>Indicator</th>
@@ -292,24 +237,24 @@ export default function CalculatorVechimeMunca() {
                 <tbody>
                   <tr className="bg-stone-900 font-bold text-white">
                     <th scope="row" className="border-r border-stone-600 px-3 py-3 text-left">Vechime totală</th>
-                    <td className="px-3 py-3 text-right whitespace-nowrap">
-                      {r ? <span className="marcaj">{r.ani}a {r.luni}l {r.zile}z</span> : "—"}
+                    <td className="px-3 py-3 text-right">
+                      {r ? <span className="marcaj">{formatVechime(r)}</span> : "—"}
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Gradație la stat</th>
-                    <td className={celulaSuma}>{r ? `Gr. ${r.gradatie.gradatie} (${r.gradatie.sporCumulat})` : "—"}</td>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Spor de vechime la stat</th>
+                    <td className={celulaSuma}>{r ? (r.gradatie.gradatie === 0 ? "încă niciuna" : `gradația ${r.gradatie.gradatie} (${r.gradatie.sporCumulat})`) : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Stagiu minim pensie ({STAGIU_MINIM_PENSIE_ANI} ani)</th>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Pentru pensie, minimul de {STAGIU_MINIM_PENSIE_ANI} ani</th>
                     <td className={celulaSuma}>{r ? formatLuniInAni(r.luniRamaseStagiuMinimPensie) : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} font-normal`}>Stagiu complet pensie ({STAGIU_COMPLET_PENSIE_ANI} ani)</th>
+                    <th scope="row" className={`${celulaIndicator} font-normal`}>Pentru pensie întreagă, {STAGIU_COMPLET_PENSIE_ANI} de ani</th>
                     <td className={celulaSuma}>{r ? formatLuniInAni(r.luniRamaseStagiuCompletPensie) : "—"}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={`${celulaIndicator} border-b-0 font-normal`}>Cotă ajutor de șomaj</th>
+                    <th scope="row" className={`${celulaIndicator} border-b-0 font-normal`}>Adaos la șomaj</th>
                     <td className={`${celulaSuma} border-b-0`}>{r ? `${r.cotaSomajProcent}%` : "—"}</td>
                   </tr>
                 </tbody>
@@ -320,11 +265,12 @@ export default function CalculatorVechimeMunca() {
               <details className="mt-3 text-sm text-stone-600">
                 <summary className="min-h-11 cursor-pointer py-3 font-medium text-stone-900">Detalii de calcul</summary>
                 <p className="mb-2">
-                  Total exact: <strong className="font-medium text-stone-900">{r.ani} ani, {r.luni} luni și {r.zile} zile</strong> ({fmt(r.zileTotale)} zile calendaristice din {r.perioadeValide} {r.perioadeValide === 1 ? "perioadă" : "perioade"}).
+                  Am adunat {numar(r.zileTotale, "zi", "zile")} din {numar(r.perioadeValide, "perioadă", "perioade")}.
+                  {r.zileScazute > 0 && ` Am scăzut ${numar(r.zileScazute, "zi", "zile")} fără plată.`}
                 </p>
                 {r.zileSuprapuseEliminate > 0 && (
                   <p className="mb-2">
-                    Au fost eliminate {fmt(r.zileSuprapuseEliminate)} zile suprapuse între contracte simultane.
+                    {numar(r.zileSuprapuseEliminate, "zi suprapusă", "zile suprapuse")} între contracte s-au numărat o singură dată.
                   </p>
                 )}
                 <p>

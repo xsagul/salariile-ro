@@ -27,6 +27,8 @@ export type RezultatVechime = {
   zileTotale: number;
   perioadeValide: number;
   zileSuprapuseEliminate: number;
+  /** Concediu fără plată și absențe nemotivate, scoase din total (Codul Muncii, art. 16). */
+  zileScazute: number;
   gradatie: GradatieVechime;
   luniRamaseStagiuMinimPensie: number;
   luniRamaseStagiuCompletPensie: number;
@@ -125,7 +127,7 @@ function diferentaCalendaristicaInclusiva(startMs: number, endMs: number): { ani
   return { ani, luni, zile };
 }
 
-export function calculeazaVechime(perioade: readonly PerioadaMunca[]): RezultatVechime | null {
+export function calculeazaVechime(perioade: readonly PerioadaMunca[], zileDeScazut = 0): RezultatVechime | null {
   const intervale: { start: number; end: number }[] = [];
   let zileBruteInsummate = 0;
 
@@ -175,6 +177,16 @@ export function calculeazaVechime(perioade: readonly PerioadaMunca[]): RezultatV
     totalLuni = totalLuni % 12;
   }
 
+  // Zilele fără plată și absențele se scad cu aceeași convenție: 30 de zile = o lună.
+  const inZile = totalAni * 360 + totalLuni * 30 + totalZile;
+  const zileScazute = Math.min(inZile, Math.max(0, Math.round(zileDeScazut) || 0));
+  if (zileScazute > 0) {
+    const ramas = inZile - zileScazute;
+    totalAni = Math.floor(ramas / 360);
+    totalLuni = Math.floor((ramas % 360) / 30);
+    totalZile = ramas % 30;
+  }
+
   const luniTotaleImplinite = totalAni * 12 + totalLuni;
 
   return {
@@ -184,6 +196,7 @@ export function calculeazaVechime(perioade: readonly PerioadaMunca[]): RezultatV
     zileTotale,
     perioadeValide: intervale.length,
     zileSuprapuseEliminate: Math.max(0, zileBruteInsummate - zileTotale),
+    zileScazute,
     gradatie: gradatiePentruAni(totalAni),
     luniRamaseStagiuMinimPensie: Math.max(0, STAGIU_MINIM_PENSIE_ANI * 12 - luniTotaleImplinite),
     luniRamaseStagiuCompletPensie: Math.max(0, STAGIU_COMPLET_PENSIE_ANI * 12 - luniTotaleImplinite),
