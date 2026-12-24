@@ -60,7 +60,7 @@ O regulă ușor de ținut minte: **brutul e cam de 1,7 ori netul.** Cum se ajung
 
 ## Ce înseamnă pentru negociere
 
-**Gândește în lei, nu în euro.** Cursul se mișcă, salariul tău nu. Dacă negociezi „1.000 de euro”, cere ca suma să fie scrisă în contract în lei, ca brut, și verifică ce net îți aduce.
+**Gândește în lei, nu în euro.** Cursul se mișcă, salariul tău nu. Dacă negociezi „1.000 de euro”, stabiliți suma în lei și verifică ce net îți aduce.
 
 **Compară cu piața de acum, nu cu cea de acum cinci ani.** Ce suna a ofertă bună în 2020 poate fi azi sub ce se plătește pentru postul tău.
 

@@ -154,9 +154,6 @@ const NET_IN_BRUT = [3000, 3500, 4000, 4500, 5000, 6000, 8000, 10000].map((net) 
   if (!rez || rez.netBani !== net) throw new Error(`Calcul invers invalid pentru ${net} lei net.`);
   return { net, brut, cost: rez.costTotal };
 });
-// Peste acest net nu mai există deducere personală, deci netul e mereu 58,5% din brut.
-const PRAG_NET = calculStandard(PLAFON_DEDUCERE)!.netBani;
-const EXEMPLU_NET = NET_IN_BRUT.find((x) => x.net === 4500)!;
 
 const calculeBrutPopulare = [4325, 5000, 7000, 10000, 20000] as const;
 const paragraf = `${SPATIU_PARAGRAF} text-base leading-normal tracking-[-0.01em] text-stone-600 last:mb-0`;
@@ -238,50 +235,31 @@ export default function Page() {
 
             </div>
 
-            {/* Rândul 2 – calculul invers, pentru cine negociază pe net */}
-            <div className="md:grid md:grid-cols-5 md:gap-6">
-              <div className="md:col-span-3">
-                <h2 className={`${SUB_TITLU_SECTIUNE} ${TITLU_SECTIUNE}`}>Ce salariu brut îți trebuie pentru netul dorit</h2>
-                <TabelArticol numeric>
-                  <thead>
-                    <tr>
-                      <th scope="col">Net în mână</th>
-                      <th scope="col">Salariu brut</th>
-                      <th scope="col">Cost firmă</th>
+            {/* Rândul 2 – calculul invers, doar tabelul, pe toată lățimea. Formula e deja deasupra:
+                proprietarul a scos caseta care o repeta (24 decembrie 2026). */}
+            <div>
+              <h2 className={`${SUB_TITLU_SECTIUNE} ${TITLU_SECTIUNE}`}>Ce salariu brut îți trebuie pentru netul dorit</h2>
+              <TabelArticol numeric>
+                <thead>
+                  <tr>
+                    <th scope="col">Net în mână</th>
+                    <th scope="col">Salariu brut</th>
+                    <th scope="col">Cost firmă</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {NET_IN_BRUT.map(({ net, brut, cost }) => (
+                    <tr key={net}>
+                      <th scope="row">{lei(net)}&nbsp;lei</th>
+                      <td><strong>{lei(brut)}&nbsp;lei</strong></td>
+                      <td>{lei(cost)}&nbsp;lei</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {NET_IN_BRUT.map(({ net, brut, cost }) => (
-                      <tr key={net}>
-                        <th scope="row">{lei(net)}&nbsp;lei</th>
-                        <td><strong>{lei(brut)}&nbsp;lei</strong></td>
-                        <td>{lei(cost)}&nbsp;lei</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </TabelArticol>
-                <p className="text-xs text-stone-600">
-                  La locul de muncă de bază, fără tichete și fără persoane în întreținere.
-                </p>
-              </div>
-
-              <aside className="mt-8 md:col-span-2 md:mt-0 md:self-start">
-                <div className="flex h-full flex-col rounded-md border border-stone-200 bg-surface p-4 shadow-soft sm:p-6">
-                  <h3 className="text-base font-bold tracking-[-0.01em] text-stone-900">Cum afli brutul din net</h3>
-                  <p className="mt-2 text-sm text-stone-600">
-                    Peste {lei(PRAG_NET)} de lei net, împarți netul la 0,585. De exemplu, {lei(EXEMPLU_NET.net)} ÷ 0,585
-                    dă {lei(EXEMPLU_NET.brut)} lei brut.
-                  </p>
-                  <p className="mt-2 text-sm text-stone-600">
-                    Sub acest prag, deducerea personală scade impozitul, așa că îți trebuie un brut mai mic decât dă
-                    împărțirea. Alege „Net → brut” în calculator și îl afli exact.
-                  </p>
-                  <p className="mt-2 text-sm text-stone-600">
-                    Când negociezi pe net, cere ca în contract să fie trecut brutul. Dacă se schimbă taxele, netul se
-                    schimbă, dar brutul rămâne cel semnat.
-                  </p>
-                </div>
-              </aside>
+                  ))}
+                </tbody>
+              </TabelArticol>
+              <p className="text-xs text-stone-600">
+                La locul de muncă de bază, fără tichete și fără persoane în întreținere.
+              </p>
             </div>
 
             <Reclama plasare="continut_jos" format="lat" />

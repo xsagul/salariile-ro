@@ -243,7 +243,7 @@ function observatieBrut(v: number): React.ReactNode {
   return <>Peste {fmt(PLAFON_DEDUCERE)} lei brut nu mai există deducere personală, așa că netul e mereu 58,5% din brut, oricât de mare ar fi salariul. Doar tichetele sau o scutire de impozit îl mai schimbă.</>;
 }
 
-function observatieNet(v: number): React.ReactNode {
+function observatieNet(v: number, brut: number): React.ReactNode {
   const netMinim = REZULTAT_MINIM_CURENT?.net ?? 0;
   if (v === NET_MINIM_S1_2026) {
     return <>Acesta a fost netul la salariul minim până la 30 iunie 2026. Calculul folosește regulile de atunci, cu o facilitate de 300 lei netaxați.</>;
@@ -254,7 +254,10 @@ function observatieNet(v: number): React.ReactNode {
   if (v === netMinim) {
     return <>E netul de la <Link href="/salariu-minim">salariul minim</Link> din 1 iulie 2026.</>;
   }
-  return <>Când negociezi pe net, cere ca în contract să fie trecut brutul. Taxele se pot schimba, iar atunci netul se schimbă odată cu ele. Brutul din contract rămâne.</>;
+  if (brut <= PLAFON_DEDUCERE) {
+    return <>Sub {fmt(PLAFON_DEDUCERE)} lei brut primești <Link href="/deducere-personala-2026">deducerea personală</Link>. Cu persoane în întreținere, e mai mare, deci îți trebuie un brut mai mic pentru același net.</>;
+  }
+  return <>Peste {fmt(PLAFON_DEDUCERE)} lei brut nu mai există deducere personală, așa că netul e mereu 58,5% din brut.</>;
 }
 
 // ─── Formula cu cifrele acestei pagini ───────────────────────────────────────
@@ -325,7 +328,7 @@ export default async function CalculatorDinamic({ params }: Props) {
     descriereSeo(date)
   );
 
-  const observatie = isNetDinBrut ? observatieBrut(cifraNum) : observatieNet(cifraNum);
+  const observatie = isNetDinBrut ? observatieBrut(cifraNum) : observatieNet(cifraNum, brutEfectiv);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

@@ -6765,6 +6765,8 @@ din AdSense pe termen lung (reclame, SEO, design, conținut, pagini noi sau ște
   salariu brut”, 5.669 din 5.670 de afișări sunt ale homepage-ului (poziția 3,5); la „calculator salariu net”, toate
   53.251 (poziția 2,2). **Nu face pagină separată pentru brut sau net.** Homepage-ul are acum un tabel net → brut
   (3.000–10.000 lei), cu cifrele din motor.
+  Fără casetă explicativă lângă el: proprietarul a scos-o, fiindcă formula e deja mai sus, iar în contract se trece
+  oricum brutul. Din același motiv, „cere ca în contract să fie trecut brutul” a dispărut de pe `/calculator/*`.
 - **Paginile pe sume `/calculator/*`** au trecut pe 2027 (titlu, descriere, text), în afara celor cu minimul din
   semestrul I 2026. Erau 108.663 de afișări în 90 de zile, cu CTR 0,2%.
 - **`/noutati/tichete-de-masa-2026`:** titlu pe 2027 și tabel pe ianuarie–martie 2027 (18, 20 și 23 de zile × 45 lei).
