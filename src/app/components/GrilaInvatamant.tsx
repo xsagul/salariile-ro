@@ -10,7 +10,7 @@ export default function GrilaInvatamant() {
     <section id="grila-salarizare" className={`rule-t bg-canvas ${SPATIU_SECTIUNE}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <GrilaPagina continut={<>
-        <h2 className={TITLU_SECTIUNE}>Grila de salarizare în învățământ: tabel pentru 2026</h2>
+        <h2 className={TITLU_SECTIUNE}>Grila de salarizare în învățământ: tabel pentru 2027</h2>
         <p className="mt-3 text-stone-600">
           Toate cele {GRILA.length} de rânduri ale grilei pentru cadrele didactice din
           învățământul preuniversitar. Sumele sunt brute și reprezintă salariul de pornire, înainte
@@ -44,7 +44,8 @@ export default function GrilaInvatamant() {
         </div>
         <p className="mt-4 text-xs text-stone-600">
           Sursă: <a className="underline" href={SURSA_GRILA.url}>Legea-cadru 153/2017, anexa I</a>, coloana
-          din iunie 2024, rămasă în plată.
+          din iunie 2024, rămasă în plată și în 2027 prin{" "}
+          <a className="underline" href="https://legislatie.just.ro/Public/DetaliiDocument/317336">OUG 54/2026</a>, art. 34.
         </p>
         </>}
         companion={

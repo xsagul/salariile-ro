@@ -36,7 +36,7 @@ import {
   NIVELURI,
   GRADATII,
   MAJORARI,
-  INDEMNIZATIE_DOCTORAT_2026,
+  INDEMNIZATIE_DOCTORAT,
   SURSA_GRILA,
   type Grup,
   type Grad,
@@ -287,7 +287,7 @@ export default function CalculatorInvatamant() {
                 ))}
               <Toggle
                 label="Titlu științific de doctor"
-                hint={`${INDEMNIZATIE_DOCTORAT_2026} lei brut · OUG 7/2026`}
+                hint={`${INDEMNIZATIE_DOCTORAT} lei brut · OUG 54/2026`}
                 checked={doctorat}
                 onChange={(v) => { setDoctorat(v); sterge(); }}
               />
@@ -387,7 +387,8 @@ export default function CalculatorInvatamant() {
                 <p className="mb-2">
                   Coloana folosită este cea din <strong className="text-stone-900">iunie 2024</strong>, pentru că
                   salariile de bază din sectorul public s-au menținut prin lege: în 2025 la nivelul lunii
-                  decembrie 2024, iar în 2026 la nivelul lunii decembrie 2025.
+                  decembrie 2024, în 2026 la nivelul lunii decembrie 2025, iar în 2027 la nivelul lunii
+                  decembrie 2026.
                 </p>
                 <p className="mb-2">
                   Rezultatul este salariul de bază plus majorările bifate. Nu include sporuri de condiții

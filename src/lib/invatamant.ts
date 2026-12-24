@@ -10,11 +10,12 @@
 // mai mare.
 //
 // Ce coloana e in plata azi. Anexa are doua coloane, ianuarie 2024 si iunie
-// 2024. Cea in plata in 2026 e iunie 2024, prin lantul de mentinere verificat
+// 2024. Cea in plata in 2027 e iunie 2024, prin lantul de mentinere verificat
 // in textul consolidat:
 //   - in anul 2025, de la 1 ianuarie, cuantumul brut al salariilor de baza se
 //     mentine la nivelul lunii decembrie 2024;
-//   - in anul 2026, de la 1 ianuarie, se mentine la nivelul lunii decembrie 2025.
+//   - in anul 2026, de la 1 ianuarie, se mentine la nivelul lunii decembrie 2025;
+//   - in anul 2027, la nivelul lunii decembrie 2026 (OUG 54/2026, art. 34; sporurile, art. 35).
 //
 // ATENTIE la doua feluri de vechime, usor de confundat:
 //   - `vechimeInvatamant` — selecteaza RANDUL din grila (e in tabel);
@@ -68,7 +69,7 @@ export const COLOANA_IN_PLATA = "iun2024" as const;
 import {
   aplicaGradatia,
   gradatiaDupaVechime,
-  INDEMNIZATIE_DOCTORAT_2026,
+  INDEMNIZATIE_DOCTORAT,
   TEMEI_DOCTORAT,
   INDEMNIZATIE_HRANA,
   PLAFON_HRANA_NET,
@@ -81,7 +82,7 @@ export {
   GRADATII,
   gradatiaDupaVechime,
   aplicaGradatia,
-  INDEMNIZATIE_DOCTORAT_2026,
+  INDEMNIZATIE_DOCTORAT,
   TEMEI_DOCTORAT,
   INDEMNIZATIE_HRANA,
   PLAFON_HRANA_NET,
@@ -183,10 +184,10 @@ export function calculeazaInvatamant(input: IntrareInvatamant): RezultatInvatama
   if (input.doctorat) {
     linii.push({
       eticheta: "Indemnizație titlu științific de doctor",
-      suma: INDEMNIZATIE_DOCTORAT_2026,
+      suma: INDEMNIZATIE_DOCTORAT,
       temei: TEMEI_DOCTORAT,
     });
-    total += INDEMNIZATIE_DOCTORAT_2026;
+    total += INDEMNIZATIE_DOCTORAT;
   }
 
   return { salariuGrila, gradatie, salariuDeBaza, linii, brutTotal: total, rand };
@@ -504,8 +505,8 @@ export function calculeazaConducereComplet(input: {
   let total = baza.salariu;
 
   if (input.doctorat) {
-    linii.push({ eticheta: "Indemnizație titlu științific de doctor", suma: INDEMNIZATIE_DOCTORAT_2026, temei: TEMEI_DOCTORAT });
-    total += INDEMNIZATIE_DOCTORAT_2026;
+    linii.push({ eticheta: "Indemnizație titlu științific de doctor", suma: INDEMNIZATIE_DOCTORAT, temei: TEMEI_DOCTORAT });
+    total += INDEMNIZATIE_DOCTORAT;
   }
 
   const netBaza = netulFunctieiDeBaza(baza.salariu);

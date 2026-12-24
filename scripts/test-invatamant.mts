@@ -16,7 +16,7 @@ const {
   calculeazaInvatamant,
   functiiDisponibile,
   vechimiPentruFunctie,
-  INDEMNIZATIE_DOCTORAT_2026,
+  INDEMNIZATIE_DOCTORAT,
   SURSA_GRILA,
 } = (await import(modulPath)) as typeof import("../src/lib/invatamant");
 
@@ -120,8 +120,8 @@ ok("doctoratul e suma fixa, nu procent", () => {
     functie: 1, vechimeInvatamant: "peste 25 ani", aniMunca: 30, doctorat: true,
   });
   assert.ok(r);
-  assert.equal(r.linii.at(-1)!.suma, INDEMNIZATIE_DOCTORAT_2026);
-  assert.equal(INDEMNIZATIE_DOCTORAT_2026, 500);
+  assert.equal(r.linii.at(-1)!.suma, INDEMNIZATIE_DOCTORAT);
+  assert.equal(INDEMNIZATIE_DOCTORAT, 500);
 });
 
 ok("debutant fara vechime ramane la valoarea din grila", () => {

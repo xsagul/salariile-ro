@@ -23,7 +23,7 @@ const {
 } = (await import(modulPath)) as typeof import("../src/lib/sanatate");
 
 const legePath = "../src/lib/lege153.ts";
-const { aplicaGradatia, gradatiaDupaVechime, INDEMNIZATIE_HRANA, PLAFON_HRANA_NET, INDEMNIZATIE_DOCTORAT_2026 } =
+const { aplicaGradatia, gradatiaDupaVechime, INDEMNIZATIE_HRANA, PLAFON_HRANA_NET, INDEMNIZATIE_DOCTORAT } =
   (await import(legePath)) as typeof import("../src/lib/lege153");
 
 let n = 0;
@@ -155,7 +155,7 @@ ok("bifa de doctorat adauga exact suma fixa", () => {
   const fara = calculeazaSanatate({ slug: "medic", treapta: "Medic primar", gradatie: 0 });
   const cu = calculeazaSanatate({ slug: "medic", treapta: "Medic primar", gradatie: 0, doctorat: true });
   assert.ok(fara && cu);
-  assert.equal(cu.brutTotal - fara.brutTotal, INDEMNIZATIE_DOCTORAT_2026);
+  assert.equal(cu.brutTotal - fara.brutTotal, INDEMNIZATIE_DOCTORAT);
 });
 
 console.log("\nNetul");

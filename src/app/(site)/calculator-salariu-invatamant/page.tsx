@@ -16,9 +16,9 @@ import GrilaInvatamant from "@/app/components/GrilaInvatamant";
 import { GRADATII, calculeazaInvatamantComplet, MAJORARI } from "@/lib/invatamant";
 import { TABEL_STANDARD } from "@/app/components/TabelArticol";
 
-const TITLU = "Calculator Salarii Învățământ 2026 - Vezi net și grilă";
+const TITLU = "Calculator Salarii Învățământ 2027 - Vezi net și grilă";
 const DESC =
-  "Calculator salariu învățământ 2026 cu gradație, dirigenție și net. Consultă grila de salarizare pe funcții, studii și vechime sau descarcă tabelul CSV.";
+  "Calculator salariu învățământ 2027 cu gradație, dirigenție și net. Consultă grila de salarizare pe funcții, studii și vechime sau descarcă tabelul CSV.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -49,7 +49,7 @@ const aprox = (n: number) => fmt(Math.round(n / 10) * 10);
 
 const FAQ = [
   {
-    q: "Ce salariu are un profesor în 2026?",
+    q: "Ce salariu are un profesor în 2027?",
     a: `Depinde de grad și de vechime. Un profesor debutant cu studii superioare ia în mână cam ${aprox(DEBUTANT.net)} de lei, iar unul cu gradul I și peste 25 de ani de vechime, cam ${aprox(VARF.net)}. Dirigenția adaugă ${cota("dirigentie")}% la salariul de bază.`,
   },
   {
@@ -66,7 +66,7 @@ const FAQ = [
   },
   {
     q: "De ce grila în plată e cea din 2024?",
-    a: "Pentru că salariile de bază din sectorul public au fost înghețate prin lege, în 2025 și din nou în 2026. Coloana din iunie 2024 a anexei a rămas cea după care se plătește.",
+    a: "Pentru că salariile de bază din sectorul public au fost înghețate prin lege în 2025, în 2026 și din nou în 2027. Coloana din iunie 2024 a anexei a rămas cea după care se plătește.",
   },
   {
     q: "Grila arată salariul brut sau net?",
@@ -127,7 +127,7 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator salariu învățământ" }]} />
-        <H1>Calculator salariu învățământ 2026</H1>
+        <H1>Calculator salariu învățământ 2027</H1>
         <Lead>
           Alegi funcția, gradul și vechimea, iar calculatorul îți arată cât primești în mână, după
           grila în vigoare.

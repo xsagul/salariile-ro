@@ -27,7 +27,7 @@ import {
   type MeserieSanatate,
   type RezultatSanatate,
 } from "@/lib/sanatate-calcul";
-import { GRADATII, INDEMNIZATIE_DOCTORAT_2026, type NivelGradatie } from "@/lib/lege153";
+import { GRADATII, INDEMNIZATIE_DOCTORAT, type NivelGradatie } from "@/lib/lege153";
 import { deruleazaLaRezultat } from "@/lib/deruleaza-la-rezultat";
 import { masoaraCalcul } from "@/lib/analytics";
 import IconCalculeaza from "@/app/components/IconCalculeaza";
@@ -166,7 +166,7 @@ export default function CalculatorSanatate({ meserii }: { meserii: MeserieSanata
           <div className="border-t border-stone-200 pt-4">
             <Toggle
               label="Titlu științific de doctor"
-              hint={`${fmt(INDEMNIZATIE_DOCTORAT_2026)} lei lunar, dacă lucrezi în domeniul titlului.`}
+              hint={`${fmt(INDEMNIZATIE_DOCTORAT)} lei lunar, dacă lucrezi în domeniul titlului.`}
               checked={doctorat}
               onChange={(v) => {
                 setDoctorat(v);

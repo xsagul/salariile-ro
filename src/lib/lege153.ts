@@ -75,11 +75,11 @@ export const TEMEI_GRADATIE = "Legea 153/2017, art. 10 alin. (4)";
 // pornita din oficiu.
 //
 // Cuantumul din art. 14 e 50% din salariul minim brut, dar el e inghetat prin
-// legile anuale de consolidare fiscala; suma efectiv platita in 2026 e cea de
-// mai jos.
+// legile anuale de consolidare fiscala; suma platita in 2026 (OUG 7/2026, art. LIV
+// alin. (1)) si in 2027 (OUG 54/2026, art. 37 alin. (7)) e cea de mai jos.
 
-export const INDEMNIZATIE_DOCTORAT_2026 = 500;
-export const TEMEI_DOCTORAT = "OUG 7/2026, art. LIV alin. (1)";
+export const INDEMNIZATIE_DOCTORAT = 500;
+export const TEMEI_DOCTORAT = "OUG 54/2026, art. 37 alin. (7)";
 export const CONDITII_DOCTORAT =
   "Se acordă numai dacă activitatea se desfășoară în domeniul titlului și fișa postului prevede atribuții obiective și cuantificabile (art. 14 alin. (1)).";
 

@@ -14,7 +14,7 @@ import { calculeaza, calculStandard, type Rezultat } from "@/lib/fiscal";
 import {
   aplicaGradatia,
   gradatiaDupaVechime,
-  INDEMNIZATIE_DOCTORAT_2026,
+  INDEMNIZATIE_DOCTORAT,
   INDEMNIZATIE_HRANA,
   PLAFON_HRANA_NET,
   TEMEI_DOCTORAT,
@@ -87,10 +87,10 @@ export function calculeazaPentruMeserie(
   if (input.doctorat) {
     linii.push({
       eticheta: "Indemnizație titlu științific de doctor",
-      suma: INDEMNIZATIE_DOCTORAT_2026,
+      suma: INDEMNIZATIE_DOCTORAT,
       temei: TEMEI_DOCTORAT,
     });
-    total += INDEMNIZATIE_DOCTORAT_2026;
+    total += INDEMNIZATIE_DOCTORAT;
   }
 
   // Plafonul se raporteaza la netul salariului de baza, nu la netul final —

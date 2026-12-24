@@ -2,7 +2,7 @@
 title: "Legea salarizării 2026: ce se aplică acum"
 description: "Negocierile din 26 august au eșuat și România a pierdut 770 mil. euro din PNRR. Ce lege rămâne în vigoare pentru bugetari și cifrele pe grila actuală."
 date: "2026-08-28"
-updated: "2026-11-19"
+updated: "2026-12-24"
 hero: "/noutati/legea-salarizarii-2026.webp"
 heroAlt: "Ilustrație editorială: un dosar intitulat „Legea salarizării” alături de o balanță a justiției, un fluturaș de salariu, teancuri de monede și un grafic cu bare."
 ---
@@ -11,13 +11,15 @@ Pe 26 august 2026, negocierile pentru noua lege a salarizării au eșuat. Nu s-a
 
 Dacă ești plătit din bani publici, situația este neschimbată: **Legea-cadru 153/2017 rămâne în vigoare**, cu aceeași grilă și aceleași gradații de vechime.
 
+**Nici în 2027 nu cresc salariile de bază.** Ordonanța 54/2026, publicată pe 19 decembrie, le păstrează la nivelul din decembrie 2026, iar sporurile nu pot depăși suma de atunci.
+
 ## Ce s-a întâmplat la negocieri
 
 Negocierile s-au purtat la Cotroceni din mai între PSD, PNL, USR și UDMR. Pe 26 august, președintele Nicușor Dan a anunțat că cele patru partide nu au ajuns la un consens.
 
 Partidele și-au respectat înțelegerea de a nu depune separat proiecte în Parlament și, potrivit comunicatului prezidențial, și-au asumat împreună pierderea celor 770 de milioane de euro aferente jalonului PNRR din 31 august 2026.
 
-Coaliția și-a stabilit ca obiectiv adoptarea legii până la finalul anului, în limita de cheltuieli convenită cu Comisia Europeană: cel mult 12,1 miliarde de lei în plus în 2027 față de 2026.
+Coaliția și-a stabilit atunci ca obiectiv adoptarea legii până la finalul anului, în limita de cheltuieli convenită cu Comisia Europeană: cel mult 12,1 miliarde de lei în plus în 2027 față de 2026. Obiectivul nu a fost atins: pe 13 decembrie, ministrul Muncii, Florin Manole, a vorbit la Digi24 despre 1 ianuarie 2028 ca dată posibilă de intrare în vigoare.
 
 ## Grila care a circulat în presă nu este în vigoare
 
@@ -66,4 +68,5 @@ Până la pasul 4, orice grilă rămâne o propunere. Când apare actul în Moni
 - Comunicatul Administrației Prezidențiale din 26 august 2026 privind eșecul negocierilor și pierderea celor 770 de milioane de euro
 - Legea-cadru 153/2017 privind salarizarea personalului plătit din fonduri publice, Anexa I, capitolul I, litera B
 - ORDIN 3.993/2021 pentru majorările aplicate salariului de bază deținut
+- [OUG 54/2026](https://legislatie.just.ro/Public/DetaliiDocument/317336), art. 34 și 35: salariile de bază și sporurile bugetarilor în 2027
 - OUG 89/2025 și HG 146/2026 pentru regimul fiscal și salariul minim din 2026

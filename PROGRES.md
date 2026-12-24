@@ -6727,6 +6727,10 @@ să preia titlurile.
 - **Calculatorul de pe homepage** pornește de la ianuarie 2027 (`PRIMA_LUNA_IMPLICITA`); regulile și sumele sunt
   aceleași ca în decembrie 2026, care rămâne în selector.
 - **Rămân pe 2026:** PFA (motorul calculează doar 2026), salariul mediu (fără cifre 2027), paginile pe sume
-  `/calculator/*`, învățământ și sănătate (grilele 2027 neverificate), paginile cu anul în adresă.
+  `/calculator/*`, paginile cu anul în adresă.
+- **Învățământ și sănătate**, trecute pe 2027 în aceeași zi, după verificare: OUG 54/2026, art. 34 (salariile de bază
+  la nivelul din decembrie 2026), art. 35 (sporurile, cel mult la acel nivel), art. 37 alin. (7) (doctorat, 500 lei).
+  Aceleași sume, deci motoarele nu se schimbă. Noua lege a salarizării nu e adoptată; ministrul Muncii a indicat
+  1 ianuarie 2028 ca dată posibilă (Digi24, 13 decembrie). Articolul despre ea, adus la zi.
 - **Reper GSC, 10–24 decembrie:** „calculator salariu net 2026” 183 de clicuri, poziția 2,3; „calculator salariu
   net 2027” 2 clicuri, poziția 15,6. De comparat pe la 7 ianuarie.

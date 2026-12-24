@@ -30,9 +30,9 @@ import { MESERII_SANATATE } from "@/lib/sanatate";
 import { SURSA_GRILE } from "@/lib/grile-publice";
 import { INDEMNIZATIE_HRANA, PLAFON_HRANA_NET } from "@/lib/lege153";
 
-const TITLU = "Calculator Salarii Sănătate 2026 - Vezi net și grilă";
+const TITLU = "Calculator Salarii Sănătate 2027 - Vezi net și grilă";
 const DESC =
-  "Calculează salariul din sistemul sanitar public în 2026, după grila în vigoare: salariu de bază, gradație de vechime, hrană și net.";
+  "Calculează salariul din sistemul sanitar public în 2027, după grila în vigoare: salariu de bază, gradație de vechime, hrană și net.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLU },
@@ -46,7 +46,7 @@ const fmt = (n: number) => new Intl.NumberFormat("ro-RO").format(n);
 
 const FAQ = [
   {
-    q: "Cât câștigă un asistent medical în 2026?",
+    q: "Cât câștigă un asistent medical în 2027?",
     a: `Un asistent debutant cu studii postliceale pornește de la ${fmt(
       MESERII_SANATATE.find((m) => m.slug === "asistent-medical")?.trepte[0]?.brut ?? 0,
     )} lei brut în grilă. Salariul crește cu treapta, de la debutant la principal, și cu vechimea în muncă. Cât iei în mână pentru situația ta afli din calculatorul de sus.`,
@@ -64,8 +64,8 @@ const FAQ = [
     a: "Brute, și reprezintă salariul de pornire, înainte de vechime și de orice spor. Calculatorul le transformă în net.",
   },
   {
-    q: "Se schimbă ceva cu noua lege a salarizării?",
-    a: "Nu până nu apare în Monitorul Oficial. Proiectul s-a schimbat de mai multe ori, iar personalul sanitar e plătit azi după grila în vigoare. Actualizăm calculatorul în ziua publicării.",
+    q: "Cresc salariile din sănătate în 2027?",
+    a: "Nu, după regulile de acum. Pentru 2027, salariile de bază din sectorul public rămân la nivelul din decembrie 2026, iar sporurile nu pot trece de el. Noua lege a salarizării nu a fost adoptată. Dacă apare în Monitorul Oficial, actualizăm calculatorul.",
   },
 ];
 
@@ -122,7 +122,7 @@ export default function Page() {
 
       <Hero peGrila>
         <Breadcrumb items={[{ href: "/", label: "Acasă" }, { label: "Calculator salariu sănătate" }]} />
-        <H1>Calculator salariu sănătate 2026</H1>
+        <H1>Calculator salariu sănătate 2027</H1>
         <Lead>
           Alegi meseria, treapta și vechimea, iar calculatorul îți arată cât primești în mână, după grila în
           vigoare.
@@ -184,6 +184,8 @@ export default function Page() {
             <p className="text-sm text-stone-600 [&_a]:font-medium [&_a]:text-stone-900 [&_a]:underline [&_a]:underline-offset-2">
               <a href={SURSA_GRILE.url} target="_blank" rel="noopener">Legea-cadru 153/2017</a>, anexa II, în forma
               consolidată la {new Date(SURSA_GRILE.dataExtragerii).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}.
+              Pentru 2027, sumele sunt menținute de{" "}
+              <a href="https://legislatie.just.ro/Public/DetaliiDocument/317336" target="_blank" rel="noopener">OUG 54/2026</a>, art. 34.
               Calculatorul acoperă {MESERII_SANATATE.length} de meserii din sistemul sanitar public.
             </p>
           </CardCompanion>
