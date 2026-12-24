@@ -6857,3 +6857,20 @@ corecturi cu cifre la Playtech (exemplul de concediu medical dă 600–660 lei; 
 - **Reclamele laterale de pe desktop, oprite în AdSense** (proprietarul: „clipesc pe laterale de zici că au bug”). Au adus
   0,35 € din 7,34 € în 17–23 decembrie, 5 cenți pe zi. În același interval: vinieta 2,71 €, ancora 2,70 €, unitățile din cod
   1,47 €. Clipitul nu a fost reprodus de Claude.
+
+## 24 decembrie 2026, dimineața — cât de bine sunt puse reclamele (verificare în cont și pe site)
+
+- **Venit, 17–23 decembrie:** 7,34 € la 5.266 de afișări de pagină (1,39 € la 1.000), cât în cele 30 de zile dinainte
+  (7,35 € la 18.868, adică 0,39 €). Telefon 4,84 € (1,41 € la 1.000), desktop 2,46 € (1,35 €). Homepage 3,75 € (1,52 €).
+- **Setări citite:** ancoră doar jos, și pe desktop, fără ancore dinamice; vinietă la 5 minute, fără declanșatoare
+  suplimentare; lateralele, In-page și Ad intents oprite. Acord 95%, nicio problemă de politici, 0 experimente valabile.
+- **Recomandările Google, respinse:** In-page automat (14–15 octombrie: 1,15 € la 1.000, sub configurația de acum) și
+  reclame pe toată lățimea telefonului (unitățile din pagină aduc doar o cincime din venit).
+- **Anunțători blocați:** `mindorbittest.com` și `startmindorbit.com` (4,90 lei, apoi 189 lei la 4 săptămâni),
+  `iqora.org` (1,98 $, apoi 28,8 $ pe lună), `claritycheck.com` (4,99 lei, apoi 209,99 lei la 28 de zile). Primii trei
+  anunțători aveau 2.164 din cele 13.960 de afișări ale celor mai prezente 60 de reclame. Google avertizează că blocarea
+  poate scădea venitul: de urmărit RPM-ul pe 11 ianuarie. Neblocați, fiindcă nu e nimic dovedit: `pluxye.com`, `jurnalzilei.com`.
+- **Viteză:** pe telefon, LCP-ul homepage-ului e fereastra de consimțământ, nu pagina (teren 2.493 ms, prag 2.500; INP 196
+  ms, prag 200). Scoaterea tagului Ad Blocking Recovery (27 de mesaje, 0 deblocări) a fost testată și **respinsă**: 7 runde
+  alternate, 4G, procesor încetinit de 4 ori: cu tag 4,3 s; fără 5,1 s; fără, cu preconnect 4,8 s; fără, cu preload 4,5 s.
+- **Regula rămâne:** nicio reclamă în plus cât timp LCP și INP sunt la limită.

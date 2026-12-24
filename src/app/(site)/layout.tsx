@@ -56,7 +56,9 @@ export default function SiteLayout({
         crossOrigin="anonymous"
       />
       {/* Tagul oficial Google Ad Blocking Recovery (Privacy & messaging): afișează mesajul
-          politicos, cu închidere, pentru vizitatorii cu blocare de reclame. */}
+          politicos, cu închidere, pentru vizitatorii cu blocare de reclame. Nu-l scoate, deși mesajul
+          n-a convins pe nimeni: același script aduce mai repede fereastra de consimțământ, care dă
+          LCP-ul pe telefon. Fără el apare cu ~0,5 s mai târziu (măsurat pe 24 decembrie 2026). */}
       <script
         async
         src={`https://fundingchoicesmessages.google.com/i/${ADSENSE_PUBLISHER}?ers=1`}
