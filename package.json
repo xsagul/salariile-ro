@@ -54,7 +54,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "9.39.4",
+    "eslint": "10.17.0",
     "eslint-config-next": "16.2.12",
     "exceljs": "^4.4.0",
     "pdfjs-dist": "^4.10.38",
